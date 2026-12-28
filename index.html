@@ -309,15 +309,24 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3 text-xs">
           <div class="rounded-xl p-2.5 bg-[#e4eff5] border border-[#b9d4e3]">
             <div class="font-black text-[#3a6378]">神戶｜2 晚（4/14–16）</div>
-            <div class="font-bold text-[#3c342b] mt-0.5">神戶三宮大和 Roynet PREMIER</div>
+            <div class="font-bold text-[#3c342b] mt-0.5">
+              神戶三宮大和 Roynet PREMIER
+              <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%80%E3%82%A4%E3%83%AF%E3%83%AD%E3%82%A4%E3%83%8D%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%A5%9E%E6%88%B8%E4%B8%89%E5%AE%AEPREMIER" target="_blank" rel="noopener noreferrer" class="map-btn">📍 地圖</a>
+            </div>
           </div>
           <div class="rounded-xl p-2.5 bg-[#e6efe1] border border-[#bcd1b0]">
             <div class="font-black text-[#4d6d40]">京都｜4 晚（4/16–20）</div>
-            <div class="font-bold text-[#3c342b] mt-0.5">京都 Terrace 八條東口大和 Roynet PREMIER</div>
+            <div class="font-bold text-[#3c342b] mt-0.5">
+              京都 Terrace 八條東口大和 Roynet PREMIER
+              <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%80%E3%82%A4%E3%83%AF%E3%83%AD%E3%82%A4%E3%83%8D%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E4%BA%AC%E9%83%BD%E3%83%86%E3%83%A9%E3%82%B9%E5%85%AB%E6%9D%A1%E6%9D%B1%E5%8F%A3PREMIER" target="_blank" rel="noopener noreferrer" class="map-btn">📍 地圖</a>
+            </div>
           </div>
           <div class="rounded-xl p-2.5 bg-[#f9e8df] border border-[#e6bfb0]">
             <div class="font-black text-[#a85535]">難波｜3 晚（4/20–23）</div>
-            <div class="font-bold text-[#3c342b] mt-0.5">大阪難波站前日和飯店</div>
+            <div class="font-bold text-[#3c342b] mt-0.5">
+              大阪難波站前日和飯店
+              <a href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E5%92%8C%E3%83%9B%E3%83%86%E3%83%AB%E5%A4%A7%E9%98%AA%E3%81%AA%E3%82%93%E3%81%B0%E9%A7%85%E5%89%8D" target="_blank" rel="noopener noreferrer" class="map-btn">📍 地圖</a>
+            </div>
           </div>
         </div>
         <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
@@ -592,7 +601,7 @@
       /* ========= 完整 10 天行程資料 (Day 1–Day 10 + 獨立餐飲區塊 + Google Maps 連結) ========= */
       const DAYS = [
         {
-          id: 1, label: 'Day 1', date: '4/14', week: '三', city: '神戶', bg: 'card-kobe', stay: '神戶三宮大和 Roynet PREMIER',
+          id: 1, label: 'Day 1', date: '4/14', week: '三', city: '神戶', bg: 'card-kobe', stay: `${mapLink('神戶三宮大和 Roynet PREMIER', 'ダイワロイネットホテル神戸三宮PREMIER')}`,
           title: '關西機場 → 神戶三宮晚間適應',
           transport: '長榮 BR130（13:35 台北 → 17:15 關西 T1）→ 利木津巴士 1F 6 號站牌（約 65 分鐘直達三宮）→ 地下街步行進飯店約 5 分鐘。',
           spots: `正選：飯店放行李、${mapLink('三宮中心街', '三宮センター街')}＆${mapLink('舊居留地', '神戸旧居留地')}夜景｜備選：${mapLink('生田神社')}外圍、藥妝超商補貨｜雨備：${mapLink('Santica 地下街', 'さんちか Santica 神戸')}直連飯店。`,
@@ -603,7 +612,7 @@
           highlight: '必逛：舊居留地歐風建築夜間散步｜必買：超商／藥妝先買水、機能飲料、休足時間。'
         },
         {
-          id: 2, label: 'Day 2', date: '4/15', week: '四', city: '神戶', bg: 'card-kobe', stay: '神戶三宮大和 Roynet PREMIER',
+          id: 2, label: 'Day 2', date: '4/15', week: '四', city: '神戶', bg: 'card-kobe', stay: `${mapLink('神戶三宮大和 Roynet PREMIER', 'ダイワロイネットホテル神戸三宮PREMIER')}`,
           title: '北野異人館 → 南京町 → 神戶港區',
           transport: '三宮→北野（步行或 City Loop 巴士約 10–15 分）→ 南京町／港區（約 15–20 分）→ 港區回三宮（地鐵／JR 約 5–10 分）。',
           spots: `正選：${mapLink('北野異人館', '北野異人館街')}外觀、${mapLink('南京町', '南京町 神戸')}、${mapLink('元町／舊居留地', '神戸元町')}、${mapLink('神戶港區', '神戸ハーバーランド')}海邊平地散步（不上塔與摩天輪）｜備選：${mapLink('元町高架下', '元町高架下商店街')}、${mapLink('BE KOBE', 'BE KOBE メリケンパーク')}｜雨備：${mapLink('átoa 水族館', 'átoa 神戸')}、${mapLink('umie', '神戸ハーバーランド umie')}／${mapLink('大丸神戶店')}。`,
@@ -616,7 +625,7 @@
           highlight: '必玩：風見雞館外觀打卡、海邊散步＋BE KOBE 合照｜必買：FREUNDLIEB 蝴蝶酥／餅乾禮盒、ISUZU 麵包、Morozoff 布丁。'
         },
         {
-          id: 3, label: 'Day 3', date: '4/16', week: '五', city: '京都', bg: 'card-kyoto', stay: '京都 Terrace 八條東口大和 Roynet PREMIER（換宿 1/2）',
+          id: 3, label: 'Day 3', date: '4/16', week: '五', city: '京都', bg: 'card-kyoto', stay: `${mapLink('京都 Terrace 八條東口大和 Roynet PREMIER', 'ダイワロイネットホテル京都テラス八条東口PREMIER')}（換宿 1/2）`,
           title: '神戶 → 京都車站室內逛街',
           transport: 'JR 新快速：JR 三宮 → JR 京都（約 52 分鐘，免轉車）→ 八條東口步行約 2 分鐘至飯店。',
           spots: `正選：寄放行李、${mapLink('京都伊勢丹', 'ジェイアール京都伊勢丹')}／${mapLink('Porta', '京都ポルタ')}／${mapLink('Yodobashi 京都', 'ヨドバシカメラ マルチメディア京都')}｜備選：地鐵烏丸線去${mapLink('四條河原町', '四条河原町')}／${mapLink('錦市場', '錦市場 京都')}探路（約 5–8 分）｜雨備：${mapLink('京都水族館')}、車站連通商場。`,
@@ -628,7 +637,7 @@
           highlight: '必逛：京都車站大階段光影／空中徑路｜必買：Malebranche 茶之菓、阿闍梨餅（當晚吃最佳）、志津屋炸牛排三明治。'
         },
         {
-          id: 4, label: 'Day 4', date: '4/17', week: '六', city: '嵐山', bg: 'card-kyoto', stay: '京都 Terrace 八條東口大和 Roynet PREMIER',
+          id: 4, label: 'Day 4', date: '4/17', week: '六', city: '嵐山', bg: 'card-kyoto', stay: `${mapLink('京都 Terrace 八條東口大和 Roynet PREMIER', 'ダイワロイネットホテル京都テラス八条東口PREMIER')}`,
           title: '嵐山自然風光＆米其林鰻魚',
           transport: 'JR 嵯峨野線：京都站 → 嵯峨嵐山站（約 16–20 分鐘，免轉車），原線往返。',
           spots: `正選：${mapLink('渡月橋', '渡月橋 嵐山')}、${mapLink('竹林小徑', '竹林の小径 嵐山')}（不進野宮神社）、嵐山大街；體驗擇 1–2（11:00 前桂川手划船／屋形船、${mapLink('嵯峨野小火車', 'トロッコ嵯峨駅')} 5 號富貴號、人力車）｜備選：${mapLink('中之島公園', '嵐山公園 中之島地区')}、${mapLink('和服森林', 'キモノフォレスト 嵐山')}｜雨備：${mapLink('福田美術館')}、${mapLink('昇龍苑', '嵐山 昇龍苑')}。`,
@@ -641,7 +650,7 @@
           highlight: '必玩：桂川手划船／屋形船或小火車 5 號富貴號、渡月橋／竹林合照｜必買：米飛兔烘焙坊麵包與雜貨、嵐山櫻餅 稲。'
         },
         {
-          id: 5, label: 'Day 5', date: '4/18', week: '日', city: '宇治', bg: 'card-kyoto', stay: '京都 Terrace 八條東口大和 Roynet PREMIER',
+          id: 5, label: 'Day 5', date: '4/18', week: '日', city: '宇治', bg: 'card-kyoto', stay: `${mapLink('京都 Terrace 八條東口大和 Roynet PREMIER', 'ダイワロイネットホテル京都テラス八条東口PREMIER')}`,
           title: '伏見稻荷大社 ＋ 宇治抹茶慢活',
           transport: 'JR 奈良線：京都→稻荷（約 5 分）→ 稻荷→宇治（約 20 分）→ 宇治→京都快速（約 17 分）。',
           spots: `正選：${mapLink('伏見稻荷大社')}（平緩段千本鳥居）、${mapLink('宇治平等院表參道', '平等院表参道')}＆${mapLink('宇治川河畔', '宇治川')}｜備選：${mapLink('橘島／塔之島', '宇治公園 塔の島')}、${mapLink('源氏物語博物館', '宇治市源氏物語ミュージアム')}周邊｜雨備：${mapLink('茶づな', 'お茶と宇治のまち歴史公園 茶づな')}、${mapLink('錦市場', '錦市場 京都')}／河原町拱廊。`,
@@ -653,7 +662,7 @@
           highlight: '必玩：千本鳥居平緩段對稱照、宇治川河畔吃抹茶放空｜必買：狐狸繪馬／小御守、中村藤吉／伊藤久右衛門茶包與夾心餅乾。'
         },
         {
-          id: 6, label: 'Day 6', date: '4/19', week: '一', city: '清水', bg: 'card-kyoto', stay: '京都 Terrace 八條東口大和 Roynet PREMIER',
+          id: 6, label: 'Day 6', date: '4/19', week: '一', city: '清水', bg: 'card-kyoto', stay: `${mapLink('京都 Terrace 八條東口大和 Roynet PREMIER', 'ダイワロイネットホテル京都テラス八条東口PREMIER')}`,
           title: '清水寺 → 祇園 → 河原町 → 平等寺 → 新風館',
           transport: '去程計程車直上清水寺（約 10–12 分）→ 中後段步行往西（東山→祇園→鴨川→河原町→平等寺）→ 回程地鐵烏丸線回京都站（約 4–6 分）。',
           spots: `正選：${mapLink('清水寺')}、${mapLink('二三年坂', '三年坂 産寧坂 京都')}、${mapLink('寧寧之道', 'ねねの道')}、${mapLink('祇園花見小路', '花見小路')}、${mapLink('鴨川', '鴨川 四条大橋')}、${mapLink('四條河原町', '四条河原町')}、${mapLink('平等寺', '平等寺 因幡堂')}（17:00 關門）、${mapLink('新風館', '新風館 京都')}｜備選：${mapLink('白川南通')}、${mapLink('石塀小路')}、${mapLink('先斗町')}、${mapLink('錦市場', '錦市場 京都')}｜雨備：${mapLink('新京極／寺町通', '新京極商店街')}、${mapLink('高島屋', '京都髙島屋')}／${mapLink('藤井大丸')}、${mapLink('新風館', '新風館 京都')}。`,
@@ -665,7 +674,7 @@
           highlight: '必玩：清水舞台遠眺、二三年坂＆鴨川傍晚散步｜必買：平等寺「六貓（無病息災）御守」＆健康鈴鐺、七味家七味粉、祇園辻利捲心酥、京都限定吉伊卡哇。'
         },
         {
-          id: 7, label: 'Day 7', date: '4/20', week: '二', city: '難波', bg: 'card-osaka', stay: '大阪難波站前日和飯店（換宿 2/2）',
+          id: 7, label: 'Day 7', date: '4/20', week: '二', city: '難波', bg: 'card-osaka', stay: `${mapLink('大阪難波站前日和飯店', '日和ホテル大阪なんば駅前')}（換宿 2/2）`,
           title: '京都 → 大阪難波＆道頓堀遊船',
           transport: 'JR 新快速京都→大阪（約 29 分）轉御堂筋線→難波（約 8–10 分），步行約 5–7 分至飯店（或近鐵直達難波約 50–55 分）。',
           spots: `正選：放行李、${mapLink('道頓堀')}＋${mapLink('Wonder Cruise', 'ワンダークルーズ 道頓堀')}、${mapLink('法善寺橫丁', '法善寺横丁')}、${mapLink('心齋橋', '心斎橋筋商店街')}｜備選：${mapLink('美國村', 'アメリカ村 大阪')}、${mapLink('道具屋筋', '千日前道具屋筋商店街')}｜雨備：${mapLink('大丸心齋橋', '大丸心斎橋店')}／${mapLink('PARCO', '心斎橋PARCO')}。`,
@@ -677,7 +686,7 @@
           highlight: '必玩：道頓堀 Wonder Cruise（水上拍固力果跑跑人）｜必買：月化粧、心齋橋藥妝集中滿額退稅。'
         },
         {
-          id: 8, label: 'Day 8', date: '4/21', week: '三', city: 'USJ', bg: 'card-osaka', stay: '大阪難波站前日和飯店',
+          id: 8, label: 'Day 8', date: '4/21', week: '三', city: 'USJ', bg: 'card-osaka', stay: `${mapLink('大阪難波站前日和飯店', '日和ホテル大阪なんば駅前')}`,
           title: '日本環球影城（USJ）全日',
           transport: '阪神難波線至西九條（約 10 分）轉 JR 夢咲線至環球城站（約 5 分）；含轉乘全程約 22–25 分鐘，原線往返。',
           spots: `正選：${mapLink('USJ 全日', 'ユニバーサル・スタジオ・ジャパン')}（Express Pass 4 主攻任天堂＆侏羅紀）｜備選：哈利波特、小小兵、好萊塢區｜雨備：室內設施、${mapLink('Universal CityWalk', 'ユニバーサル・シティウォーク大阪')}。`,
@@ -688,7 +697,7 @@
           highlight: '必玩：超級任天堂世界、侏羅紀公園｜必買：無敵星星爆米花桶、造型頭套、園區鐵盒餅乾。'
         },
         {
-          id: 9, label: 'Day 9', date: '4/22', week: '四', city: '彈性', bg: 'card-osaka', stay: '大阪難波站前日和飯店',
+          id: 9, label: 'Day 9', date: '4/22', week: '四', city: '彈性', bg: 'card-osaka', stay: `${mapLink('大阪難波站前日和飯店', '日和ホテル大阪なんば駅前')}`,
           title: '木津市場 → 空手二選一（梅田／奈良）',
           transport: '木津市場步行 6–8 分｜方案 A：大國町搭御堂筋線→淀屋橋→梅田（南→北→東）→難波｜方案 B：近鐵快速急行約 40 分直達近鐵奈良。',
           spots: `共同：${mapLink('木津市場', '大阪木津卸売市場')}｜方案 A（市區）：淀屋橋 Paris-h → 梅田（${mapLink('阪急百貨 B1', '阪急うめだ本店')}、${mapLink('大丸梅田 13F', '大丸梅田店')} 任天堂／寶可夢、${mapLink('LUCUA @cosme', 'LUCUA 大阪')}、${mapLink('Grand Front 無印', 'グランフロント大阪 無印良品')}、${mapLink('Yodobashi／LINKS', 'ヨドバシカメラ マルチメディア梅田')}、${mapLink('三番街吉伊卡哇', 'ちいかわらんど 大阪梅田店')}）｜方案 B（奈良）：${mapLink('奈良公園')}看鹿 1.5–2 小時。`,
