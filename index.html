@@ -254,6 +254,7 @@
         <button class="tab-btn" data-tab="tab-booking" type="button">預約檢核</button>
         <button class="tab-btn" data-tab="tab-packing" type="button">行李清單</button>
         <button class="tab-btn" data-tab="tab-budget" type="button">旅費記帳</button>
+        <button class="tab-btn" data-tab="tab-ig" type="button">IG 搜尋</button>
       </nav>
 
       <!-- 橫向可滑動日期跳轉膠囊條 (Day 1 - Day 10) -->
@@ -493,7 +494,26 @@
       </div>
     </section>
 
+    <!-- ==================== 分頁 6：IG 直達搜尋 ==================== -->
+    <section id="tab-ig" class="tab-panel hidden space-y-4">
+      <div class="ehon-card p-4 bg-[#fffaf0]">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <h2 class="text-base font-black text-[#3c342b]">📸 IG 地標與美食直達（Day 1–Day 10）</h2>
+          <span class="tag-pill bg-[#f9e8df] text-[#b55f3e]">點擊直連 IG</span>
+        </div>
+        <p class="text-xs font-bold text-[#6e6255]">
+          點一下每個地標或美食名稱，就會直接開新分頁連到 Instagram 看最新實拍！
+        </p>
+      </div>
+      <div id="igContainer" class="space-y-3"></div>
+    </section>
+
   </main>
+
+  <!-- 複製成功 Toast 提示 -->
+  <div id="copyToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#3c342b] text-white text-xs font-black shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    已複製！
+  </div>
 
   <script>
     (() => {
@@ -515,7 +535,7 @@
           id: 1, label: 'Day 1', date: '4/14', week: '三', city: '神戶', bg: 'card-kobe', stay: '神戶三宮大和 Roynet PREMIER',
           title: '關西機場 → 神戶三宮晚間適應',
           transport: '長榮 BR130（13:35 台北 → 17:15 關西 T1）→ 利木津巴士 1F 6 號站牌（約 65 分鐘直達三宮）→ 地下街步行進飯店約 5 分鐘。',
-          spots: '正選：飯店放行李、三宮中心街＆舊居留地夜景｜備選：生田神社外圍、藥妝超商補貨｜雨備：Santica 地下街直連飯店。',
+          spots: `正選：飯店放行李、${mapLink('三宮中心街', '三宮センター街')}＆${mapLink('舊居留地', '神戸旧居留地')}夜景｜備選：${mapLink('生田神社')}外圍、藥妝超商補貨｜雨備：${mapLink('Santica 地下街', 'さんちか Santica 神戸')}直連飯店。`,
           dinner: `【主推】${mapLink('賀正軒 三宮店')}｜【備案】${mapLink('魚駅前 サンキタ総本店')}、${mapLink('蛸の壺 本店', '蛸の壺 本店 三宮')}、${mapLink('麺屋 鯖の上にも三年')}。`,
           lateSnack: `${mapLink('ISUZU BAKERY 三宮本店', 'ISUZU BAKERY 三宮本店')}（視抵達時間買，不硬留當隔天早餐）。`,
           conclusion: '順順落地、零壓力進神戶：不趕商場、不搶甜點，吃碗熱拉麵洗塵就收工。',
@@ -526,7 +546,7 @@
           id: 2, label: 'Day 2', date: '4/15', week: '四', city: '神戶', bg: 'card-kobe', stay: '神戶三宮大和 Roynet PREMIER',
           title: '北野異人館 → 南京町 → 神戶港區',
           transport: '三宮→北野（步行或 City Loop 巴士約 10–15 分）→ 南京町／港區（約 15–20 分）→ 港區回三宮（地鐵／JR 約 5–10 分）。',
-          spots: '正選：北野異人館外觀、南京町、元町／舊居留地、神戶港區海邊平地散步（不上塔與摩天輪）｜備選：元町高架下、BE KOBE｜雨備：átoa 水族館、umie／大丸。',
+          spots: `正選：${mapLink('北野異人館', '北野異人館街')}外觀、${mapLink('南京町', '南京町 神戸')}、${mapLink('元町／舊居留地', '神戸元町')}、${mapLink('神戶港區', '神戸ハーバーランド')}海邊平地散步（不上塔與摩天輪）｜備選：${mapLink('元町高架下', '元町高架下商店街')}、${mapLink('BE KOBE', 'BE KOBE メリケンパーク')}｜雨備：${mapLink('átoa 水族館', 'átoa 神戸')}、${mapLink('umie', '神戸ハーバーランド umie')}／${mapLink('大丸神戶店')}。`,
           breakfast: `${mapLink('ISUZU BAKERY 元町店')}｜【備案】${mapLink('Comme Chinois', 'Comme Chinois 三宮')}、${mapLink('パン焼きどころ RIKI')}。`,
           lunch: `【主推】${mapLink('餃子大學 元町店', '餃子大學 元町')}｜【備案】${mapLink('三宮一貫樓 本店')}、${mapLink('グリル一平 元町東店')}、${mapLink('つけ麺 繁田', 'つけ麺 繁田 神戶')}。`,
           snack: `上午點心：${mapLink('神戶六甲牧場 北野本店')}＋${mapLink('FREUNDLIEB 本店', 'FREUNDLIEB 本店 神戶')}｜下午茶：【主推】${mapLink('HARBS 大丸神戶店')}（備案：${mapLink('Morozoff 神戶本店')}、${mapLink("L'AVENUE", "L'AVENUE 神戶")}、${mapLink('觀音屋 元町本店')}、${mapLink('PATISSERIE TOOTH TOOTH 本店')}）。`,
@@ -539,7 +559,7 @@
           id: 3, label: 'Day 3', date: '4/16', week: '五', city: '京都', bg: 'card-kyoto', stay: '京都 Terrace 八條東口大和 Roynet PREMIER（換宿 1/2）',
           title: '神戶 → 京都車站室內逛街',
           transport: 'JR 新快速：JR 三宮 → JR 京都（約 52 分鐘，免轉車）→ 八條東口步行約 2 分鐘至飯店。',
-          spots: '正選：寄放行李、伊勢丹／Porta／Yodobashi｜備選：地鐵烏丸線去河原町／錦市場探路（約 5–8 分）｜雨備：京都水族館、車站連通商場。',
+          spots: `正選：寄放行李、${mapLink('京都伊勢丹', 'ジェイアール京都伊勢丹')}／${mapLink('Porta', '京都ポルタ')}／${mapLink('Yodobashi 京都', 'ヨドバシカメラ マルチメディア京都')}｜備選：地鐵烏丸線去${mapLink('四條河原町', '四条河原町')}／${mapLink('錦市場', '錦市場 京都')}探路（約 5–8 分）｜雨備：${mapLink('京都水族館')}、車站連通商場。`,
           breakfast: `${mapLink('DONQ 三宮本店')}｜【備案】${mapLink('ISUZU BAKERY 三宮本店')}、超商補給。`,
           snack: `下午茶＆採買：${mapLink('中村藤吉 京都站店', '中村藤吉 京都駅店')}＋${mapLink('志津屋 SIZUYA 京都站店', '志津屋 京都駅')}（炸牛排三明治／KARUNE）｜【備案】${mapLink('阿闍梨餅 京都伊勢丹')}、${mapLink('Malebranche 京都站', 'Malebranche 京都駅')}。`,
           dinner: `【主推】${mapLink('名代豬排 かつくら 京都站大樓店', 'かつくら 京都駅ビル店')}｜【備案】${mapLink('麵匠 taka松 京都站大樓店', '麺匠たか松 京都駅ビル店')}、${mapLink('博多だるま 京都拉麵小路')}、${mapLink('本家第一旭 本店')}、${mapLink('新福菜館 本店')}。`,
@@ -551,7 +571,7 @@
           id: 4, label: 'Day 4', date: '4/17', week: '六', city: '嵐山', bg: 'card-kyoto', stay: '京都 Terrace 八條東口大和 Roynet PREMIER',
           title: '嵐山自然風光＆米其林鰻魚',
           transport: 'JR 嵯峨野線：京都站 → 嵯峨嵐山站（約 16–20 分鐘，免轉車），原線往返。',
-          spots: '正選：渡月橋、竹林小徑（不進野宮神社）、嵐山大街；體驗擇 1–2（11:00 前桂川手划船／屋形船、小火車 5 號富貴號、人力車）｜備選：中之島河畔、和服森林｜雨備：福田美術館、昇龍苑。',
+          spots: `正選：${mapLink('渡月橋', '渡月橋 嵐山')}、${mapLink('竹林小徑', '竹林の小径 嵐山')}（不進野宮神社）、嵐山大街；體驗擇 1–2（11:00 前桂川手划船／屋形船、${mapLink('嵯峨野小火車', 'トロッコ嵯峨駅')} 5 號富貴號、人力車）｜備選：${mapLink('中之島公園', '嵐山公園 中之島地区')}、${mapLink('和服森林', 'キモノフォレスト 嵐山')}｜雨備：${mapLink('福田美術館')}、${mapLink('昇龍苑', '嵐山 昇龍苑')}。`,
           breakfast: `志津屋三明治或${mapLink('喫茶ヤマモト 嵐山')}。`,
           lunch: `【主推】${mapLink('鰻魚屋 廣川', 'うなぎ屋 廣川 嵐山')}｜【備案】${mapLink('嵐山 うな秀')}、${mapLink('嵐山よしむら')}、${mapLink('鯛匠 HANANA', '鯛匠 HANANA 嵐山')}、${mapLink('湯豆腐 嵯峨野')}。`,
           snack: `${mapLink('良彌 本店', '良彌 本店 嵐山')}＋${mapLink('京豆庵 嵐山')}｜【備案】${mapLink('嵐山櫻餅 稲')}、${mapLink('米飛兔烘焙坊 嵐山', 'みっふぃ桜ベーカリー 嵐山')}、${mapLink('%ARABICA 京都嵐山店', '% ARABICA 京都嵐山店')}。`,
@@ -564,7 +584,7 @@
           id: 5, label: 'Day 5', date: '4/18', week: '日', city: '宇治', bg: 'card-kyoto', stay: '京都 Terrace 八條東口大和 Roynet PREMIER',
           title: '伏見稻荷大社 ＋ 宇治抹茶慢活',
           transport: 'JR 奈良線：京都→稻荷（約 5 分）→ 稻荷→宇治（約 20 分）→ 宇治→京都快速（約 17 分）。',
-          spots: '正選：伏見稻荷大社（平緩段千本鳥居）、宇治平等院表參道＆宇治川河畔｜備選：橘島／塔之島、源氏物語博物館周邊｜雨備：茶づな、錦市場／河原町拱廊。',
+          spots: `正選：${mapLink('伏見稻荷大社')}（平緩段千本鳥居）、${mapLink('宇治平等院表參道', '平等院表参道')}＆${mapLink('宇治川河畔', '宇治川')}｜備選：${mapLink('橘島／塔之島', '宇治公園 塔の島')}、${mapLink('源氏物語博物館', '宇治市源氏物語ミュージアム')}周邊｜雨備：${mapLink('茶づな', 'お茶と宇治のまち歴史公園 茶づな')}、${mapLink('錦市場', '錦市場 京都')}／河原町拱廊。`,
           lunch: `【主推】${mapLink('中村藤吉 宇治本店', '中村藤吉 本店 宇治')}／${mapLink('伊藤久右衛門 宇治本店')}。`,
           snack: `抹茶甜點：${mapLink('増田茶舗 宇治')}｜【備案】${mapLink('三星園 上林三入 宇治')}。`,
           dinner: `【主推】${mapLink('馬耳東風 焼鳥 京都')}｜【備案】${mapLink('山元麵藏 京都')}、${mapLink('錦市場', '錦市場 京都')}（富美家、三木雞卵、こんなもんじゃ）。`,
@@ -576,7 +596,7 @@
           id: 6, label: 'Day 6', date: '4/19', week: '一', city: '清水', bg: 'card-kyoto', stay: '京都 Terrace 八條東口大和 Roynet PREMIER',
           title: '清水寺 → 祇園 → 河原町 → 平等寺 → 新風館',
           transport: '去程計程車直上清水寺（約 10–12 分）→ 中後段步行往西（東山→祇園→鴨川→河原町→平等寺）→ 回程地鐵烏丸線回京都站（約 4–6 分）。',
-          spots: '正選：清水寺、二三年坂、寧寧之道、祇園花見小路、鴨川、四條河原町、平等寺（17:00 關門）、新風館｜備選：白川南通、石塀小路、先斗町、錦市場｜雨備：新京極／寺町通、高島屋／藤井大丸、新風館。',
+          spots: `正選：${mapLink('清水寺')}、${mapLink('二三年坂', '三年坂 産寧坂 京都')}、${mapLink('寧寧之道', 'ねねの道')}、${mapLink('祇園花見小路', '花見小路')}、${mapLink('鴨川', '鴨川 四条大橋')}、${mapLink('四條河原町', '四条河原町')}、${mapLink('平等寺', '平等寺 因幡堂')}（17:00 關門）、${mapLink('新風館', '新風館 京都')}｜備選：${mapLink('白川南通')}、${mapLink('石塀小路')}、${mapLink('先斗町')}、${mapLink('錦市場', '錦市場 京都')}｜雨備：${mapLink('新京極／寺町通', '新京極商店街')}、${mapLink('高島屋', '京都髙島屋')}／${mapLink('藤井大丸')}、${mapLink('新風館', '新風館 京都')}。`,
           lunch: `【主推】${mapLink('いづ重', 'いづ重 祇園')}｜【備案】${mapLink('ひさご', 'ひさご 京都 東山')}、${mapLink('祇をん う桶や う')}。`,
           snack: `小食＆茶室：${mapLink('七味家本舖', '七味家本舗 清水')}＋${mapLink('%ARABICA 京都東山店', '% ARABICA 京都東山店')}＋${mapLink('鍵善良房 四條本店', '鍵善良房 四条本店')}｜【備案】${mapLink('無碍山房', '無碍山房 京都')}。`,
           dinner: `【主推】京都和牛壽喜燒（${mapLink('三嶋亭 本店', '三嶋亭 本店 京都')}／${mapLink('モリタ屋 木屋町店')}，距 Day 2 燒肉剛好 4 天）｜【備案】${mapLink('武藏迴轉壽司 京都')}。`,
@@ -588,7 +608,7 @@
           id: 7, label: 'Day 7', date: '4/20', week: '二', city: '難波', bg: 'card-osaka', stay: '大阪難波站前日和飯店（換宿 2/2）',
           title: '京都 → 大阪難波＆道頓堀遊船',
           transport: 'JR 新快速京都→大阪（約 29 分）轉御堂筋線→難波（約 8–10 分），步行約 5–7 分至飯店（或近鐵直達難波約 50–55 分）。',
-          spots: '正選：放行李、道頓堀＋Wonder Cruise、法善寺橫丁、心齋橋｜備選：美國村、道具屋筋｜雨備：MIRACLE WORLD OSAKA、大丸心齋橋／PARCO。',
+          spots: `正選：放行李、${mapLink('道頓堀')}＋${mapLink('Wonder Cruise', 'ワンダークルーズ 道頓堀')}、${mapLink('法善寺橫丁', '法善寺横丁')}、${mapLink('心齋橋', '心斎橋筋商店街')}｜備選：${mapLink('美國村', 'アメリカ村 大阪')}、${mapLink('道具屋筋', '千日前道具屋筋商店街')}｜雨備：${mapLink('大丸心齋橋', '大丸心斎橋店')}／${mapLink('PARCO', '心斎橋PARCO')}。`,
           lunch: `【主推】${mapLink('とんかつ中村', 'とんかつ中村 難波')}｜【備案】${mapLink('北極星 心齋橋本店')}。`,
           snack: `${mapLink('月化粧 難波店', '月化粧 難波')}＋${mapLink('章魚燒 わなか 千日前本店', 'たこ焼道楽 わなか 千日前本店')}｜【備案】${mapLink('夫婦善哉 法善寺')}。`,
           dinner: `【主推】${mapLink('美津の 道頓堀')}／${mapLink('福太郎 本店', '福太郎 本店 難波')}（牛筋蔥燒可點）｜【備案】${mapLink('千房 道頓堀')}。`,
@@ -600,7 +620,7 @@
           id: 8, label: 'Day 8', date: '4/21', week: '三', city: 'USJ', bg: 'card-osaka', stay: '大阪難波站前日和飯店',
           title: '日本環球影城（USJ）全日',
           transport: '阪神難波線至西九條（約 10 分）轉 JR 夢咲線至環球城站（約 5 分）；含轉乘全程約 22–25 分鐘，原線往返。',
-          spots: '正選：USJ 全日（Express Pass 4 主攻任天堂＆侏羅紀）｜備選：哈利波特、小小兵、好萊塢區｜雨備：室內設施、Universal CityWalk。',
+          spots: `正選：${mapLink('USJ 全日', 'ユニバーサル・スタジオ・ジャパン')}（Express Pass 4 主攻任天堂＆侏羅紀）｜備選：哈利波特、小小兵、好萊塢區｜雨備：室內設施、${mapLink('Universal CityWalk', 'ユニバーサル・シティウォーク大阪')}。`,
           lunch: `園內彈性解決（${mapLink('奇諾比奧咖啡店 USJ', 'キノピオカフェ USJ')}／侏羅紀周邊）。`,
           dinner: `【主推】${mapLink('やさい串巻き なるとや 本店')}（距飯店步行 3–5 分）｜【備案】${mapLink('つるとんたん 宗右衛門町店')}、${mapLink('どうとんぼり神座 道頓堀店')}。`,
           conclusion: '全趟最高能的一天：靠 Express Pass 省力玩透 USJ，回難波走幾步就吃得到蔬菜串捲慶功。',
@@ -611,7 +631,7 @@
           id: 9, label: 'Day 9', date: '4/22', week: '四', city: '彈性', bg: 'card-osaka', stay: '大阪難波站前日和飯店',
           title: '木津市場 → 空手二選一（梅田／奈良）',
           transport: '木津市場步行 6–8 分｜方案 A：大國町搭御堂筋線→淀屋橋→梅田（南→北→東）→難波｜方案 B：近鐵快速急行約 40 分直達近鐵奈良。',
-          spots: '共同：木津市場｜方案 A（市區）：淀屋橋 Paris-h → 梅田（阪急 B1、大丸 13F 任天堂／寶可夢、LUCUA @cosme、Grand Front 無印、Yodobashi／LINKS、三番街吉伊卡哇）｜方案 B（奈良）：奈良公園看鹿 1.5–2 小時。',
+          spots: `共同：${mapLink('木津市場', '大阪木津卸売市場')}｜方案 A（市區）：淀屋橋 Paris-h → 梅田（${mapLink('阪急百貨 B1', '阪急うめだ本店')}、${mapLink('大丸梅田 13F', '大丸梅田店')} 任天堂／寶可夢、${mapLink('LUCUA @cosme', 'LUCUA 大阪')}、${mapLink('Grand Front 無印', 'グランフロント大阪 無印良品')}、${mapLink('Yodobashi／LINKS', 'ヨドバシカメラ マルチメディア梅田')}、${mapLink('三番街吉伊卡哇', 'ちいかわらんど 大阪梅田店')}）｜方案 B（奈良）：${mapLink('奈良公園')}看鹿 1.5–2 小時。`,
           breakfast: `共同早午餐：${mapLink('木津魚市食堂')}。`,
           lunch: `方案 A：${mapLink('きじ 梅田')}／${mapLink('総大醤 大阪')}｜方案 B：${mapLink('志津香 公園店 奈良')}。`,
           snack: `方案 A：${mapLink('Paris-h 淀屋橋', 'Paris-h 淀屋橋')}｜方案 B：${mapLink('中谷堂 奈良')}＋${mapLink('大佛布丁 近鐵奈良站', '大仏プリン 近鉄奈良駅')}。`,
@@ -625,7 +645,7 @@
           id: 10, label: 'Day 10', date: '4/23', week: '五', city: '返台', bg: 'card-osaka', stay: '溫暖的家',
           title: '難波 → 關西機場 T1（BR131 返台）',
           transport: '09:30 退房過馬路步行 2 分至南海難波 → 南海特急 Rapi:t 約 34–38 分直達關西 T1 → BR131（13:10 → 15:05 台北）。',
-          spots: '正選：約 10:15–10:30 抵機場報到、安檢後免稅區最後採買（留 40–50 分）。',
+          spots: `正選：約 10:15–10:30 抵${mapLink('關西機場 T1', '関西国際空港 第1ターミナル')}報到、安檢後免稅區最後採買（留 40–50 分）。`,
           breakfast: 'Paris-h 或 Rikuro（配超商咖啡）。',
           dinner: '機上餐／返台享用台灣美食。',
           souvenir: `機場補貨：${mapLink('黑船 QUOLOFUNE 關西國際機場', '黒船 関西国際空港')}。`,
@@ -653,6 +673,50 @@
         { id: 's14', day: 'Day 9 梅田/難波', text: '阪急 B1 Bâton d\'or、Échiré、三番街吉伊卡哇' },
         { id: 's15', day: 'Day 9 難波', text: 'Rikuro 老爺爺起司蛋糕、551 蓬萊肉包（裝保冷袋）' },
         { id: 's16', day: 'Day 10 關西機場', text: '黑船 QUOLOFUNE、Royce 生巧克力（加購保冷袋）' }
+      ];
+
+      /* ========= 每日 IG Hashtag 資料 ========= */
+      const IG_HASHTAGS = [
+        {
+          day: 'Day 1', date: '4/14 (三)', title: '神戶三宮晚間適應',
+          tags: ['#神戶旅行', '#神戶三宮', '#神戸観光', '#旧居留地', '#神戶舊居留地', '#三宮センター街', '#生田神社', '#賀正軒', '#三宮ラーメン', '#ISUZUBAKERY', '#神戸グルメ', '#帶著婉僑飛京阪神2027']
+        },
+        {
+          day: 'Day 2', date: '4/15 (四)', title: '北野異人館 → 南京町 → 神戶港區',
+          tags: ['#北野異人館', '#風見鶏の館', '#南京町', '#神戸元町', '#BEKOBE', '#神戶港', '#メリケンパーク', '#FREUNDLIEB', '#六甲牧場', '#餃子大學', '#HARBS', '#HARBS大丸神戶', '#石田屋', '#神戸牛', '#神戸焼肉', '#神戶美食']
+        },
+        {
+          day: 'Day 3', date: '4/16 (五)', title: '神戶 → 京都車站室內逛街',
+          tags: ['#京都旅行', '#京都車站', '#京都駅', '#DONQ', '#中村藤吉', '#中村藤吉京都駅店', '#志津屋', '#SIZUYA', '#阿闍梨餅', '#茶之菓', '#Malebranche', '#かつくら', '#京都美食', '#京都伴手禮']
+        },
+        {
+          day: 'Day 4', date: '4/17 (六)', title: '嵐山自然風光＆米其林鰻魚',
+          tags: ['#嵐山', '#渡月橋', '#竹林の小径', '#嵐山竹林', '#嵯峨野トロッコ列車', '#嵐山小火車', '#キモノフォレスト', '#和服森林', '#鰻魚屋廣川', '#うなぎ屋廣川', '#京豆庵', '#良彌', '#嵐山櫻餅稲', '#みっふぃ桜ベーカリー', '#米飛兔烘焙坊', '#ARABICA京都嵐山', '#嵐山グルメ']
+        },
+        {
+          day: 'Day 5', date: '4/18 (日)', title: '伏見稻荷大社 ＋ 宇治抹茶慢活',
+          tags: ['#伏見稲荷大社', '#千本鳥居', '#宇治', '#宇治抹茶', '#平等院表参道', '#宇治川', '#中村藤吉本店', '#伊藤久右衛門', '#増田茶舗', '#三星園上林三入', '#馬耳東風', '#京都焼鳥', '#宇治カフェ']
+        },
+        {
+          day: 'Day 6', date: '4/19 (一)', title: '清水寺 → 祇園 → 河原町 → 平等寺 → 新風館',
+          tags: ['#清水寺', '#二三年坂', '#産寧坂', '#祇園', '#花見小路', '#鴨川', '#四条河原町', '#平等寺', '#因幡堂', '#六貓御守', '#新風館', '#七味家本舗', '#ARABICA京都東山', '#鍵善良房', '#いづ重', '#三嶋亭', '#モリタ屋', '#京都壽喜燒']
+        },
+        {
+          day: 'Day 7', date: '4/20 (二)', title: '京都 → 大阪難波＆道頓堀遊船',
+          tags: ['#大阪旅行', '#難波', '#道頓堀', '#WonderCruise', '#グリコサイン', '#固力果', '#法善寺横丁', '#心斎橋', '#とんかつ中村', '#月化粧', '#わなか', '#美津の', '#福太郎', '#大阪燒', '#大阪グルメ']
+        },
+        {
+          day: 'Day 8', date: '4/21 (三)', title: '日本環球影城（USJ）全日',
+          tags: ['#USJ', '#日本環球影城', '#ユニバ', '#スーパーニンテンドーワールド', '#超級任天堂世界', '#瑪利歐賽車', '#奇諾比奧咖啡店', '#侏羅紀公園', '#哈利波特魔法世界', '#無敵星星爆米花桶', '#なるとや', '#やさい串巻きなるとや', '#難波居酒屋']
+        },
+        {
+          day: 'Day 9', date: '4/22 (四)', title: '木津市場 → 梅田／奈良 → 難波收尾',
+          tags: ['#木津市場', '#木津魚市食堂', '#Parish', '#梅田', '#阪急うめだ本店', '#大丸梅田', '#吉伊卡哇', '#奈良公園', '#志津香', '#中谷堂', '#大仏プリン', '#Makino難波千日前', '#まきの天ぷら', '#りくろーおじさんの店', '#Rikuro', '#551蓬莱']
+        },
+        {
+          day: 'Day 10', date: '4/23 (五)', title: '難波 → 關西機場 T1（BR131 返台）',
+          tags: ['#関西国際空港', '#關西機場', '#南海ラピート', '#Rapit', '#黑船', '#QUOLOFUNE', '#Royce', '#關西伴手禮', '#帶著婉僑飛京阪神2027', '#蜜月旅行']
+        }
       ];
 
       /* ========= 預約檢核清單 ========= */
@@ -804,7 +868,8 @@
       function updateControlBtns() {
         toggleFocusBtn.textContent = state.focusMode ? '單日聚焦' : '全部展開';
         toggleFocusBtn.classList.toggle('bg-[#d47a57]', state.focusMode);
-        toggleFocusBtn.classList.toggle('text-white', state.focusMode);
+        toggleFocusBtn.classList.toggle('text-[#3c342b]', true);
+        toggleFocusBtn.classList.toggle('text-white', false);
         toggleFocusBtn.classList.toggle('border-[#b55f3e]', state.focusMode);
         document.body.classList.toggle('reduce-motion', state.reduceMotion);
         toggleMotionBtn.textContent = state.reduceMotion ? '動態關' : '動態開';
@@ -1048,6 +1113,68 @@
         });
       }
 
+      /* ========= 複製文字工具（相容 iframe / 手機） ========= */
+      let toastTimer = null;
+      function copyText(text, msg = '已複製！') {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+
+        const toast = document.getElementById('copyToast');
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 1400);
+      }
+
+      /* ========= 渲染 IG 直達搜尋分頁 ========= */
+      function renderIgTags() {
+        const c = document.getElementById('igContainer');
+        c.innerHTML = IG_HASHTAGS.map((g, idx) => `
+          <div class="ehon-card p-4 bg-[#fffdf9]">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="tag-pill bg-[#d47a57] text-white">${g.day}</span>
+                  <span class="text-[11px] font-bold text-[#6e6255]">${g.date}</span>
+                </div>
+                <h3 class="text-sm font-black text-[#3c342b] mt-1">${g.title}</h3>
+              </div>
+              <button type="button" data-copy-day="${idx}"
+                class="flex-shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-bold border-2 border-[#c5ad8f] bg-[#fffaf0] text-[#3c342b] active:scale-95 transition">
+                複製當天全部
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${g.tags.map(tag => {
+                const label = tag.replace(/^#/, '');
+                const url = `https://www.instagram.com/explore/tags/${encodeURIComponent(label)}/`;
+                return `
+                  <a href="${url}" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#f9e8df] text-[#b55f3e] border border-[#e6bfb0] hover:bg-[#f3d4c5] active:scale-95 transition no-underline">
+                    <span>📸</span><span>${label}</span>
+                  </a>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        c.querySelectorAll('[data-copy-day]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const group = IG_HASHTAGS[Number(btn.dataset.copyDay)];
+            copyText(group.tags.join(' '), `已複製 ${group.day} 全部標籤`);
+          });
+        });
+      }
+
       /* ========= 初始化與 Hash 相容 (#day1–#day10 / #d1–#d10) ========= */
       const hashMatch = (location.hash || '').match(/^#(?:day|d)(\d+)$/i);
       if (hashMatch) {
@@ -1063,6 +1190,7 @@
       renderBooking();
       renderPacking();
       renderExpenses();
+      renderIgTags();
       switchTab(state.tab);
     })();
   </script>
