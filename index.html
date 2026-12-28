@@ -255,6 +255,7 @@
         <button class="tab-btn" data-tab="tab-packing" type="button">行李清單</button>
         <button class="tab-btn" data-tab="tab-budget" type="button">旅費記帳</button>
         <button class="tab-btn" data-tab="tab-ig" type="button">IG 搜尋</button>
+        <button class="tab-btn" data-tab="tab-attachments" type="button">JR 路線圖</button>
       </nav>
 
       <!-- 橫向可滑動日期跳轉膠囊條 (Day 1 - Day 10) -->
@@ -494,25 +495,84 @@
       </div>
     </section>
 
-    <!-- ==================== 分頁 6：IG 直達搜尋 ==================== -->
+    <!-- ==================== 分頁 6：IG 搜尋 ==================== -->
     <section id="tab-ig" class="tab-panel hidden space-y-4">
       <div class="ehon-card p-4 bg-[#fffaf0]">
         <div class="flex items-center justify-between gap-2 mb-1.5">
-          <h2 class="text-base font-black text-[#3c342b]">📸 IG 地標與美食直達（Day 1–Day 10）</h2>
-          <span class="tag-pill bg-[#f9e8df] text-[#b55f3e]">點擊直連 IG</span>
+          <h2 class="text-base font-black text-[#3c342b]">📸 IG 搜尋・每日景點與美食直達</h2>
+          <span class="tag-pill bg-[#f9e8df] text-[#b55f3e]">點擊直連 Instagram</span>
         </div>
         <p class="text-xs font-bold text-[#6e6255]">
-          點一下每個地標或美食名稱，就會直接開新分頁連到 Instagram 看最新實拍！
+          依照 Day 1–Day 10 整理好所有景點與餐廳，點一下即可直接開啟 Instagram 看實拍照片與打卡地標。
         </p>
       </div>
       <div id="igContainer" class="space-y-3"></div>
     </section>
 
+    <!-- ==================== 分頁 7：JR 路線圖 ==================== -->
+    <section id="tab-attachments" class="tab-panel hidden space-y-4">
+      <div class="ehon-card p-4 bg-[#fffaf0]">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <h2 class="text-base font-black text-[#3c342b]">🗺️ JR 路線圖・Osaka Metro 全線完整版</h2>
+          <span class="tag-pill bg-[#e6efe1] text-[#4d6d40]">離線可用・點擊放大</span>
+        </div>
+        <p class="text-xs font-bold text-[#6e6255]">
+          內嵌繪本風 SVG 向量全線圖，完整收錄 9 大路線每一站站名與代號（含轉乘樞紐），手機點擊可放大滑動查看！
+        </p>
+      </div>
+
+      <div class="ehon-card p-4 bg-[#fffdf9] space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="tag-pill bg-[#f9e8df] text-[#b55f3e] mb-1">Osaka Metro 全 9 條路線完整版</span>
+            <h3 class="text-sm font-black text-[#3c342b]">大阪地下鐵・每一站完整速查圖</h3>
+          </div>
+          <span class="tag-pill bg-[#e4eff5] text-[#457087]">點擊圖面放大</span>
+        </div>
+
+        <button id="openMapModalBtn" type="button" class="block w-full rounded-2xl overflow-hidden border-2 border-[#c5ad8f] bg-[#faf6ee] active:scale-[0.99] transition p-2">
+          <svg id="inlineMetroMap" viewBox="0 0 1120 760" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Osaka Metro 全線完整版路線圖">
+            <!-- 和紙底色與外框 -->
+            <rect width="1120" height="760" rx="18" fill="#faf6ee" />
+            <rect x="10" y="10" width="1100" height="740" rx="14" fill="#fffdf9" stroke="#e0d3bd" stroke-width="2" stroke-dasharray="6 4" />
+
+            <!-- 標題區 -->
+            <text x="32" y="44" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="22" font-weight="900" fill="#3c342b">🏮 Osaka Metro 全線完整路線圖</text>
+            <text x="32" y="64" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="11.5" font-weight="700" fill="#6e6255">完整收錄 M・T・Y・C・S・K・N・I・P 九大路線與每一站站名代號</text>
+
+            <!-- 圖例區 -->
+            <g transform="translate(460, 20)" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="10.5" font-weight="700" fill="#3c342b">
+              <rect x="0" y="0" width="632" height="52" rx="12" fill="#faf6ee" stroke="#c5ad8f" stroke-width="1.5"/>
+              <line x1="14" y1="17" x2="34" y2="17" stroke="#E5171F" stroke-width="5" stroke-linecap="round"/><text x="40" y="21">M 御堂筋線</text>
+              <line x1="130" y1="17" x2="150" y2="17" stroke="#AB177A" stroke-width="5" stroke-linecap="round"/><text x="156" y="21">T 谷町線</text>
+              <line x1="238" y1="17" x2="258" y2="17" stroke="#0078C8" stroke-width="5" stroke-linecap="round"/><text x="264" y="21">Y 四橋線</text>
+              <line x1="346" y1="17" x2="366" y2="17" stroke="#019A66" stroke-width="5" stroke-linecap="round"/><text x="372" y="21">C 中央線</text>
+              <line x1="454" y1="17" x2="474" y2="17" stroke="#E44D93" stroke-width="5" stroke-linecap="round"/><text x="480" y="21">S 千日前線</text>
+
+              <line x1="14" y1="36" x2="34" y2="36" stroke="#814721" stroke-width="5" stroke-linecap="round"/><text x="40" y="40">K 堺筋線</text>
+              <line x1="130" y1="36" x2="150" y2="36" stroke="#99CC00" stroke-width="5" stroke-linecap="round"/><text x="156" y="40">N 長堀鶴見綠地線</text>
+              <line x1="286" y1="36" x2="306" y2="36" stroke="#EE7B1A" stroke-width="5" stroke-linecap="round"/><text x="312" y="40">I 今里筋線</text>
+              <line x1="410" y1="36" x2="430" y2="36" stroke="#00A7E1" stroke-width="5" stroke-linecap="round"/><text x="436" y="40">P 南港港城線</text>
+              <text x="546" y="40" fill="#a85535">★ 難波住宿</text>
+            </g>
+
+            <!-- 路線幾何背景容器（由 JS 精準繪製所有 9 條路線與每一站） -->
+            <g id="fullMetroSvgLayer"></g>
+          </svg>
+        </button>
+        <p class="text-[11px] font-bold text-[#6e6255] text-center">點一下地圖即可開啟全螢幕燈箱，放大並自由拖曳查看每一站站名 🏮</p>
+      </div>
+    </section>
+
   </main>
 
-  <!-- 複製成功 Toast 提示 -->
-  <div id="copyToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#3c342b] text-white text-xs font-black shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
-    已複製！
+  <!-- 路線圖放大檢視燈箱 -->
+  <div id="mapModal" class="fixed inset-0 z-[100] hidden bg-black/85 p-3 flex flex-col items-center justify-center">
+    <div class="w-full max-w-5xl flex items-center justify-between text-white mb-2 px-1">
+      <span class="text-xs font-black">Osaka Metro 全線完整路線圖（可自由捲動放大）</span>
+      <button id="closeMapModalBtn" type="button" class="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-black">關閉 ✕</button>
+    </div>
+    <div id="mapModalContent" class="w-full max-w-5xl max-h-[85vh] overflow-auto rounded-2xl bg-[#faf6ee] p-2"></div>
   </div>
 
   <script>
@@ -998,26 +1058,34 @@
                 <input type="checkbox" class="ehon-check" data-check="${item.id}" ${chk ? 'checked' : ''} />
                 <span class="text-xs font-bold flex-1 ${chk ? 'line-through opacity-55' : 'text-[#3c342b]'}">${item.text}</span>
                 ${item.tag ? `<span class="tag-pill ${tagCls}">${item.tag}</span>` : ''}
-                ${item.custom ? `<button type="button" class="text-[11px] font-bold text-[#b55f3e] underline" data-del-pack="${item.id}">刪</button>` : ''}
+                ${item.custom ? `<button type="button" class="text-[11px] font-bold text-[#b55f3e] px-1" data-del-pack="${item.id}">✕</button>` : ''}
               </label>
             `;
           }).join('');
-          return `<div><h3 class="text-xs font-black text-[#6e6255] mb-1.5 pl-1">● ${g.group}</h3><div class="space-y-1.5">${html}</div></div>`;
+          return `
+            <div>
+              <h3 class="text-xs font-black text-[#6e6255] mb-1.5">${g.group}</h3>
+              <div class="space-y-1.5">${html}</div>
+            </div>
+          `;
         }).join('');
         document.getElementById('packingProgress').textContent = `${done} / ${total}`;
         bindCheckboxes(c, renderPacking);
         c.querySelectorAll('[data-del-pack]').forEach(btn => {
           btn.addEventListener('click', (e) => {
             e.preventDefault();
-            state.customPack = state.customPack.filter(x => x.id !== btn.dataset.delPack);
+            const id = btn.dataset.delPack;
+            state.customPack = state.customPack.filter(x => x.id !== id);
+            delete state.checked[id];
             saveState();
             renderPacking();
           });
         });
       }
 
+      /* ========= 共用勾選綁定小幫手 ========= */
       function bindCheckboxes(container, rerender) {
-        container.querySelectorAll('.ehon-check').forEach(cb => {
+        container.querySelectorAll('[data-check]').forEach(cb => {
           cb.addEventListener('change', () => {
             state.checked[cb.dataset.check] = cb.checked;
             saveState();
@@ -1026,26 +1094,30 @@
         });
       }
 
-      /* ========= 旅費記帳（純記帳，無分帳） ========= */
+      /* ========= 旅費記帳（純記帳版，不含分帳） ========= */
       const rateInput = document.getElementById('rateInput');
       rateInput.value = state.rate;
       rateInput.addEventListener('input', () => {
         const v = parseFloat(rateInput.value);
-        if (!isNaN(v) && v > 0) { state.rate = v; saveState(); renderExpenses(); }
+        if (v > 0) {
+          state.rate = v;
+          saveState();
+          renderExpenses();
+        }
       });
 
       document.getElementById('expenseForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const day = document.getElementById('expDay').value;
-        const cat = document.getElementById('expCat').value;
         const name = document.getElementById('expName').value.trim();
         const amount = parseFloat(document.getElementById('expAmount').value);
         const curr = document.getElementById('expCurr').value;
+        const day = document.getElementById('expDay').value;
+        const cat = document.getElementById('expCat').value;
         if (!name || isNaN(amount) || amount < 0) return;
-        state.expenses.unshift({ id: 'e_' + Date.now(), day, cat, name, amount, curr });
-        saveState();
+        state.expenses.unshift({ id: 'ex_' + Date.now(), day, cat, name, amount, curr });
         document.getElementById('expName').value = '';
         document.getElementById('expAmount').value = '';
+        saveState();
         renderExpenses();
       });
 
@@ -1058,120 +1130,253 @@
 
       function renderExpenses() {
         const rate = state.rate || 0.215;
-        let totalJpy = 0, totalTwd = 0;
+        let totalJpy = 0;
         const catMap = {};
-        state.expenses.forEach(item => {
-          const jpy = item.curr === 'JPY' ? item.amount : item.amount / rate;
-          const twd = item.curr === 'TWD' ? item.amount : item.amount * rate;
+        state.expenses.forEach(ex => {
+          const jpy = ex.curr === 'JPY' ? ex.amount : ex.amount / rate;
           totalJpy += jpy;
-          totalTwd += twd;
-          catMap[item.cat] = (catMap[item.cat] || 0) + twd;
+          catMap[ex.cat] = (catMap[ex.cat] || 0) + jpy;
         });
-
         document.getElementById('totalJpy').textContent = `¥${Math.round(totalJpy).toLocaleString()}`;
-        document.getElementById('totalTwd').textContent = `$${Math.round(totalTwd).toLocaleString()}`;
+        document.getElementById('totalTwd').textContent = `$${Math.round(totalJpy * rate).toLocaleString()}`;
 
-        const statsEl = document.getElementById('categoryStats');
-        const entries = Object.entries(catMap);
-        statsEl.innerHTML = entries.length
-          ? entries.map(([k, v]) => `<span class="tag-pill bg-[#fffdf9] border border-[#c5ad8f] text-[#3c342b]">${k} $${Math.round(v).toLocaleString()}</span>`).join('')
-          : '<span class="text-[#6e6255]">尚未有花費紀錄</span>';
+        document.getElementById('categoryStats').innerHTML = Object.entries(catMap).map(([cat, jpy]) =>
+          `<span class="tag-pill bg-[#fffdf9] border border-[#e0d3bd] text-[#3c342b]">${cat}：¥${Math.round(jpy).toLocaleString()}</span>`
+        ).join('');
 
         const list = document.getElementById('expenseList');
         if (!state.expenses.length) {
-          list.innerHTML = '<p class="text-xs font-bold text-[#6e6255] text-center py-4">還沒有紀錄喔，從上方新增第一筆消費吧！</p>';
+          list.innerHTML = `<div class="text-xs font-bold text-[#6e6255] text-center py-4">目前還沒有記帳紀錄 ✨</div>`;
           return;
         }
-        list.innerHTML = state.expenses.map(item => {
-          const disp = item.curr === 'JPY' ? `¥${item.amount.toLocaleString()}` : `$${item.amount.toLocaleString()}`;
-          const conv = item.curr === 'JPY'
-            ? `≈ $${Math.round(item.amount * rate).toLocaleString()} TWD`
-            : `≈ ¥${Math.round(item.amount / rate).toLocaleString()} JPY`;
+        list.innerHTML = state.expenses.map(ex => {
+          const sym = ex.curr === 'JPY' ? '¥' : '$';
+          const twd = ex.curr === 'JPY' ? Math.round(ex.amount * rate) : Math.round(ex.amount);
           return `
-            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#fffdf9] border border-[#e0d3bd]">
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#fffdf9] border border-[#e6dccb] text-xs">
               <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1">
-                  <span class="tag-pill bg-[#f9e8df] text-[#b55f3e]">${item.day}</span>
-                  <span class="tag-pill bg-[#f0e8d8] text-[#3c342b]">${item.cat}</span>
-                  <span class="text-xs font-black text-[#3c342b] truncate">${item.name}</span>
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="tag-pill bg-[#f0e8d8] text-[#3c342b]">${ex.day}</span>
+                  <span class="tag-pill bg-[#e6efe1] text-[#4d6d40]">${ex.cat}</span>
                 </div>
-                <div class="text-[11px] font-bold text-[#6e6255] mt-0.5">${conv}</div>
+                <div class="font-bold text-[#3c342b] truncate">${ex.name}</div>
               </div>
               <div class="flex items-center gap-2 flex-shrink-0">
-                <span class="text-sm font-black text-[#d47a57]">${disp}</span>
-                <button type="button" class="text-[11px] font-bold text-[#b55f3e] underline" data-del="${item.id}">刪</button>
+                <div class="text-right">
+                  <div class="font-black text-[#3c342b]">${sym}${Number(ex.amount).toLocaleString()}</div>
+                  <div class="text-[10px] font-bold text-[#6e6255]">≈ $${twd.toLocaleString()} TWD</div>
+                </div>
+                <button type="button" class="text-[11px] font-bold text-[#b55f3e] px-1" data-del-exp="${ex.id}">✕</button>
               </div>
             </div>
           `;
         }).join('');
-        list.querySelectorAll('[data-del]').forEach(btn => {
+        list.querySelectorAll('[data-del-exp]').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.expenses = state.expenses.filter(x => x.id !== btn.dataset.del);
+            state.expenses = state.expenses.filter(x => x.id !== btn.dataset.delExp);
             saveState();
             renderExpenses();
           });
         });
       }
 
-      /* ========= 複製文字工具（相容 iframe / 手機） ========= */
-      let toastTimer = null;
-      function copyText(text, msg = '已複製！') {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-        } catch (e) {}
-        document.body.removeChild(ta);
-
-        const toast = document.getElementById('copyToast');
-        toast.textContent = msg;
-        toast.classList.remove('opacity-0');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 1400);
-      }
-
-      /* ========= 渲染 IG 直達搜尋分頁 ========= */
+      /* ========= 渲染 IG 直達搜尋 ========= */
       function renderIgTags() {
         const c = document.getElementById('igContainer');
-        c.innerHTML = IG_HASHTAGS.map((g, idx) => `
-          <div class="ehon-card p-4 bg-[#fffdf9]">
-            <div class="flex items-start justify-between gap-2 mb-2.5">
+        if (!c) return;
+        c.innerHTML = IG_HASHTAGS.map(g => `
+          <div class="ehon-card p-3.5 bg-[#fffdf9]">
+            <div class="flex items-center justify-between gap-2 mb-2">
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="tag-pill bg-[#d47a57] text-white">${g.day}</span>
-                  <span class="text-[11px] font-bold text-[#6e6255]">${g.date}</span>
-                </div>
-                <h3 class="text-sm font-black text-[#3c342b] mt-1">${g.title}</h3>
+                <span class="tag-pill bg-[#f0e8d8] text-[#3c342b] mr-1">${g.day} ${g.date}</span>
+                <span class="text-xs font-black text-[#3c342b]">${g.title}</span>
               </div>
-              <button type="button" data-copy-day="${idx}"
-                class="flex-shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-bold border-2 border-[#c5ad8f] bg-[#fffaf0] text-[#3c342b] active:scale-95 transition">
-                複製當天全部
-              </button>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              ${g.tags.map(tag => {
-                const label = tag.replace(/^#/, '');
-                const url = `https://www.instagram.com/explore/tags/${encodeURIComponent(label)}/`;
-                return `
-                  <a href="${url}" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#f9e8df] text-[#b55f3e] border border-[#e6bfb0] hover:bg-[#f3d4c5] active:scale-95 transition no-underline">
-                    <span>📸</span><span>${label}</span>
-                  </a>
-                `;
+              ${g.tags.map(t => {
+                const clean = t.replace(/^#/, '');
+                const url = `https://www.instagram.com/explore/tags/${encodeURIComponent(clean)}/`;
+                return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="tag-pill bg-[#f9e8df] text-[#a85535] border border-[#e6bfb0] no-underline hover:bg-[#f2d5c6] transition">📸 ${clean}</a>`;
               }).join('')}
             </div>
           </div>
         `).join('');
+      }
 
-        c.querySelectorAll('[data-copy-day]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const group = IG_HASHTAGS[Number(btn.dataset.copyDay)];
-            copyText(group.tags.join(' '), `已複製 ${group.day} 全部標籤`);
+      /* ========= 繪製 Osaka Metro 9 條路線完整版 SVG ========= */
+      function buildFullMetroSvg() {
+        const layer = document.getElementById('fullMetroSvgLayer');
+        if (!layer) return;
+
+        const LINES = [
+          {
+            id: 'M', color: '#E5171F', width: 5.5,
+            stations: [
+              ['M11','江坂',430,105], ['M12','東三國',430,130], ['M13','新大阪',430,155],
+              ['M14','西中島南方',430,180], ['M15','中津',430,205], ['M16','梅田',430,235],
+              ['M17','淀屋橋',430,275], ['M18','本町',430,315], ['M19','心齋橋',430,360],
+              ['M20','難波',430,415], ['M21','大國町',430,460], ['M22','動物園前',430,505],
+              ['M23','天王寺',430,550], ['M24','昭和町',430,582], ['M25','西田邊',430,608],
+              ['M26','長居',430,634], ['M27','我孫子',430,660], ['M28','北花田',430,684],
+              ['M29','新金岡',430,708], ['M30','中百舌鳥',430,732]
+            ]
+          },
+          {
+            id: 'Y', color: '#0078C8', width: 4.5,
+            stations: [
+              ['Y11','西梅田',370,235], ['Y12','肥後橋',370,275], ['Y13','本町',370,315],
+              ['Y14','四橋',370,360], ['Y15','難波',370,415], ['Y16','大國町',370,460],
+              ['Y17','花園町',370,505], ['Y18','岸里',370,545], ['Y19','玉出',370,585],
+              ['Y20','北加賀屋',370,625], ['Y21','住之江公園',370,670]
+            ]
+          },
+          {
+            id: 'K', color: '#814721', width: 4.5,
+            stations: [
+              ['K11','天神橋筋六丁目',535,205], ['K12','扇町',535,235], ['K13','南森町',535,265],
+              ['K14','北濱',535,290], ['K15','堺筋本町',535,315], ['K16','長堀橋',535,360],
+              ['K17','日本橋',535,415], ['K18','惠美須町',535,465], ['K19','動物園前',535,505],
+              ['K20','天下茶屋',535,565]
+            ]
+          },
+          {
+            id: 'T', color: '#AB177A', width: 4.5,
+            stations: [
+              ['T11','大日',840,115], ['T12','守口',840,145], ['T13','太子橋今市',840,175],
+              ['T14','千林大宮',780,175], ['T15','關目高殿',720,175], ['T16','野江內代',665,175],
+              ['T17','都島',615,175], ['T18','天神橋筋六丁目',535,205], ['T19','中崎町',480,220],
+              ['T20','東梅田',480,245], ['T21','南森町',535,265], ['T22','天滿橋',615,280],
+              ['T23','谷町四丁目',615,315], ['T24','谷町六丁目',615,360], ['T25','谷町九丁目',615,415],
+              ['T26','四天王寺前夕陽丘',615,465], ['T27','天王寺',615,515], ['T28','阿倍野',615,555],
+              ['T29','文之里',655,585], ['T30','田邊',695,608], ['T31','駒川中野',735,632],
+              ['T32','平野',780,656], ['T33','喜連瓜破',830,680], ['T34','出戶',880,680],
+              ['T35','長原',930,680], ['T36','八尾南',980,680]
+            ]
+          },
+          {
+            id: 'C', color: '#019A66', width: 4.8,
+            stations: [
+              ['C10','宇宙廣場',105,400], ['C11','大阪港',145,355], ['C12','朝潮橋',195,315],
+              ['C13','弁天町',250,315], ['C14','九條',295,315], ['C15','阿波座',335,315],
+              ['C16','本町',430,315], ['C17','堺筋本町',535,315], ['C18','谷町四丁目',615,315],
+              ['C19','森之宮',700,315], ['C20','綠橋',770,315], ['C21','深江橋',835,315],
+              ['C22','高井田',900,315], ['C23','長田',965,315]
+            ]
+          },
+          {
+            id: 'S', color: '#E44D93', width: 4.5,
+            stations: [
+              ['S11','野田阪神',210,245], ['S12','玉川',245,270], ['S13','阿波座',335,315],
+              ['S14','西長堀',335,360], ['S15','櫻川',335,415], ['S16','難波',430,415],
+              ['S17','日本橋',535,415], ['S18','谷町九丁目',615,415], ['S19','鶴橋',700,415],
+              ['S20','今里',770,415], ['S21','新深江',835,415], ['S22','小路',890,440],
+              ['S23','北巽',930,470], ['S24','南巽',975,500]
+            ]
+          },
+          {
+            id: 'N', color: '#99CC00', width: 4.5,
+            stations: [
+              ['N11','大正',250,435], ['N12','巨蛋前千代崎',285,395], ['N13','西長堀',335,360],
+              ['N14','西大橋',355,360], ['N15','心齋橋',430,360], ['N16','長堀橋',535,360],
+              ['N17','松屋町',575,360], ['N18','谷町六丁目',615,360], ['N19','玉造',670,360],
+              ['N20','森之宮',700,315], ['N21','大阪商務園區',725,270], ['N22','京橋',760,235],
+              ['N23','蒲生四丁目',815,235], ['N24','今福鶴見',875,235], ['N25','橫堤',935,235],
+              ['N26','鶴見綠地',990,235], ['N27','門真南',1045,235]
+            ]
+          },
+          {
+            id: 'I', color: '#EE7B1A', width: 4,
+            stations: [
+              ['I11','井高野',890,105], ['I12','瑞光四丁目',890,130], ['I13','大道豐里',890,152],
+              ['I14','太子橋今市',840,175], ['I15','清水',840,200], ['I16','新森古市',815,216],
+              ['I17','關目成育',790,226], ['I18','蒲生四丁目',815,235], ['I19','鴫野',790,275],
+              ['I20','綠橋',770,315], ['I21','今里',770,415]
+            ]
+          },
+          {
+            id: 'P', color: '#00A7E1', width: 4,
+            stations: [
+              ['P09','宇宙廣場',105,400], ['P10','貿易中心前',105,440], ['P11','中埠頭',105,480],
+              ['P12','港城西',105,520], ['P13','港城東',105,560], ['P14','渡輪碼頭',145,605],
+              ['P15','南港東',195,635], ['P16','南港口',250,655], ['P17','平林',305,665],
+              ['P18','住之江公園',370,670]
+            ]
+          }
+        ];
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const makeEl = (tag, attrs) => {
+          const el = document.createElementNS(svgNS, tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+          return el;
+        };
+
+        // 1. 先畫路線
+        LINES.forEach(line => {
+          const d = line.stations.map((s, i) => `${i === 0 ? 'M' : 'L'} ${s[2]} ${s[3]}`).join(' ');
+          layer.appendChild(makeEl('path', {
+            d, fill: 'none', stroke: line.color, 'stroke-width': line.width,
+            'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '0.92'
+          }));
+        });
+
+        // 2. 畫站點與名稱（避免重複疊字）
+        const seenLabel = new Set();
+        LINES.forEach(line => {
+          line.stations.forEach(([code, name, x, y]) => {
+            const isNamba = name === '難波' && code === 'M20';
+            layer.appendChild(makeEl('circle', {
+              cx: x, cy: y, r: isNamba ? 7 : 4.2,
+              fill: isNamba ? '#d47a57' : '#fffdf9',
+              stroke: isNamba ? '#3c342b' : line.color,
+              'stroke-width': isNamba ? 2.5 : 2
+            }));
+
+            const key = `${x}_${y}`;
+            if (seenLabel.has(key)) return;
+            seenLabel.add(key);
+
+            // 預設文字位置避讓
+            let tx = x + 7, ty = y + 3, anchor = 'start';
+            if (['西梅田','肥後橋','四橋','花園町','岸里','玉出','北加賀屋','住之江公園','西長堀','櫻川','野田阪神','玉川','大阪港','中埠頭','貿易中心前','宇宙廣場','港城西','港城東'].includes(name)) {
+              tx = x - 7; anchor = 'end';
+            }
+            if (['本町','堺筋本町','谷町四丁目','森之宮','綠橋','深江橋','高井田','長田','鶴橋','今里','新深江','松屋町','西大橋','蒲生四丁目','今福鶴見','橫堤','鶴見綠地','門真南','千林大宮','關目高殿','野江內代','都島'].includes(name)) {
+              tx = x; ty = y - 8; anchor = 'middle';
+            }
+            if (name === '難波') {
+              tx = x + 10; ty = y - 8; anchor = 'start';
+            }
+
+            const t = makeEl('text', {
+              x: tx, y: ty, 'text-anchor': anchor,
+              'font-family': "'Zen Maru Gothic','Noto Sans TC',sans-serif",
+              'font-size': isNamba ? '11.5' : '8.8',
+              'font-weight': isNamba ? '900' : '700',
+              fill: isNamba ? '#a85535' : '#3c342b'
+            });
+            t.textContent = isNamba ? `★ ${name} (${code})` : `${name}`;
+            layer.appendChild(t);
           });
+        });
+
+        // 3. 補上關鍵對外方向貼紙
+        const badges = [
+          { x: 24, y: 120, w: 125, text: '← 往神戶三宮 (JR)', bg: '#e4eff5', border: '#5e8fa8', fg: '#3a6378' },
+          { x: 965, y: 120, w: 125, text: '往京都站 (JR) →', bg: '#e6efe1', border: '#7a9a6c', fg: '#4d6d40' },
+          { x: 24, y: 270, w: 125, text: '← 往 USJ (西九條)', bg: '#e4eff5', border: '#5e8fa8', fg: '#3a6378' },
+          { x: 965, y: 398, w: 125, text: '往奈良 (近鐵) →', bg: '#e6efe1', border: '#7a9a6c', fg: '#4d6d40' },
+          { x: 485, y: 695, w: 175, text: '✈️ 南海 Rapi:t 往關西機場', bg: '#f9e8df', border: '#d47a57', fg: '#a85535' }
+        ];
+        badges.forEach(b => {
+          layer.appendChild(makeEl('rect', { x: b.x, y: b.y, width: b.w, height: 24, rx: 10, fill: b.bg, stroke: b.border, 'stroke-width': 1.5 }));
+          const bt = makeEl('text', {
+            x: b.x + b.w / 2, y: b.y + 15.5, 'text-anchor': 'middle',
+            'font-family': "'Zen Maru Gothic','Noto Sans TC',sans-serif",
+            'font-size': '10', 'font-weight': '900', fill: b.fg
+          });
+          bt.textContent = b.text;
+          layer.appendChild(bt);
         });
       }
 
@@ -1181,6 +1386,7 @@
         const num = Number(hashMatch[1]);
         if (num >= 1 && num <= 10) { state.activeDay = num; state.tab = 'tab-itinerary'; }
       }
+      buildFullMetroSvg();
       updateControlBtns();
       updateCountdown();
       setInterval(updateCountdown, 60000);
@@ -1192,6 +1398,23 @@
       renderExpenses();
       renderIgTags();
       switchTab(state.tab);
+
+      /* ========= 附件路線圖燈箱 ========= */
+      const mapModal = document.getElementById('mapModal');
+      const mapModalContent = document.getElementById('mapModalContent');
+      const openMapModalBtn = document.getElementById('openMapModalBtn');
+      const closeMapModalBtn = document.getElementById('closeMapModalBtn');
+      const inlineMetroMap = document.getElementById('inlineMetroMap');
+      if (openMapModalBtn && closeMapModalBtn && mapModal && inlineMetroMap && mapModalContent) {
+        openMapModalBtn.addEventListener('click', () => {
+          mapModalContent.innerHTML = inlineMetroMap.outerHTML;
+          mapModal.classList.remove('hidden');
+        });
+        closeMapModalBtn.addEventListener('click', () => mapModal.classList.add('hidden'));
+        mapModal.addEventListener('click', (e) => {
+          if (e.target === mapModal) mapModal.classList.add('hidden');
+        });
+      }
     })();
   </script>
 </body>
