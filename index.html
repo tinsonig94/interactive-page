@@ -196,6 +196,30 @@
     }
     .pop-in { animation: popIn 0.28s ease-out both; }
 
+    /* 櫻花飄落動畫層 */
+    .sakura-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 40;
+    }
+    .sakura-petal {
+      position: absolute;
+      top: -10%;
+      background: linear-gradient(135deg, #ffd6e0 0%, #ffacc5 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.72;
+      animation: sakuraFall linear infinite;
+    }
+    @keyframes sakuraFall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.78; }
+      90% { opacity: 0.65; }
+      100% { transform: translate3d(80px, 110vh, 0) rotate(360deg); opacity: 0; }
+    }
+    body.reduce-motion .sakura-layer { display: none; }
+
     .tag-pill {
       display: inline-flex;
       align-items: center;
@@ -208,18 +232,20 @@
   </style>
 </head>
 <body class="pb-16">
+  <!-- 櫻花飄落背景層 -->
+  <div id="sakuraLayer" class="sakura-layer" aria-hidden="true"></div>
 
   <header class="sticky-header px-3 pt-2.5 pb-2 shadow-sm">
     <div class="max-w-3xl mx-auto">
       <div class="flex items-center justify-between gap-2 mb-2">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="text-xl" aria-hidden="true">🏮</span>
+          <span class="text-xl" aria-hidden="true">🌸</span>
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-black leading-tight truncate text-[#3c342b]">
-              帶著婉僑飛京阪神2027！
+              帶著婉僑飛京阪神2027 ✿
             </h1>
-            <p class="text-[11px] font-bold text-[#6e6255] truncate">
-              4/14–4/23｜10 天 9 夜・2-4-3 零行李折返
+            <p class="text-[11px] font-bold text-[#a85535] truncate">
+              婉僑初飛小蜜月・4/14–4/23 關西十日遊
             </p>
           </div>
         </div>
@@ -238,11 +264,11 @@
       <nav class="flex items-center gap-1 bg-[#f0e8d8] p-1 rounded-2xl mb-2 overflow-x-auto no-scrollbar" aria-label="主要分頁">
         <button class="tab-btn active" data-tab="tab-itinerary" type="button">行程總覽</button>
         <button class="tab-btn" data-tab="tab-shopping" type="button">必買必玩</button>
-        <button class="tab-btn" data-tab="tab-booking" type="button">預約檢核</button>
-        <button class="tab-btn" data-tab="tab-packing" type="button">行李清單</button>
         <button class="tab-btn" data-tab="tab-budget" type="button">旅費記帳</button>
         <button class="tab-btn" data-tab="tab-ig" type="button">IG 搜尋</button>
         <button class="tab-btn" data-tab="tab-attachments" type="button">JR 路線圖</button>
+        <button class="tab-btn" data-tab="tab-booking" type="button">預約檢核</button>
+        <button class="tab-btn" data-tab="tab-packing" type="button">行李清單</button>
       </nav>
 
       <div id="dateJumpStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" aria-label="每日快速跳轉"></div>
@@ -584,12 +610,12 @@
         {
           id: 1, label: 'Day 1', date: '4/14', week: '三', city: '神戶', bg: 'card-kobe', stay: exactMapLink('神戶三宮大和 Roynet PREMIER', URLS.hotelKobe),
           title: '關西機場 → 神戶三宮晚間適應',
-          transport: '長榮 BR130（13:35 台北 → 17:15 關西 T1）→ 利木津巴士 1F 6 號站牌（約 65 分鐘直達三宮）→ 地下街步行進飯店約 5 分鐘。',
+          transport: '🚌 <b>去桃園機場：</b>大有巴士 <b>1968</b>（捷運新店站前廣場 5、6 號停靠區發車 → 經新店區公所／七張／大坪林／秀朗橋／東森廣場／景安／中和國民運動中心／恩主公醫院 → 桃園機場 T1/T2，建議搭 <b>09:30</b> 或 <b>10:10</b> 班次）<br>長榮 BR130（13:35 台北 → 17:15 關西 T1）→ 利木津巴士 1F 6 號站牌（約 65 分鐘直達三宮）→ 地下街步行進飯店約 5 分鐘。',
           spots: `正選：飯店放行李、${mapLink('三宮中心街', '三宮センター街')}＆${mapLink('舊居留地', '神戸旧居留地')}夜景｜備選：${mapLink('生田神社')}外圍、藥妝超商補貨｜雨備：${mapLink('Santica 地下街', 'さんちか Santica 神戸')}直連飯店。`,
           dinner: `【主推】${exactMapLink('賀正軒 三宮店', URLS.gashoken)}｜【備案】${mapLink('魚駅前 サンキタ総本店')}、${mapLink('蛸の壺 本店', '蛸の壺 本店 三宮')}、${mapLink('麺屋 鯖の上にも三年')}。`,
           lateSnack: `${mapLink('ISUZU BAKERY 三宮本店', 'ISUZU BAKERY 三宮本店')}（視抵達時間買，不硬留當隔天早餐）。`,
           conclusion: '順順落地、零壓力進神戶：不趕商場、不搶甜點，吃碗熱拉麵洗塵就收工。',
-          notes: '利木津巴士抓 1 小時出關，現場售票機買票彈性最高；ISUZU 抵達約 19:30–20:00，視營業狀況加碼。',
+          notes: '🚌 <b>1968 巴士（往機場）：</b>時刻表（2025/7/1 起）為首站捷運新店站發車時間，其餘站依路況提前候車；去程 BR130 為 13:35 起飛，建議搭 <b>09:30（趟次 7）</b>或 <b>10:10（趟次 8）</b>。<br>利木津巴士抓 1 小時出關，現場售票機買票彈性最高；ISUZU 抵達約 19:30–20:00，視營業狀況加碼。',
           highlight: '必逛：舊居留地歐風建築夜間散步｜必買：超商／藥妝先買水、機能飲料、休足時間。'
         },
         {
@@ -674,7 +700,7 @@
           lunch: `園內彈性解決（${mapLink('奇諾比奧咖啡店 USJ', 'キノピオカフェ USJ')}／侏羅紀周邊）。`,
           dinner: `【主推】${exactMapLink('やさい串巻き なるとや 本店', URLS.narutoya)}（距飯店步行 3–5 分）｜【備案】${mapLink('つるとんたん 宗右衛門町店')}、${mapLink('どうとんぼり神座 道頓堀店')}。`,
           conclusion: '全趟最高能的一天：靠 Express Pass 省力玩透 USJ，回難波走幾步就吃得到蔬菜串捲慶功。',
-          notes: '必約：USJ＋Express Pass 4（2027/02 初買）；なるとや（2027/03 下旬約）。07:30–08:00 出門，隨身帶雨衣鞋套；原蜘蛛人已停運。',
+          notes: '必約：USJ＋Express Pass 4（2027/02 初買）；なるとや（2027/03 下旬約）。07:30–08:00 出門，隨身帶雨衣鞋套；原蜘蛛人已停運。<br>🎒 <b>USJ 寄物避坑規則：</b>① <b>飛天翼龍</b>抓最嚴（排隊中途全寄物含眼鏡，憑證勿弄丟）；② <b>侏羅紀乘船遊</b>不強制寄物，想寄請備 <b>100 日圓硬幣</b>（會退幣），必穿雨衣；③ <b>瑪利歐賽車</b>小包可隨身、<b>耀西冒險</b>帽子需拿下、<b>咚奇剛</b>包放座位下；④ <b>哈利波特禁忌之旅</b>沿途置物無縫接軌排隊、<b>鷹馬飛行</b>大包放月台。',
           highlight: '必玩：超級任天堂世界、侏羅紀公園｜必買：無敵星星爆米花桶、造型頭套、園區鐵盒餅乾。'
         },
         {
@@ -684,7 +710,7 @@
           spots: `共同：${mapLink('木津市場', '大阪木津卸売市場')}｜方案 A（市區）：淀屋橋 Paris-h → 梅田（${mapLink('阪急百貨 B1', '阪急うめだ本店')}、${mapLink('大丸梅田 13F', '大丸梅田店')} 任天堂／寶可夢、${mapLink('LUCUA @cosme', 'LUCUA 大阪')}、${mapLink('Grand Front 無印', 'グランフロント大阪 無印良品')}、${mapLink('Yodobashi／LINKS', 'ヨドバシカメラ マルチメディア梅田')}、${mapLink('三番街吉伊卡哇', 'ちいかわらんど 大阪梅田店')}）｜方案 B（奈良）：${mapLink('奈良公園')}看鹿 1.5–2 小時。`,
           breakfast: `共同早午餐：${mapLink('木津魚市食堂')}。`,
           lunch: `方案 A：${mapLink('きじ 梅田')}／${mapLink('総大醤 大阪')}｜方案 B：${mapLink('志津香 公園店 奈良')}。`,
-          snack: `方案 A：${mapLink('Paris-h 淀屋橋', 'Paris-h 淀屋橋')}｜方案 B：${mapLink('中谷堂 奈良')}＋${mapLink('大佛布丁 近鐵奈良站', '大仏プリン 近鉄奈良駅')}。`,
+          snack: `方案 A：${mapLink('Paris-h 淀屋橋', 'Paris-h 淀屋橋')}＋${mapLink('grenier 梅田店', 'grenier グルニエ 梅田店')}（焦糖烤布蕾千層酥）＋${mapLink('Afternoon Tea LOVE & TABLE', 'Afternoon Tea LOVE & TABLE ルクア大阪')}（LUCUA 大阪水果千層蛋糕）｜方案 B：${mapLink('中谷堂 奈良')}＋${mapLink('大佛布丁 近鐵奈良站', '大仏プリン 近鉄奈良駅')}。`,
           dinner: `【正選】${exactMapLink('Makino 難波千日前店', URLS.makino)}（現炸天婦羅吧台，營業至 21:30）｜【備案】${mapLink('串かつだるま（達摩炸串）難波本店', '串かつだるま なんば本店')}、${mapLink('花くじら 本店')}。`,
           souvenir: `${mapLink('りくろーおじさんの店 難波本店', 'りくろーおじさんの店 なんば本店')}、${mapLink('551 蓬萊 本店', '551蓬莱 本店')}。`,
           conclusion: '彈性掃貨收尾日：早起吃海鮮後依體力二選一，晚上改吃現炸 Makino 天婦羅清爽收尾。',
@@ -694,13 +720,13 @@
         {
           id: 10, label: 'Day 10', date: '4/23', week: '五', city: '返台', bg: 'card-osaka', stay: '溫暖的家',
           title: '難波 → 關西機場 T1（BR131 返台）',
-          transport: '09:30 退房過馬路步行 2 分至南海難波 → 南海特急 Rapi:t 約 34–38 分直達關西 T1 → BR131（13:10 → 15:05 台北）。',
+          transport: '09:30 退房過馬路步行 2 分至南海難波 → 南海特急 Rapi:t 約 34–38 分直達關西 T1 → BR131（13:10 → 15:05 台北）→ 🚌 <b>大有巴士 1968 返家</b>（桃園機場一航發車 → 恩主公醫院／中正里一／景安／南勢角／秀朗橋／大坪林／七張／新店區公所／捷運新店站）。',
           spots: `正選：約 10:15–10:30 抵${mapLink('關西機場 T1', '関西国際空港 第1ターミナル')}報到、安檢後免稅區最後採買（留 40–50 分）。`,
           breakfast: 'Paris-h 或 Rikuro（配超商咖啡）。',
           dinner: '機上餐／返台享用台灣美食。',
           souvenir: `機場補貨：${mapLink('黑船 QUOLOFUNE 關西國際機場', '黒船 関西国際空港')}。`,
           conclusion: '優雅返台不慌張：住南海站旁的最大紅利，睡飽退房對號直達機場完美回家。',
-          notes: 'Rapi:t 全車對號座建議線上或前一天劃位。飛安：行動電源手提（機上勿用）；剪刀／逾 60cm 腳架托運；隨身液體 ≤100ml 裝夾鏈袋。',
+          notes: 'Rapi:t 全車對號座建議線上或前一天劃位。飛安：行動電源手提（機上勿用）；剪刀／逾 60cm 腳架托運；隨身液體 ≤100ml 裝夾鏈袋。<br>🚌 <b>1968 巴士（桃園機場一航往新店）：</b>BR131 預計 15:05 抵達，出關領完行李可銜接 <b>15:50（趟次 12）</b>、<b>16:30（趟次 13）</b>或 <b>17:25（趟次 14）</b>。',
           highlight: '必買：黑船 QUOLOFUNE、Royce 生巧克力（加購保冷袋）、白色戀人等機場經典款。'
         }
       ];
@@ -735,7 +761,7 @@
         { day: 'Day 6', date: '4/19 (一)', title: '清水寺 → 祇園 → 河原町 → 平等寺 → 新風館', tags: ['#清水寺', '#二三年坂', '#産寧坂', '#祇園', '#花見小路', '#鴨川', '#四条河原町', '#平等寺', '#因幡堂', '#六貓御守', '#新風館', '#七味家本舗', '#ARABICA京都東山', '#鍵善良房', '#いづ重', '#三嶋亭', '#モリタ屋', '#京都壽喜燒'] },
         { day: 'Day 7', date: '4/20 (二)', title: '京都 → 大阪難波＆道頓堀遊船', tags: ['#大阪旅行', '#難波', '#道頓堀', '#WonderCruise', '#グリコサイン', '#固力果', '#法善寺横丁', '#心斎橋', '#とんかつ中村', '#月化粧', '#わなか', '#美津の', '#福太郎', '#大阪燒', '#大阪グルメ'] },
         { day: 'Day 8', date: '4/21 (三)', title: '日本環球影城（USJ）全日', tags: ['#USJ', '#日本環球影城', '#ユニバ', '#スーパーニンテンドーワールド', '#超級任天堂世界', '#瑪利歐賽車', '#奇諾比奧咖啡店', '#侏羅紀公園', '#哈利波特魔法世界', '#無敵星星爆米花桶', '#なるとや', '#やさい串巻きなるとや', '#難波居酒屋'] },
-        { day: 'Day 9', date: '4/22 (四)', title: '木津市場 → 梅田／奈良 → 難波收尾', tags: ['#木津市場', '#木津魚市食堂', '#Parish', '#梅田', '#阪急うめだ本店', '#大丸梅田', '#吉伊卡哇', '#奈良公園', '#志津香', '#中谷堂', '#大仏プリン', '#Makino難波千日前', '#まきの天ぷら', '#りくろーおじさんの店', '#Rikuro', '#551蓬莱'] },
+        { day: 'Day 9', date: '4/22 (四)', title: '木津市場 → 梅田／奈良 → 難波收尾', tags: ['#木津市場', '#木津魚市食堂', '#Parish', '#grenier梅田', '#焦糖千層酥', '#AfternoonTeaLOVEandTABLE', '#水果千層蛋糕', '#梅田', '#阪急うめだ本店', '#大丸梅田', '#吉伊卡哇', '#奈良公園', '#志津香', '#中谷堂', '#大仏プリン', '#Makino難波千日前', '#まきの天ぷら', '#りくろーおじさんの店', '#Rikuro', '#551蓬莱'] },
         { day: 'Day 10', date: '4/23 (五)', title: '難波 → 關西機場 T1（BR131 返台）', tags: ['#関西国際空港', '#關西機場', '#南海ラピート', '#Rapit', '#黑船', '#QUOLOFUNE', '#Royce', '#關西伴手禮', '#帶著婉僑飛京阪神2027', '#蜜月旅行'] }
       ];
 
@@ -758,7 +784,7 @@
         { group: '證件與金融', items: [
           { id: 'p1', text: '護照（效期滿 6 個月）＋影本／電子備份', tag: '隨身' },
           { id: 'p2', text: '機票與三段飯店訂房確認單', tag: '隨身' },
-          { id: 'p3', text: '信用卡、日幣現金、Apple Wallet ICOCA', tag: '隨身' },
+          { id: 'p3', text: '信用卡、日幣現金（備 100 日圓硬幣：USJ 寄物用）、ICOCA', tag: '隨身' },
           { id: 'p4', text: '網卡／eSIM、Visit Japan Web 截圖、旅平險', tag: '隨身' }
         ]},
         { group: '3C／攝影', items: [
@@ -804,6 +830,22 @@
         const h = Math.floor((diff / 3600000) % 24);
         const m = Math.floor((diff / 60000) % 60);
         document.getElementById('countdownHours').textContent = `${h} 時 ${m} 分`;
+      }
+
+      /* 產生飄落櫻花花瓣 */
+      function initSakura() {
+        const layer = document.getElementById('sakuraLayer');
+        if (!layer) return;
+        const count = 16;
+        let html = '';
+        for (let i = 0; i < count; i++) {
+          const left = Math.random() * 100;
+          const size = 9 + Math.random() * 9;
+          const dur = 8 + Math.random() * 8;
+          const delay = Math.random() * 10;
+          html += `<span class="sakura-petal" style="left:${left.toFixed(1)}%;width:${size.toFixed(1)}px;height:${(size * 0.72).toFixed(1)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${delay.toFixed(1)}s;"></span>`;
+        }
+        layer.innerHTML = html;
       }
 
       const jumpStrip = document.getElementById('dateJumpStrip');
@@ -1010,6 +1052,7 @@
 
       const hashMatch = (location.hash || '').match(/^#(?:day|d)(\d+)$/i);
       if (hashMatch) { const num = Number(hashMatch[1]); if (num >= 1 && num <= 10) { state.activeDay = num; state.tab = 'tab-itinerary'; } }
+      initSakura();
       buildFullMetroSvg(); updateControlBtns(); updateCountdown(); setInterval(updateCountdown, 60000);
       renderJumpStrip(); renderDays(); renderShopping(); renderBooking(); renderPacking(); renderExpenses(); renderIgTags(); switchTab(state.tab);
 
