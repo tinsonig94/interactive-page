@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>帶著婉僑飛京阪神2027！</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Zen Maru Gothic & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --washi: #faf6ee;
+      --washi-dark: #f0e8d8;
+      --ink: #3c342b;
+      --ink-soft: #6e6255;
+      --wood: #c5ad8f;
+      --matcha: #7a9a6c;
+      --matcha-soft: #e6efe1;
+      --terracotta: #d47a57;
+      --terracotta-soft: #f9e8df;
+      --water: #5e8fa8;
+      --water-soft: #e4eff5;
+      --white: #fffdf9;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background-color: var(--washi);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--washi);
+      background-image:
+        radial-gradient(rgba(197, 173, 143, 0.25) 1px, transparent 1px),
+        radial-gradient(rgba(122, 154, 108, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      overflow-x: hidden;
+    }
+
+    body.reduce-motion,
+    body.reduce-motion * {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    .ehon-card {
+      background-color: var(--white);
+      border: 2.5px solid var(--wood);
+      border-radius: 22px;
+      box-shadow: 0 5px 0 rgba(197, 173, 143, 0.35);
+    }
+
+    .card-kobe { background: linear-gradient(180deg, #f3f9fc 0%, #fffdf9 100%); border-color: #9cbccf; }
+    .card-kyoto { background: linear-gradient(180deg, #f3f8ef 0%, #fffdf9 100%); border-color: #a6bd9b; }
+    .card-osaka { background: linear-gradient(180deg, #fdf4ef 0%, #fffdf9 100%); border-color: #d9a791; }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(250, 246, 238, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--washi-dark);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background-color: var(--white);
+      border: 2px solid var(--wood);
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .jump-pill:active { transform: scale(0.95); }
+    .jump-pill.active {
+      background-color: var(--terracotta);
+      border-color: #b55f3e;
+      color: #fff;
+      box-shadow: 0 2px 0 rgba(181, 95, 62, 0.4);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 64px;
+      padding: 8px 4px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      transition: all 0.15s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background-color: var(--matcha);
+      color: #fff;
+      box-shadow: 0 3px 0 #5b784e;
+    }
+
+    .day-badge-box {
+      width: 82px;
+      min-width: 82px;
+      height: 60px;
+      flex-shrink: 0;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      background-color: var(--white);
+      box-shadow: 0 3px 0 rgba(60, 52, 43, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .day-badge-num { font-size: 16px; font-weight: 900; line-height: 1.05; white-space: nowrap; color: var(--ink); }
+    .day-badge-date { font-size: 11px; font-weight: 700; margin-top: 3px; white-space: nowrap; color: var(--ink-soft); }
+
+    .day-card {
+      scroll-margin-top: 158px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .day-card.hidden-day { display: none; }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 6px;
+      margin-left: 3px;
+      margin-right: 2px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #3a6378;
+      background-color: #e4eff5;
+      border: 1px solid #a6c4d4;
+      text-decoration: none;
+      white-space: nowrap;
+      vertical-align: middle;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .map-btn:hover { background-color: #cde0eb; }
+    .map-btn:active { transform: scale(0.95); }
+
+    .ehon-check {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border: 2px solid var(--wood);
+      border-radius: 7px;
+      background-color: var(--white);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .ehon-check:checked {
+      background-color: var(--matcha);
+      border-color: #5b784e;
+    }
+    .ehon-check:checked::after {
+      content: '✓';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pop-in { animation: popIn 0.28s ease-out both; }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <header class="sticky-header px-3 pt-2.5 pb-2 shadow-sm">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xl" aria-hidden="true">🏮</span>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-black leading-tight truncate text-[#3c342b]">
+              帶著婉僑飛京阪神2027！
+            </h1>
+            <p class="text-[11px] font-bold text-[#6e6255] truncate">
+              4/14–4/23｜10 天 9 夜・2-4-3 零行李折返
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button id="toggleFocusBtn" type="button"
+            class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border-2 border-[#c5ad8f] bg-[#fffdf9] text-[#3c342b] active:scale-95 transition">
+            全部展開
+          </button>
+          <button id="toggleMotionBtn" type="button" title="切換減少動態效果"
+            class="px-2 py-1.5 rounded-full text-[11px] font-bold border-2 border-[#c5ad8f] bg-[#fffdf9] text-[#6e6255] active:scale-95 transition">
+            動態開
+          </button>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 bg-[#f0e8d8] p-1 rounded-2xl mb-2 overflow-x-auto no-scrollbar" aria-label="主要分頁">
+        <button class="tab-btn active" data-tab="tab-itinerary" type="button">行程總覽</button>
+        <button class="tab-btn" data-tab="tab-shopping" type="button">必買必玩</button>
+        <button class="tab-btn" data-tab="tab-booking" type="button">預約檢核</button>
+        <button class="tab-btn" data-tab="tab-packing" type="button">行李清單</button>
+        <button class="tab-btn" data-tab="tab-budget" type="button">旅費記帳</button>
+        <button class="tab-btn" data-tab="tab-ig" type="button">IG 搜尋</button>
+        <button class="tab-btn" data-tab="tab-attachments" type="button">JR 路線圖</button>
+      </nav>
+
+      <div id="dateJumpStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" aria-label="每日快速跳轉"></div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-3 pt-4 space-y-5">
+
+    <!-- ==================== 分頁 1：行程總覽 ==================== -->
+    <section id="tab-itinerary" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="ehon-card p-4 bg-[#fffdf9] flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="tag-pill bg-[#f9e8df] text-[#b55f3e]">✈️ 出發倒數</span>
+            <span class="text-xs font-bold text-[#6e6255]">2027/04/14 13:35</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="countdownDays" class="text-4xl font-black text-[#d47a57]">--</span>
+            <span class="text-sm font-bold text-[#3c342b]">天</span>
+            <span id="countdownHours" class="text-xs font-bold text-[#6e6255] ml-auto">-- 時 -- 分</span>
+          </div>
+          <p class="text-[11px] font-bold text-[#7a9a6c] mt-1">長榮航空 BR130 準備啟程 🌿</p>
+        </div>
+
+        <div class="ehon-card p-4 bg-[#fffdf9] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="tag-pill bg-[#e4eff5] text-[#457087]">長榮航空來回航班</span>
+            <span class="text-[11px] font-bold text-[#6e6255]">關西機場 T1</span>
+          </div>
+          <div class="text-xs space-y-1.5 font-bold">
+            <div class="flex items-center justify-between bg-[#f3f9fc] px-2.5 py-1.5 rounded-xl border border-[#d6e7f0]">
+              <span>去程 4/14 (三) BR130</span>
+              <span class="text-[#457087]">13:35 → 17:15</span>
+            </div>
+            <div class="flex items-center justify-between bg-[#fdf4ef] px-2.5 py-1.5 rounded-xl border border-[#f0d8cb]">
+              <span>回程 4/23 (五) BR131</span>
+              <span class="text-[#b55f3e]">13:10 → 15:05</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心守則與住宿架構（使用 Google Maps 實測官方 Place URL） -->
+      <div class="ehon-card p-4 bg-[#fffaf0]">
+        <h2 class="text-sm font-black text-[#3c342b] flex items-center gap-1.5 mb-2.5">
+          <span>📌</span> 核心守則・2-4-3 零行李折返
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3 text-xs">
+          <div class="rounded-xl p-2.5 bg-[#e4eff5] border border-[#b9d4e3]">
+            <div class="font-black text-[#3a6378]">神戶｜2 晚（4/14–16）</div>
+            <div class="font-bold text-[#3c342b] mt-0.5">
+              神戶三宮大和 Roynet PREMIER
+              <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x60008fbf01afd78b:0x734158a79460d3b7" target="_blank" rel="noopener noreferrer" class="map-btn">📍 地圖</a>
+            </div>
+          </div>
+          <div class="rounded-xl p-2.5 bg-[#e6efe1] border border-[#bcd1b0]">
+            <div class="font-black text-[#4d6d40]">京都｜4 晚（4/16–20）</div>
+            <div class="font-bold text-[#3c342b] mt-0.5">
+              京都 Terrace 八條東口大和 Roynet PREMIER
+              <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x6001092dd3222eed:0x3515522466c34b81" target="_blank" rel="noopener noreferrer" class="map-btn">📍 地圖</a>
+            </div>
+          </div>
+          <div class="rounded-xl p-2.5 bg-[#f9e8df] border border-[#e6bfb0]">
+            <div class="font-black text-[#a85535]">難波｜3 晚（4/20–23）</div>
+            <div class="font-bold text-[#3c342b] mt-0.5">
+              大阪難波站前日和飯店
+              <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7fb200c1341:0x19b02d333501beb9" target="_blank" rel="noopener noreferrer" class="map-btn">📍 地圖</a>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+          <span class="tag-pill bg-[#fff] border border-[#c5ad8f] text-[#3c342b]">🚫 零高樓層／觀景台／摩天輪／大眾溫泉</span>
+          <span class="tag-pill bg-[#fff] border border-[#c5ad8f] text-[#3c342b]">⛩️ 寺社限定 3 處：伏見稻荷・清水寺・平等寺</span>
+        </div>
+      </div>
+
+      <!-- 關西超市必買全攻略 -->
+      <div class="ehon-card p-4 bg-gradient-to-br from-[#fff8ec] to-[#f9e8df] border-[#d9a791]">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h2 class="text-sm sm:text-base font-black text-[#b55f3e] flex items-center gap-1.5">
+            <span>🛒</span> 關西超市必買全攻略（水果＆伴手禮）
+          </h2>
+          <span class="tag-pill bg-[#d47a57] text-white">4 月春季版</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-2.5">
+          <div class="bg-[#fffdf9] rounded-xl p-2.5 border border-[#e6bfb0]">
+            <div class="font-black text-[#b55f3e] mb-0.5">🍓 4 月必買水果</div>
+            <p class="text-[#3c342b] font-medium leading-relaxed">奈良「古都華」、淡雪白草莓、福岡「甘王」、清見橘、不知火／凸頂柑、熊本／高知切盒哈密瓜與小玉西瓜、青森富士蘋果。</p>
+          </div>
+          <div class="bg-[#fffdf9] rounded-xl p-2.5 border border-[#e6bfb0]">
+            <div class="font-black text-[#b55f3e] mb-0.5">🥛 飲料／乳品／微醺</div>
+            <p class="text-[#3c342b] font-medium leading-relaxed">明治好喝牛奶（おいしい牛乳）、R-1 優格、OHAYO 焦糖烤布蕾冰淇淋、午後の紅茶、三得利 HOROYOI 微醺／-196℃ 季節限定調酒。</p>
+          </div>
+          <div class="bg-[#fffdf9] rounded-xl p-2.5 border border-[#e6bfb0]">
+            <div class="font-black text-[#b55f3e] mb-0.5">🍪 零食／茶包（可托運帶回）</div>
+            <p class="text-[#3c342b] font-medium leading-relaxed">Calbee 堅あげポテト洋芋片、Bourbon 阿爾福巧克力餅乾、UHA 味覺糖、UHA 軟糖、日東紅茶皇家奶茶包、辻利抹茶歐蕾沖泡粉、一蘭／日清拉麵。</p>
+          </div>
+          <div class="bg-[#fffdf9] rounded-xl p-2.5 border border-[#e6bfb0]">
+            <div class="font-black text-[#b55f3e] mb-0.5">🧂 調味料／料理包（煮婦最愛）</div>
+            <p class="text-[#3c342b] font-medium leading-relaxed">敘敘苑燒肉醬、久原本家茅乃舍高湯包（百貨／大超市）、S&B 柚子胡椒／七味粉、Kewpie 胡麻醬、日清炸雞粉、濃郁玉米濃湯包。</p>
+          </div>
+          <div class="bg-[#fffdf9] rounded-xl p-2.5 border border-[#e6bfb0] sm:col-span-2">
+            <div class="font-black text-[#b55f3e] mb-0.5">🍱 宵夜／熟食（回飯店吃）</div>
+            <p class="text-[#3c342b] font-medium leading-relaxed">半熟蛋、明太子御飯糰、生魚片／壽司拼盤、唐揚炸雞、玉子燒、布丁（Morozoff 或 Glico プッチンプリン）。</p>
+          </div>
+        </div>
+        <div class="bg-[#fffdf9] rounded-xl p-2.5 border-2 border-dashed border-[#d47a57] text-[11px] font-bold flex flex-wrap gap-x-4 gap-y-1">
+          <span class="text-[#6e6255]">• 晚上 <b>20:00–21:00</b> 後常貼 20%–30% OFF 折扣貼紙</span>
+          <span class="text-[#6e6255]">• 推薦超市：三宮 <b>KOHYO</b>、京都 <b>成城石井/AEON</b>、難波 <b>LIFE/玉出</b></span>
+          <span class="text-[#b55f3e]">• ⚠️ 檢疫規定：新鮮水果、含肉製品嚴禁帶回台灣！</span>
+        </div>
+      </div>
+
+      <div id="daysContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== 分頁 2：必買必玩 ==================== -->
+    <section id="tab-shopping" class="tab-panel hidden space-y-4">
+      <div class="ehon-card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-black text-[#3c342b]">🎁 Day 1–Day 10 必買＆必玩總整理</h2>
+          <span id="shopProgress" class="tag-pill bg-[#e6efe1] text-[#4d6d40]">0 / 0</span>
+        </div>
+        <div id="shopProgressBarWrap" class="w-full h-2.5 bg-[#f0e8d8] rounded-full overflow-hidden mb-3">
+          <div id="shopProgressBar" class="h-full bg-[#7a9a6c] transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="shoppingListContainer" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：預約檢核 ==================== -->
+    <section id="tab-booking" class="tab-panel hidden space-y-4">
+      <div class="ehon-card p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-base font-black text-[#3c342b]">📅 關鍵預約與購票檢核表</h2>
+          <span id="bookingProgress" class="tag-pill bg-[#f9e8df] text-[#b55f3e]">0 / 0</span>
+        </div>
+        <p class="text-xs font-bold text-[#6e6255] mb-3">依時間軸排列，點擊即可打勾並自動保存進手機瀏覽器。</p>
+        <div id="bookingListContainer" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 4：行李清單 ==================== -->
+    <section id="tab-packing" class="tab-panel hidden space-y-4">
+      <div class="ehon-card p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-base font-black text-[#3c342b]">🧳 行李清單（已排除 Nintendo Switch）</h2>
+          <span id="packingProgress" class="tag-pill bg-[#e4eff5] text-[#457087]">0 / 0</span>
+        </div>
+        <p class="text-xs font-bold text-[#6e6255] mb-3">
+          已依飛安規範標註 <span class="tag-pill bg-[#f9e8df] text-[#b55f3e]">隨身手提</span> 與 <span class="tag-pill bg-[#e4eff5] text-[#457087]">托運</span>。
+        </p>
+        <form id="addPackingForm" class="flex gap-2 mb-4">
+          <input id="customPackInput" type="text" placeholder="新增自訂行李項目..." required
+            class="flex-1 px-3 py-2 rounded-xl border-2 border-[#c5ad8f] bg-[#fffdf9] text-xs font-bold outline-none focus:border-[#7a9a6c]" />
+          <button type="submit"
+            class="px-3.5 py-2 rounded-xl bg-[#7a9a6c] text-white text-xs font-black shadow-[0_2px_0_#5b784e] active:translate-y-0.5 transition">
+            ＋ 新增
+          </button>
+        </form>
+        <div id="packingListContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 5：旅費記帳 ==================== -->
+    <section id="tab-budget" class="tab-panel hidden space-y-4">
+      <div class="ehon-card p-4 bg-[#fffaf0]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-base font-black text-[#3c342b]">💴 旅費記帳</h2>
+          <label class="flex items-center gap-1.5 text-xs font-bold bg-[#fffdf9] px-2.5 py-1 rounded-full border border-[#c5ad8f]">
+            <span>匯率 1 JPY =</span>
+            <input id="rateInput" type="number" step="0.001" min="0.01" class="w-16 text-center font-black text-[#b55f3e] bg-transparent outline-none" />
+            <span>TWD</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-center">
+          <div class="bg-[#fffdf9] rounded-xl p-3 border border-[#e0d3bd]">
+            <div class="text-[11px] font-bold text-[#6e6255]">總花費（JPY）</div>
+            <div id="totalJpy" class="text-lg font-black text-[#3c342b] mt-0.5">¥0</div>
+          </div>
+          <div class="bg-[#fffdf9] rounded-xl p-3 border border-[#e0d3bd]">
+            <div class="text-[11px] font-bold text-[#6e6255]">總花費（換算 TWD）</div>
+            <div id="totalTwd" class="text-lg font-black text-[#d47a57] mt-0.5">$0</div>
+          </div>
+        </div>
+        <div id="categoryStats" class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold"></div>
+      </div>
+
+      <form id="expenseForm" class="ehon-card p-4 space-y-2.5">
+        <h3 class="text-sm font-black text-[#3c342b]">＋ 新增一筆消費</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="expDay" class="px-3 py-2 rounded-xl border-2 border-[#c5ad8f] bg-[#fffdf9] text-sm font-bold outline-none">
+            <option value="Day 1">Day 1 (4/14)</option>
+            <option value="Day 2">Day 2 (4/15)</option>
+            <option value="Day 3">Day 3 (4/16)</option>
+            <option value="Day 4">Day 4 (4/17)</option>
+            <option value="Day 5">Day 5 (4/18)</option>
+            <option value="Day 6">Day 6 (4/19)</option>
+            <option value="Day 7">Day 7 (4/20)</option>
+            <option value="Day 8">Day 8 (4/21)</option>
+            <option value="Day 9">Day 9 (4/22)</option>
+            <option value="Day 10">Day 10 (4/23)</option>
+          </select>
+          <select id="expCat" class="px-3 py-2 rounded-xl border-2 border-[#c5ad8f] bg-[#fffdf9] text-sm font-bold outline-none">
+            <option value="餐飲">🍽️ 餐飲</option>
+            <option value="交通">🚃 交通</option>
+            <option value="門票體驗">🎟️ 門票體驗</option>
+            <option value="購物伴手禮">🛍️ 購物伴手禮</option>
+            <option value="住宿">🏨 住宿</option>
+            <option value="其他">📦 其他</option>
+          </select>
+          <input id="expName" type="text" placeholder="項目名稱（例：Makino 天婦羅）" required
+            class="col-span-2 px-3 py-2 rounded-xl border-2 border-[#c5ad8f] bg-[#fffdf9] text-sm font-bold outline-none focus:border-[#7a9a6c]" />
+          <input id="expAmount" type="number" step="any" min="0" placeholder="金額" required
+            class="px-3 py-2 rounded-xl border-2 border-[#c5ad8f] bg-[#fffdf9] text-sm font-bold outline-none focus:border-[#7a9a6c]" />
+          <select id="expCurr" class="px-3 py-2 rounded-xl border-2 border-[#c5ad8f] bg-[#fffdf9] text-sm font-bold outline-none">
+            <option value="JPY">JPY (日圓 ¥)</option>
+            <option value="TWD">TWD (台幣 $)</option>
+          </select>
+          <button type="submit"
+            class="col-span-2 py-2.5 rounded-xl bg-[#7a9a6c] text-white font-black text-sm shadow-[0_3px_0_#5b784e] active:translate-y-0.5 transition">
+            加入記帳明細
+          </button>
+        </div>
+      </form>
+
+      <div class="ehon-card p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-black text-[#3c342b]">📋 記帳明細</h3>
+          <button id="clearExpBtn" type="button" class="text-[11px] font-bold text-[#6e6255] hover:text-[#b55f3e]">清空紀錄</button>
+        </div>
+        <div id="expenseList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 6：IG 搜尋 ==================== -->
+    <section id="tab-ig" class="tab-panel hidden space-y-4">
+      <div class="ehon-card p-4 bg-[#fffaf0]">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <h2 class="text-base font-black text-[#3c342b]">📸 IG 搜尋・每日景點與美食直達</h2>
+          <span class="tag-pill bg-[#f9e8df] text-[#b55f3e]">點擊直連 Instagram</span>
+        </div>
+        <p class="text-xs font-bold text-[#6e6255]">
+          依照 Day 1–Day 10 整理好所有景點與餐廳，點一下即可直接開啟 Instagram 看實拍照片與打卡地標。
+        </p>
+      </div>
+      <div id="igContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== 分頁 7：JR 路線圖 ==================== -->
+    <section id="tab-attachments" class="tab-panel hidden space-y-4">
+      <div class="ehon-card p-4 bg-[#fffaf0]">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <h2 class="text-base font-black text-[#3c342b]">🗺️ JR 路線圖・Osaka Metro 全線完整版</h2>
+          <span class="tag-pill bg-[#e6efe1] text-[#4d6d40]">離線可用・點擊放大</span>
+        </div>
+        <p class="text-xs font-bold text-[#6e6255]">
+          內嵌繪本風 SVG 向量全線圖，完整收錄 9 大路線每一站站名與代號（含轉乘樞紐），手機點擊可放大滑動查看！
+        </p>
+      </div>
+
+      <div class="ehon-card p-4 bg-[#fffdf9] space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="tag-pill bg-[#f9e8df] text-[#b55f3e] mb-1">Osaka Metro 全 9 條路線完整版</span>
+            <h3 class="text-sm font-black text-[#3c342b]">大阪地下鐵・每一站完整速查圖</h3>
+          </div>
+          <span class="tag-pill bg-[#e4eff5] text-[#457087]">點擊圖面放大</span>
+        </div>
+
+        <button id="openMapModalBtn" type="button" class="block w-full rounded-2xl overflow-hidden border-2 border-[#c5ad8f] bg-[#faf6ee] active:scale-[0.99] transition p-2">
+          <svg id="inlineMetroMap" viewBox="0 0 1120 760" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Osaka Metro 全線完整版路線圖">
+            <rect width="1120" height="760" rx="18" fill="#faf6ee" />
+            <rect x="10" y="10" width="1100" height="740" rx="14" fill="#fffdf9" stroke="#e0d3bd" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="32" y="44" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="22" font-weight="900" fill="#3c342b">🏮 Osaka Metro 全線完整路線圖</text>
+            <text x="32" y="64" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="11.5" font-weight="700" fill="#6e6255">完整收錄 M・T・Y・C・S・K・N・I・P 九大路線與每一站站名代號</text>
+
+            <g transform="translate(460, 20)" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="10.5" font-weight="700" fill="#3c342b">
+              <rect x="0" y="0" width="632" height="52" rx="12" fill="#faf6ee" stroke="#c5ad8f" stroke-width="1.5"/>
+              <line x1="14" y1="17" x2="34" y2="17" stroke="#E5171F" stroke-width="5" stroke-linecap="round"/><text x="40" y="21">M 御堂筋線</text>
+              <line x1="130" y1="17" x2="150" y2="17" stroke="#AB177A" stroke-width="5" stroke-linecap="round"/><text x="156" y="21">T 谷町線</text>
+              <line x1="238" y1="17" x2="258" y2="17" stroke="#0078C8" stroke-width="5" stroke-linecap="round"/><text x="264" y="21">Y 四橋線</text>
+              <line x1="346" y1="17" x2="366" y2="17" stroke="#019A66" stroke-width="5" stroke-linecap="round"/><text x="372" y="21">C 中央線</text>
+              <line x1="454" y1="17" x2="474" y2="17" stroke="#E44D93" stroke-width="5" stroke-linecap="round"/><text x="480" y="21">S 千日前線</text>
+              <line x1="14" y1="36" x2="34" y2="36" stroke="#814721" stroke-width="5" stroke-linecap="round"/><text x="40" y="40">K 堺筋線</text>
+              <line x1="130" y1="36" x2="150" y2="36" stroke="#99CC00" stroke-width="5" stroke-linecap="round"/><text x="156" y="40">N 長堀鶴見綠地線</text>
+              <line x1="286" y1="36" x2="306" y2="36" stroke="#EE7B1A" stroke-width="5" stroke-linecap="round"/><text x="312" y="40">I 今里筋線</text>
+              <line x1="410" y1="36" x2="430" y2="36" stroke="#00A7E1" stroke-width="5" stroke-linecap="round"/><text x="436" y="40">P 南港港城線</text>
+              <text x="546" y="40" fill="#a85535">★ 難波住宿</text>
+            </g>
+
+            <g id="fullMetroSvgLayer"></g>
+          </svg>
+        </button>
+        <p class="text-[11px] font-bold text-[#6e6255] text-center">點一下地圖即可開啟全螢幕燈箱，放大並自由拖曳查看每一站站名 🏮</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="mapModal" class="fixed inset-0 z-[100] hidden bg-black/85 p-3 flex flex-col items-center justify-center">
+    <div class="w-full max-w-5xl flex items-center justify-between text-white mb-2 px-1">
+      <span class="text-xs font-black">Osaka Metro 全線完整路線圖（可自由捲動放大）</span>
+      <button id="closeMapModalBtn" type="button" class="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-black">關閉 ✕</button>
+    </div>
+    <div id="mapModalContent" class="w-full max-w-5xl max-h-[85vh] overflow-auto rounded-2xl bg-[#faf6ee] p-2"></div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'kansai2027_ehon_v7';
+
+      /* 產生 Google Maps 按鈕小幫手 */
+      function mapLink(label, query = label) {
+        const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        return `${label}<a href="${url}" target="_blank" rel="noopener noreferrer" class="map-btn">📍 地圖</a>`;
+      }
+
+      function exactMapLink(label, url) {
+        return `${label}<a href="${url}" target="_blank" rel="noopener noreferrer" class="map-btn">📍 地圖</a>`;
+      }
+
+      /* 常用官方實測精準連結 */
+      const URLS = {
+        hotelKobe: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x60008fbf01afd78b:0x734158a79460d3b7',
+        hotelKyoto: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6001092dd3222eed:0x3515522466c34b81',
+        hotelOsaka: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7fb200c1341:0x19b02d333501beb9',
+        gashoken: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x60008ee4a8747f7b:0xac2b4c2b2f62ba82',
+        ishidaya: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x60008f02756a046d:0xd598fece9782489c',
+        hirokawa: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6001a9ff6bf393a5:0x4bf001256f08461c',
+        mishimatei: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x60010893bebb4cad:0x4ab0acc694762572',
+        narutoya: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e76baf9a14cf:0x5c237a56610e6e63',
+        makino: 'https://maps.app.goo.gl/LRGee9vkX2jbgi758?g_st=il'
+      };
+
+      /* ========= 完整 10 天行程資料 ========= */
+      const DAYS = [
+        {
+          id: 1, label: 'Day 1', date: '4/14', week: '三', city: '神戶', bg: 'card-kobe', stay: exactMapLink('神戶三宮大和 Roynet PREMIER', URLS.hotelKobe),
+          title: '關西機場 → 神戶三宮晚間適應',
+          transport: '長榮 BR130（13:35 台北 → 17:15 關西 T1）→ 利木津巴士 1F 6 號站牌（約 65 分鐘直達三宮）→ 地下街步行進飯店約 5 分鐘。',
+          spots: `正選：飯店放行李、${mapLink('三宮中心街', '三宮センター街')}＆${mapLink('舊居留地', '神戸旧居留地')}夜景｜備選：${mapLink('生田神社')}外圍、藥妝超商補貨｜雨備：${mapLink('Santica 地下街', 'さんちか Santica 神戸')}直連飯店。`,
+          dinner: `【主推】${exactMapLink('賀正軒 三宮店', URLS.gashoken)}｜【備案】${mapLink('魚駅前 サンキタ総本店')}、${mapLink('蛸の壺 本店', '蛸の壺 本店 三宮')}、${mapLink('麺屋 鯖の上にも三年')}。`,
+          lateSnack: `${mapLink('ISUZU BAKERY 三宮本店', 'ISUZU BAKERY 三宮本店')}（視抵達時間買，不硬留當隔天早餐）。`,
+          conclusion: '順順落地、零壓力進神戶：不趕商場、不搶甜點，吃碗熱拉麵洗塵就收工。',
+          notes: '利木津巴士抓 1 小時出關，現場售票機買票彈性最高；ISUZU 抵達約 19:30–20:00，視營業狀況加碼。',
+          highlight: '必逛：舊居留地歐風建築夜間散步｜必買：超商／藥妝先買水、機能飲料、休足時間。'
+        },
+        {
+          id: 2, label: 'Day 2', date: '4/15', week: '四', city: '神戶', bg: 'card-kobe', stay: exactMapLink('神戶三宮大和 Roynet PREMIER', URLS.hotelKobe),
+          title: '北野異人館 → 南京町 → 神戶港區',
+          transport: '三宮→北野（步行或 City Loop 巴士約 10–15 分）→ 南京町／港區（約 15–20 分）→ 港區回三宮（地鐵／JR 約 5–10 分）。',
+          spots: `正選：${mapLink('北野異人館', '北野異人館街')}外觀、${mapLink('南京町', '南京町 神戸')}、${mapLink('元町／舊居留地', '神戸元町')}、${mapLink('神戶港區', '神戸ハーバーランド')}海邊平地散步（不上塔與摩天輪）｜備選：${mapLink('元町高架下', '元町高架下商店街')}、${mapLink('BE KOBE', 'BE KOBE メリケンパーク')}｜雨備：${mapLink('átoa 水族館', 'átoa 神戸')}、${mapLink('umie', '神戸ハーバーランド umie')}／${mapLink('大丸神戶店')}。`,
+          breakfast: `${mapLink('ISUZU BAKERY 元町店')}｜【備案】${mapLink('Comme Chinois', 'Comme Chinois 三宮')}、${mapLink('パン焼きどころ RIKI')}。`,
+          lunch: `【主推】${mapLink('餃子大學 元町店', '餃子大學 元町')}｜【備案】${mapLink('三宮一貫樓 本店')}、${mapLink('グリル一平 元町東店')}、${mapLink('つけ麺 繁田', 'つけ麺 繁田 神戶')}。`,
+          snack: `上午點心：${mapLink('神戶六甲牧場 北野本店')}＋${mapLink('FREUNDLIEB 本店', 'FREUNDLIEB 本店 神戶')}｜下午茶：【主推】${mapLink('HARBS 大丸神戶店')}（備案：${mapLink('Morozoff 神戶本店')}、${mapLink("L'AVENUE", "L'AVENUE 神戶")}、${mapLink('觀音屋 元町本店')}、${mapLink('PATISSERIE TOOTH TOOTH 本店')}）。`,
+          dinner: `【主推】${exactMapLink('神戶牛 炭火燒肉 石田屋。（Hanare の上 別館）', URLS.ishidaya)}｜【備案】${mapLink('KOBE 133 俱樂部', 'KOBE 133 俱樂部 三宮')}、${mapLink('彩ダイニング 三宮')}、${mapLink('燒肉 たけ田 三宮')}。`,
+          conclusion: '神戶港區浪漫＋和牛主場：白天慢逛補 HARBS、晚上專心享受炭火神戶牛燒肉。',
+          notes: '⚠️ 重要提醒：Google Maps 顯示石田屋。（Hanare の上 別館）週四公休！Day 2 是 4/15（週四），2027/02 初訂位時務必確認是否改訂三宮其他分店。Comme Chinois、RIKI 熱門品易完售建議早去；HARBS 平日下午較好排。',
+          highlight: '必玩：風見雞館外觀打卡、海邊散步＋BE KOBE 合照｜必買：FREUNDLIEB 蝴蝶酥／餅乾禮盒、ISUZU 麵包、Morozoff 布丁。'
+        },
+        {
+          id: 3, label: 'Day 3', date: '4/16', week: '五', city: '京都', bg: 'card-kyoto', stay: `${exactMapLink('京都 Terrace 八條東口大和 Roynet PREMIER', URLS.hotelKyoto)}（換宿 1/2）`,
+          title: '神戶 → 京都車站室內逛街',
+          transport: 'JR 新快速：JR 三宮 → JR 京都（約 52 分鐘，免轉車）→ 八條東口步行約 2 分鐘至飯店。',
+          spots: `正選：寄放行李、${mapLink('京都伊勢丹', 'ジェイアール京都伊勢丹')}／${mapLink('Porta', '京都ポルタ')}／${mapLink('Yodobashi 京都', 'ヨドバシカメラ マルチメディア京都')}｜備選：地鐵烏丸線去${mapLink('四條河原町', '四条河原町')}／${mapLink('錦市場', '錦市場 京都')}探路（約 5–8 分）｜雨備：${mapLink('京都水族館')}、車站連通商場。`,
+          breakfast: `${mapLink('DONQ 三宮本店')}｜【備案】${mapLink('ISUZU BAKERY 三宮本店')}、超商補給。`,
+          snack: `下午茶＆採買：${mapLink('中村藤吉 京都站店', '中村藤吉 京都駅店')}＋${mapLink('志津屋 SIZUYA 京都站店', '志津屋 京都駅')}（炸牛排三明治／KARUNE）｜【備案】${mapLink('阿闍梨餅 京都伊勢丹')}、${mapLink('Malebranche 京都站', 'Malebranche 京都駅')}。`,
+          dinner: `【主推】${mapLink('名代豬排 かつくら 京都站大樓店', 'かつくら 京都駅ビル店')}｜【備案】${mapLink('麵匠 taka松 京都站大樓店', '麺匠たか松 京都駅ビル店')}、${mapLink('博多だるま 京都拉麵小路')}、${mapLink('本家第一旭 本店')}、${mapLink('新福菜館 本店')}。`,
+          conclusion: '無痛換宿日：退房拿袋麵包上車，中午前抵達京都站放完行李就是輕鬆室內逛街。',
+          notes: '建議 10:00 退房買完 DONQ 直接搭新快速。中村藤吉京都站店常需排隊，等太久就把抹茶主戰場留給 Day 5 宇治。',
+          highlight: '必逛：京都車站大階段光影／空中徑路｜必買：Malebranche 茶之菓、阿闍梨餅（當晚吃最佳）、志津屋炸牛排三明治。'
+        },
+        {
+          id: 4, label: 'Day 4', date: '4/17', week: '六', city: '嵐山', bg: 'card-kyoto', stay: exactMapLink('京都 Terrace 八條東口大和 Roynet PREMIER', URLS.hotelKyoto),
+          title: '嵐山自然風光＆米其林鰻魚',
+          transport: 'JR 嵯峨野線：京都站 → 嵯峨嵐山站（約 16–20 分鐘，免轉車），原線往返。',
+          spots: `正選：${mapLink('渡月橋', '渡月橋 嵐山')}、${mapLink('竹林小徑', '竹林の小径 嵐山')}（不進野宮神社）、嵐山大街；體驗擇 1–2（11:00 前桂川手划船／屋形船、${mapLink('嵯峨野小火車', 'トロッコ嵯峨駅')} 5 號富貴號、人力車）｜備選：${mapLink('中之島公園', '嵐山公園 中之島地区')}、${mapLink('和服森林', 'キモノフォレスト 嵐山')}｜雨備：${mapLink('福田美術館')}、${mapLink('昇龍苑', '嵐山 昇龍苑')}。`,
+          breakfast: `志津屋三明治或${mapLink('喫茶ヤマモト 嵐山')}。`,
+          lunch: `【主推】${exactMapLink('鰻魚屋 廣川', URLS.hirokawa)}｜【備案】${mapLink('嵐山 うな秀')}、${mapLink('嵐山よしむら')}、${mapLink('鯛匠 HANANA', '鯛匠 HANANA 嵐山')}、${mapLink('湯豆腐 嵯峨野')}。`,
+          snack: `${mapLink('良彌 本店', '良彌 本店 嵐山')}＋${mapLink('京豆庵 嵐山')}｜【備案】${mapLink('嵐山櫻餅 稲')}、${mapLink('米飛兔烘焙坊 嵐山', 'みっふぃ桜ベーカリー 嵐山')}、${mapLink('%ARABICA 京都嵐山店', '% ARABICA 京都嵐山店')}。`,
+          dinner: `【主推】${mapLink('嵐山烏龍麵 おづる', '嵐山うどん おづる')}｜【備案】${mapLink('天丼 まきの 京都')}、${mapLink('東洋亭 京都站', '東洋亭 京都駅')}。`,
+          conclusion: '山水慢活＋米其林鰻魚：避開週六午後人潮，上午搭船看竹林、中午廣川就是滿分。',
+          notes: '必約：午餐廣川（2027/02 初搶訂）；小火車（2027/03/17 09:00 台灣時間開搶）。週六建議 09:00–09:30 出門，桂川遊船趁 11:00 前搭人最少。',
+          highlight: '必玩：桂川手划船／屋形船或小火車 5 號富貴號、渡月橋／竹林合照｜必買：米飛兔烘焙坊麵包與雜貨、嵐山櫻餅 稲。'
+        },
+        {
+          id: 5, label: 'Day 5', date: '4/18', week: '日', city: '宇治', bg: 'card-kyoto', stay: exactMapLink('京都 Terrace 八條東口大和 Roynet PREMIER', URLS.hotelKyoto),
+          title: '伏見稻荷大社 ＋ 宇治抹茶慢活',
+          transport: 'JR 奈良線：京都→稻荷（約 5 分）→ 稻荷→宇治（約 20 分）→ 宇治→京都快速（約 17 分）。',
+          spots: `正選：${mapLink('伏見稻荷大社')}（平緩段千本鳥居）、${mapLink('宇治平等院表參道', '平等院表参道')}＆${mapLink('宇治川河畔', '宇治川')}｜備選：${mapLink('橘島／塔之島', '宇治公園 塔の島')}、${mapLink('源氏物語博物館', '宇治市源氏物語ミュージアム')}周邊｜雨備：${mapLink('茶づな', 'お茶と宇治のまち歴史公園 茶づな')}、${mapLink('錦市場', '錦市場 京都')}／河原町拱廊。`,
+          lunch: `【主推】${mapLink('中村藤吉 宇治本店', '中村藤吉 本店 宇治')}／${mapLink('伊藤久右衛門 宇治本店')}。`,
+          snack: `抹茶甜點：${mapLink('増田茶舗 宇治')}｜【備案】${mapLink('三星園 上林三入 宇治')}。`,
+          dinner: `【主推】${mapLink('馬耳東風 焼鳥 京都')}｜【備案】${mapLink('山元麵藏 京都')}、${mapLink('錦市場', '錦市場 京都')}（富美家、三木雞卵、こんなもんじゃ）。`,
+          conclusion: '鳥居打卡＋宇治抹茶全攻略：一條 JR 奈良線順順走完，晚上串燒配酒剛剛好。',
+          notes: '週日伏見稻荷建議 09:00 前後到只走平緩段；中村藤吉宇治本店先抽號碼牌再逛表參道。山元麵藏備案須於 2027/04/15 23:00 搶訂。',
+          highlight: '必玩：千本鳥居平緩段對稱照、宇治川河畔吃抹茶放空｜必買：狐狸繪馬／小御守、中村藤吉／伊藤久右衛門茶包與夾心餅乾。'
+        },
+        {
+          id: 6, label: 'Day 6', date: '4/19', week: '一', city: '清水', bg: 'card-kyoto', stay: exactMapLink('京都 Terrace 八條東口大和 Roynet PREMIER', URLS.hotelKyoto),
+          title: '清水寺 → 祇園 → 河原町 → 平等寺 → 新風館',
+          transport: '去程計程車直上清水寺（約 10–12 分）→ 中後段步行往西（東山→祇園→鴨川→河原町→平等寺）→ 回程地鐵烏丸線回京都站（約 4–6 分）。',
+          spots: `正選：${mapLink('清水寺')}、${mapLink('二三年坂', '三年坂 産寧坂 京都')}、${mapLink('寧寧之道', 'ねねの道')}、${mapLink('祇園花見小路', '花見小路')}、${mapLink('鴨川', '鴨川 四条大橋')}、${mapLink('四條河原町', '四条河原町')}、${mapLink('平等寺', '平等寺 因幡堂')}（17:00 關門）、${mapLink('新風館', '新風館 京都')}｜備選：${mapLink('白川南通')}、${mapLink('石塀小路')}、${mapLink('先斗町')}、${mapLink('錦市場', '錦市場 京都')}｜雨備：${mapLink('新京極／寺町通', '新京極商店街')}、${mapLink('高島屋', '京都髙島屋')}／${mapLink('藤井大丸')}、${mapLink('新風館', '新風館 京都')}。`,
+          lunch: `【主推】${mapLink('いづ重', 'いづ重 祇園')}｜【備案】${mapLink('ひさご', 'ひさご 京都 東山')}、${mapLink('祇をん う桶や う')}。`,
+          snack: `小食＆茶室：${mapLink('七味家本舖', '七味家本舗 清水')}＋${mapLink('%ARABICA 京都東山店', '% ARABICA 京都東山店')}＋${mapLink('鍵善良房 四條本店', '鍵善良房 四条本店')}｜【備案】${mapLink('無碍山房', '無碍山房 京都')}。`,
+          dinner: `【主推】京都和牛壽喜燒（${exactMapLink('三嶋亭 本店', URLS.mishimatei)}／${mapLink('モリタ屋 木屋町店')}，距 Day 2 燒肉剛好 4 天）｜【備案】${mapLink('武藏迴轉壽司 京都')}。`,
+          conclusion: '經典京都壓軸＋壽喜燒儀式感：單向下坡不走回頭路，完美拉開燒肉與壽喜燒距離。',
+          notes: '必約：晚餐壽喜燒老舖（2027/02 初訂位）。硬性時間：平等寺 17:00 關門務必先去。寺社內多禁架三腳架。',
+          highlight: '必玩：清水舞台遠眺、二三年坂＆鴨川傍晚散步｜必買：平等寺「六貓（無病息災）御守」＆健康鈴鐺、七味家七味粉、祇園辻利捲心酥、京都限定吉伊卡哇。'
+        },
+        {
+          id: 7, label: 'Day 7', date: '4/20', week: '二', city: '難波', bg: 'card-osaka', stay: `${exactMapLink('大阪難波站前日和飯店', URLS.hotelOsaka)}（換宿 2/2）`,
+          title: '京都 → 大阪難波＆道頓堀遊船',
+          transport: 'JR 新快速京都→大阪（約 29 分）轉御堂筋線→難波（約 8–10 分），步行約 5–7 分至飯店（或近鐵直達難波約 50–55 分）。',
+          spots: `正選：放行李、${mapLink('道頓堀')}＋${mapLink('Wonder Cruise', 'ワンダークルーズ 道頓堀')}、${mapLink('法善寺橫丁', '法善寺横丁')}、${mapLink('心齋橋', '心斎橋筋商店街')}｜備選：${mapLink('美國村', 'アメリカ村 大阪')}、${mapLink('道具屋筋', '千日前道具屋筋商店街')}｜雨備：${mapLink('大丸心齋橋', '大丸心斎橋店')}／${mapLink('PARCO', '心斎橋PARCO')}。`,
+          lunch: `【主推】${mapLink('とんかつ中村', 'とんかつ中村 難波')}｜【備案】${mapLink('北極星 心齋橋本店')}。`,
+          snack: `${mapLink('月化粧 難波店', '月化粧 難波')}＋${mapLink('章魚燒 わなか 千日前本店', 'たこ焼道楽 わなか 千日前本店')}｜【備案】${mapLink('夫婦善哉 法善寺')}。`,
+          dinner: `【主推】${mapLink('美津の 道頓堀')}／${mapLink('福太郎 本店', '福太郎 本店 難波')}（牛筋蔥燒可點）｜【備案】${mapLink('千房 道頓堀')}。`,
+          conclusion: '切換大阪熱鬧模式：最後一次換宿完成，空手遊船逛道頓堀、大啖粉物小吃。',
+          notes: '美津の／福太郎尖峰常排 30–60 分鐘，建議避開 19:00；御堂筋線走到飯店約 5–7 分鐘（南海難波只要約 2 分鐘）。',
+          highlight: '必玩：道頓堀 Wonder Cruise（水上拍固力果跑跑人）｜必買：月化粧、心齋橋藥妝集中滿額退稅。'
+        },
+        {
+          id: 8, label: 'Day 8', date: '4/21', week: '三', city: 'USJ', bg: 'card-osaka', stay: exactMapLink('大阪難波站前日和飯店', URLS.hotelOsaka),
+          title: '日本環球影城（USJ）全日',
+          transport: '阪神難波線至西九條（約 10 分）轉 JR 夢咲線至環球城站（約 5 分）；含轉乘全程約 22–25 分鐘，原線往返。',
+          spots: `正選：${mapLink('USJ 全日', 'ユニバーサル・スタジオ・ジャパン')}（Express Pass 4 主攻任天堂＆侏羅紀）｜備選：哈利波特、小小兵、好萊塢區｜雨備：室內設施、${mapLink('Universal CityWalk', 'ユニバーサル・シティウォーク大阪')}。`,
+          lunch: `園內彈性解決（${mapLink('奇諾比奧咖啡店 USJ', 'キノピオカフェ USJ')}／侏羅紀周邊）。`,
+          dinner: `【主推】${exactMapLink('やさい串巻き なるとや 本店', URLS.narutoya)}（距飯店步行 3–5 分）｜【備案】${mapLink('つるとんたん 宗右衛門町店')}、${mapLink('どうとんぼり神座 道頓堀店')}。`,
+          conclusion: '全趟最高能的一天：靠 Express Pass 省力玩透 USJ，回難波走幾步就吃得到蔬菜串捲慶功。',
+          notes: '必約：USJ＋Express Pass 4（2027/02 初買）；なるとや（2027/03 下旬約）。07:30–08:00 出門，隨身帶雨衣鞋套；原蜘蛛人已停運。',
+          highlight: '必玩：超級任天堂世界、侏羅紀公園｜必買：無敵星星爆米花桶、造型頭套、園區鐵盒餅乾。'
+        },
+        {
+          id: 9, label: 'Day 9', date: '4/22', week: '四', city: '彈性', bg: 'card-osaka', stay: exactMapLink('大阪難波站前日和飯店', URLS.hotelOsaka),
+          title: '木津市場 → 空手二選一（梅田／奈良）',
+          transport: '木津市場步行 6–8 分｜方案 A：大國町搭御堂筋線→淀屋橋→梅田（南→北→東）→難波｜方案 B：近鐵快速急行約 40 分直達近鐵奈良。',
+          spots: `共同：${mapLink('木津市場', '大阪木津卸売市場')}｜方案 A（市區）：淀屋橋 Paris-h → 梅田（${mapLink('阪急百貨 B1', '阪急うめだ本店')}、${mapLink('大丸梅田 13F', '大丸梅田店')} 任天堂／寶可夢、${mapLink('LUCUA @cosme', 'LUCUA 大阪')}、${mapLink('Grand Front 無印', 'グランフロント大阪 無印良品')}、${mapLink('Yodobashi／LINKS', 'ヨドバシカメラ マルチメディア梅田')}、${mapLink('三番街吉伊卡哇', 'ちいかわらんど 大阪梅田店')}）｜方案 B（奈良）：${mapLink('奈良公園')}看鹿 1.5–2 小時。`,
+          breakfast: `共同早午餐：${mapLink('木津魚市食堂')}。`,
+          lunch: `方案 A：${mapLink('きじ 梅田')}／${mapLink('総大醤 大阪')}｜方案 B：${mapLink('志津香 公園店 奈良')}。`,
+          snack: `方案 A：${mapLink('Paris-h 淀屋橋', 'Paris-h 淀屋橋')}｜方案 B：${mapLink('中谷堂 奈良')}＋${mapLink('大佛布丁 近鐵奈良站', '大仏プリン 近鉄奈良駅')}。`,
+          dinner: `【正選】${exactMapLink('Makino 難波千日前店', URLS.makino)}（現炸天婦羅吧台，營業至 21:30）｜【備案】${mapLink('串かつだるま（達摩炸串）難波本店', '串かつだるま なんば本店')}、${mapLink('花くじら 本店')}。`,
+          souvenir: `${mapLink('りくろーおじさんの店 難波本店', 'りくろーおじさんの店 なんば本店')}、${mapLink('551 蓬萊 本店', '551蓬莱 本店')}。`,
+          conclusion: '彈性掃貨收尾日：早起吃海鮮後依體力二選一，晚上改吃現炸 Makino 天婦羅清爽收尾。',
+          notes: '木津市場建議 09:00–09:30 到；Paris-h 10:30–11:30 貨最齊。週四平日好逛！2027/03 順手查大阪造幣局櫻花通道開放日期。',
+          highlight: '必玩：大丸 13F 巨型雕像或奈良餵鹿｜必買：Bâton d\'or、Échiré、吉伊卡哇、大佛布丁、Rikuro、551（裝保冷袋）。'
+        },
+        {
+          id: 10, label: 'Day 10', date: '4/23', week: '五', city: '返台', bg: 'card-osaka', stay: '溫暖的家',
+          title: '難波 → 關西機場 T1（BR131 返台）',
+          transport: '09:30 退房過馬路步行 2 分至南海難波 → 南海特急 Rapi:t 約 34–38 分直達關西 T1 → BR131（13:10 → 15:05 台北）。',
+          spots: `正選：約 10:15–10:30 抵${mapLink('關西機場 T1', '関西国際空港 第1ターミナル')}報到、安檢後免稅區最後採買（留 40–50 分）。`,
+          breakfast: 'Paris-h 或 Rikuro（配超商咖啡）。',
+          dinner: '機上餐／返台享用台灣美食。',
+          souvenir: `機場補貨：${mapLink('黑船 QUOLOFUNE 關西國際機場', '黒船 関西国際空港')}。`,
+          conclusion: '優雅返台不慌張：住南海站旁的最大紅利，睡飽退房對號直達機場完美回家。',
+          notes: 'Rapi:t 全車對號座建議線上或前一天劃位。飛安：行動電源手提（機上勿用）；剪刀／逾 60cm 腳架托運；隨身液體 ≤100ml 裝夾鏈袋。',
+          highlight: '必買：黑船 QUOLOFUNE、Royce 生巧克力（加購保冷袋）、白色戀人等機場經典款。'
+        }
+      ];
+
+      /* ========= 必買必玩清單 ========= */
+      const SHOPPING_ITEMS = [
+        { id: 's1', day: 'Day 2 神戶', text: 'FREUNDLIEB 經典蝴蝶酥／餅乾禮盒' },
+        { id: 's2', day: 'Day 2 神戶', text: 'ISUZU BAKERY 麵包、Morozoff 布丁' },
+        { id: 's3', day: 'Day 2 神戶', text: '北野風見雞館外觀打卡＋神戶港 BE KOBE 合照' },
+        { id: 's4', day: 'Day 3 京都站', text: 'Malebranche 茶之菓（濃茶貓舌餅）' },
+        { id: 's5', day: 'Day 3 京都站', text: '阿闍梨餅（當晚吃最佳）、志津屋炸牛排三明治' },
+        { id: 's6', day: 'Day 4 嵐山', text: '11:00 前桂川手划船／屋形船（或小火車 5 號）' },
+        { id: 's7', day: 'Day 4 嵐山', text: '米飛兔烘焙坊兔兔麵包＆嵐山限定雜貨' },
+        { id: 's8', day: 'Day 5 稻荷宇治', text: '伏見稻荷狐狸繪馬／小御守＋宇治抹茶茶包／夾心餅' },
+        { id: 's9', day: 'Day 6 平等寺', text: '平等寺「六貓（無病息災）御守」＆健康鈴鐺（17:00 前）' },
+        { id: 's10', day: 'Day 6 清水祇園', text: '七味家七味粉、祇園辻利捲心酥、京都限定吉伊卡哇' },
+        { id: 's11', day: 'Day 7 難波', text: '道頓堀 Wonder Cruise 遊船拍固力果' },
+        { id: 's12', day: 'Day 7 難波', text: '青木松風庵 月化粧＋心齋橋藥妝集中滿額退稅' },
+        { id: 's13', day: 'Day 8 USJ', text: '無敵星星爆米花桶、造型頭套、園區鐵盒餅乾' },
+        { id: 's14', day: 'Day 9 梅田/難波', text: '阪急 B1 Bâton d\'or、Échiré、三番街吉伊卡哇' },
+        { id: 's15', day: 'Day 9 難波', text: 'Rikuro 老爺爺起司蛋糕、551 蓬萊肉包（裝保冷袋）' },
+        { id: 's16', day: 'Day 10 關西機場', text: '黑船 QUOLOFUNE、Royce 生巧克力（加購保冷袋）' }
+      ];
+
+      /* ========= 每日 IG 搜尋 ========= */
+      const IG_HASHTAGS = [
+        { day: 'Day 1', date: '4/14 (三)', title: '神戶三宮晚間適應', tags: ['#神戶旅行', '#神戶三宮', '#神戸観光', '#旧居留地', '#神戶舊居留地', '#三宮センター街', '#生田神社', '#賀正軒', '#三宮ラーメン', '#ISUZUBAKERY', '#神戸グルメ', '#帶著婉僑飛京阪神2027'] },
+        { day: 'Day 2', date: '4/15 (四)', title: '北野異人館 → 南京町 → 神戶港區', tags: ['#北野異人館', '#風見鶏の館', '#南京町', '#神戸元町', '#BEKOBE', '#神戶港', '#メリケンパーク', '#FREUNDLIEB', '#六甲牧場', '#餃子大學', '#HARBS', '#HARBS大丸神戶', '#石田屋', '#神戸牛', '#神戸焼肉', '#神戶美食'] },
+        { day: 'Day 3', date: '4/16 (五)', title: '神戶 → 京都車站室內逛街', tags: ['#京都旅行', '#京都車站', '#京都駅', '#DONQ', '#中村藤吉', '#中村藤吉京都駅店', '#志津屋', '#SIZUYA', '#阿闍梨餅', '#茶之菓', '#Malebranche', '#かつくら', '#京都美食', '#京都伴手禮'] },
+        { day: 'Day 4', date: '4/17 (六)', title: '嵐山自然風光＆米其林鰻魚', tags: ['#嵐山', '#渡月橋', '#竹林の小径', '#嵐山竹林', '#嵯峨野トロッコ列車', '#嵐山小火車', '#キモノフォレスト', '#和服森林', '#鰻魚屋廣川', '#うなぎ屋廣川', '#京豆庵', '#良彌', '#嵐山櫻餅稲', '#みっふぃ桜ベーカリー', '#米飛兔烘焙坊', '#ARABICA京都嵐山', '#嵐山グルメ'] },
+        { day: 'Day 5', date: '4/18 (日)', title: '伏見稻荷大社 ＋ 宇治抹茶慢活', tags: ['#伏見稲荷大社', '#千本鳥居', '#宇治', '#宇治抹茶', '#平等院表参道', '#宇治川', '#中村藤吉本店', '#伊藤久右衛門', '#増田茶舗', '#三星園上林三入', '#馬耳東風', '#京都焼鳥', '#宇治カフェ'] },
+        { day: 'Day 6', date: '4/19 (一)', title: '清水寺 → 祇園 → 河原町 → 平等寺 → 新風館', tags: ['#清水寺', '#二三年坂', '#産寧坂', '#祇園', '#花見小路', '#鴨川', '#四条河原町', '#平等寺', '#因幡堂', '#六貓御守', '#新風館', '#七味家本舗', '#ARABICA京都東山', '#鍵善良房', '#いづ重', '#三嶋亭', '#モリタ屋', '#京都壽喜燒'] },
+        { day: 'Day 7', date: '4/20 (二)', title: '京都 → 大阪難波＆道頓堀遊船', tags: ['#大阪旅行', '#難波', '#道頓堀', '#WonderCruise', '#グリコサイン', '#固力果', '#法善寺横丁', '#心斎橋', '#とんかつ中村', '#月化粧', '#わなか', '#美津の', '#福太郎', '#大阪燒', '#大阪グルメ'] },
+        { day: 'Day 8', date: '4/21 (三)', title: '日本環球影城（USJ）全日', tags: ['#USJ', '#日本環球影城', '#ユニバ', '#スーパーニンテンドーワールド', '#超級任天堂世界', '#瑪利歐賽車', '#奇諾比奧咖啡店', '#侏羅紀公園', '#哈利波特魔法世界', '#無敵星星爆米花桶', '#なるとや', '#やさい串巻きなるとや', '#難波居酒屋'] },
+        { day: 'Day 9', date: '4/22 (四)', title: '木津市場 → 梅田／奈良 → 難波收尾', tags: ['#木津市場', '#木津魚市食堂', '#Parish', '#梅田', '#阪急うめだ本店', '#大丸梅田', '#吉伊卡哇', '#奈良公園', '#志津香', '#中谷堂', '#大仏プリン', '#Makino難波千日前', '#まきの天ぷら', '#りくろーおじさんの店', '#Rikuro', '#551蓬莱'] },
+        { day: 'Day 10', date: '4/23 (五)', title: '難波 → 關西機場 T1（BR131 返台）', tags: ['#関西国際空港', '#關西機場', '#南海ラピート', '#Rapit', '#黑船', '#QUOLOFUNE', '#Royce', '#關西伴手禮', '#帶著婉僑飛京阪神2027', '#蜜月旅行'] }
+      ];
+
+      /* ========= 預約檢核清單 ========= */
+      const BOOKING_ITEMS = [
+        { id: 'b1', time: '現在 ～ 2027/01', title: '鎖定三段可免費取消飯店（2-4-3 架構）', note: '純住宿、禁菸、低樓層 3–6F＋空氣清淨機' },
+        { id: 'b2', time: '2027/02 初', title: 'USJ 門票 ＋ Express Pass 4（4/21）', note: '主攻超級任天堂世界＆侏羅紀公園' },
+        { id: 'b3', time: '2027/02 初', title: '神戶牛 炭火燒肉 石田屋。（4/15 晚餐）', note: '⚠️ Hanare の上 別館週四公休！訂位時請確認改訂其他分店' },
+        { id: 'b4', time: '2027/02 初', title: '嵐山 鰻魚屋 廣川（4/17 午餐）', note: '全線上預約制，建議提前卡位' },
+        { id: 'b5', time: '2027/02 初', title: '京都和牛壽喜燒（4/19 晚餐）', note: '三嶋亭／モリタ屋（距燒肉剛好 4 天）' },
+        { id: 'b6', time: '2027/03/17 09:00', title: '嵐山嵯峨野小火車 5 號富貴號（4/17）', note: '台灣時間早上 9 點準時開搶' },
+        { id: 'b7', time: '2027/03 下旬', title: 'やさい串巻き なるとや（4/21 USJ 晚餐）', note: '出發前 1 個月預約，步行 3–5 分即達' },
+        { id: 'b8', time: '2027/03 順手查', title: '大阪造幣局櫻花通道開放日期', note: '若搭到 4/20–4/22 可塞進 Day 9 方案 A' },
+        { id: 'b9', time: '2027/04/15 23:00', title: '山元麵藏（4/18 備案）', note: '台灣時間晚上 11 點網路預約' },
+        { id: 'b10', time: '現場 / 前一天', title: 'Day 1 利木津巴士 ＆ Day 10 南海特急 Rapi:t', note: '利木津建議現場買；Rapi:t 前一天或線上劃位' }
+      ];
+
+      /* ========= 行李清單 ========= */
+      const PACKING_GROUPS = [
+        { group: '證件與金融', items: [
+          { id: 'p1', text: '護照（效期滿 6 個月）＋影本／電子備份', tag: '隨身' },
+          { id: 'p2', text: '機票與三段飯店訂房確認單', tag: '隨身' },
+          { id: 'p3', text: '信用卡、日幣現金、Apple Wallet ICOCA', tag: '隨身' },
+          { id: 'p4', text: '網卡／eSIM、Visit Japan Web 截圖、旅平險', tag: '隨身' }
+        ]},
+        { group: '3C／攝影', items: [
+          { id: 'p5', text: '充電線材／多孔快充頭（日本 100V 免轉接）', tag: '' },
+          { id: 'p6', text: '行動電源（隨身手提，航程中勿使用）', tag: '隨身手提' },
+          { id: 'p7', text: '腳架逾 60cm（托運）', tag: '托運' }
+        ]},
+        { group: '衣物／雨具／防曬', items: [
+          { id: 'p8', text: '薄外套（4 月中旬早晚溫差大）', tag: '' },
+          { id: 'p9', text: '太陽眼鏡、防曬、防蚊', tag: '' },
+          { id: 'p10', text: '雨傘、雨衣鞋套（USJ 必備）', tag: '' }
+        ]},
+        { group: '盥洗／保養／彩妝', items: [
+          { id: 'p11', text: '洗面乳、保濕用品', tag: '' },
+          { id: 'p12', text: '洗髮精（小瓶裝）、化妝品', tag: '' }
+        ]},
+        { group: '衛生／醫療／收納', items: [
+          { id: 'p13', text: '酒精／液體（單瓶 ≤100ml 隨身）', tag: '單瓶≤100ml' },
+          { id: 'p14', text: '口罩、肌貼、常備藥', tag: '' },
+          { id: 'p15', text: '剪刀（托運）', tag: '托運' },
+          { id: 'p16', text: '塑膠袋、保冷袋（Rikuro、551、Royce 好用）', tag: '' }
+        ]}
+      ];
+
+      /* ========= 狀態與 localStorage ========= */
+      const defaultState = { tab: 'tab-itinerary', activeDay: 1, focusMode: false, reduceMotion: false, checked: {}, customPack: [], rate: 0.215, expenses: [] };
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return { ...structuredClone(defaultState), ...parsed, checked: parsed.checked || {}, customPack: parsed.customPack || [], expenses: parsed.expenses || [] };
+        } catch { return structuredClone(defaultState); }
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+      function updateCountdown() {
+        const target = new Date('2027-04-14T13:35:00+08:00').getTime();
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById('countdownDays').textContent = Math.floor(diff / 86400000);
+        const h = Math.floor((diff / 3600000) % 24);
+        const m = Math.floor((diff / 60000) % 60);
+        document.getElementById('countdownHours').textContent = `${h} 時 ${m} 分`;
+      }
+
+      const jumpStrip = document.getElementById('dateJumpStrip');
+      function renderJumpStrip() {
+        jumpStrip.innerHTML = DAYS.map(d => `<a href="#day${d.id}" class="jump-pill ${state.activeDay === d.id ? 'active' : ''}" data-day="${d.id}">${d.label} ${d.date}</a>`).join('');
+        jumpStrip.querySelectorAll('.jump-pill').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); jumpToDay(Number(a.dataset.day)); }));
+      }
+      function jumpToDay(dayNum) {
+        state.activeDay = dayNum; saveState();
+        try { history.replaceState(null, '', `#day${dayNum}`); } catch {}
+        if (state.tab !== 'tab-itinerary') switchTab('tab-itinerary');
+        renderJumpStrip(); renderDays();
+        const el = document.getElementById(`day${dayNum}`);
+        if (el) el.scrollIntoView({ behavior: state.reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      function switchTab(tabId) {
+        state.tab = tabId; saveState();
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('hidden', panel.id !== tabId));
+        jumpStrip.classList.toggle('hidden', tabId !== 'tab-itinerary');
+      }
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+      const toggleFocusBtn = document.getElementById('toggleFocusBtn');
+      const toggleMotionBtn = document.getElementById('toggleMotionBtn');
+      function updateControlBtns() {
+        toggleFocusBtn.textContent = state.focusMode ? '單日聚焦' : '全部展開';
+        toggleFocusBtn.classList.toggle('bg-[#d47a57]', state.focusMode);
+        toggleFocusBtn.classList.toggle('text-[#3c342b]', true);
+        toggleFocusBtn.classList.toggle('text-white', false);
+        toggleFocusBtn.classList.toggle('border-[#b55f3e]', state.focusMode);
+        document.body.classList.toggle('reduce-motion', state.reduceMotion);
+        toggleMotionBtn.textContent = state.reduceMotion ? '動態關' : '動態開';
+      }
+      toggleFocusBtn.addEventListener('click', () => { state.focusMode = !state.focusMode; saveState(); updateControlBtns(); renderDays(); });
+      toggleMotionBtn.addEventListener('click', () => { state.reduceMotion = !state.reduceMotion; saveState(); updateControlBtns(); });
+
+      function renderDays() {
+        document.getElementById('daysContainer').innerHTML = DAYS.map(d => `
+          <article id="day${d.id}" class="day-card ehon-card ${d.bg} p-4 ${state.focusMode && d.id !== state.activeDay ? 'hidden-day' : ''} pop-in">
+            <div class="flex items-start gap-3 mb-3">
+              <div class="day-badge-box">
+                <span class="day-badge-num">${d.label}</span>
+                <span class="day-badge-date">${d.date} (${d.week})</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="tag-pill bg-[#fffdf9] border border-[#c5ad8f] text-[#3c342b]">${d.city}</span>
+                  <span class="text-[11px] font-bold text-[#6e6255] truncate">🏨 ${d.stay}</span>
+                </div>
+                <h3 class="text-base font-black text-[#3c342b] leading-snug">${d.title}</h3>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs leading-relaxed">
+              <div class="bg-[#fffdf9]/90 rounded-xl p-2.5 border border-[#e6dccb]"><span class="font-black text-[#457087]">🚃 交通：</span>${d.transport}</div>
+              <div class="bg-[#fffdf9]/90 rounded-xl p-2.5 border border-[#e6dccb]"><span class="font-black text-[#4d6d40]">📍 景點：</span>${d.spots}</div>
+              ${d.breakfast ? `<div class="bg-[#fffdf9]/90 rounded-xl p-2.5 border border-[#e6dccb]"><span class="font-black text-[#b55f3e]">🥐 早餐：</span>${d.breakfast}</div>` : ''}
+              ${d.lunch ? `<div class="bg-[#fffdf9]/90 rounded-xl p-2.5 border border-[#e6dccb]"><span class="font-black text-[#b55f3e]">🍜 午餐：</span>${d.lunch}</div>` : ''}
+              ${d.snack ? `<div class="bg-[#fffdf9]/90 rounded-xl p-2.5 border border-[#e6dccb]"><span class="font-black text-[#b55f3e]">🍰 點心／下午茶：</span>${d.snack}</div>` : ''}
+              ${d.dinner ? `<div class="bg-[#fffdf9]/90 rounded-xl p-2.5 border border-[#e6dccb]"><span class="font-black text-[#b55f3e]">🍽️ 晚餐：</span>${d.dinner}</div>` : ''}
+              ${d.lateSnack ? `<div class="bg-[#fffdf9]/90 rounded-xl p-2.5 border border-[#e6dccb]"><span class="font-black text-[#b55f3e]">🌙 宵夜／加碼：</span>${d.lateSnack}</div>` : ''}
+              ${d.souvenir ? `<div class="bg-[#fffdf9]/90 rounded-xl p-2.5 border border-[#e6dccb]"><span class="font-black text-[#b55f3e]">🛍️ 伴手禮：</span>${d.souvenir}</div>` : ''}
+              <div class="bg-[#fffaf0] rounded-xl p-2.5 border-2 border-[#e2cfaa]"><span class="font-black text-[#3c342b]">✨ 每日一句結論：</span><span class="font-bold">${d.conclusion}</span></div>
+              <div class="bg-[#f9e8df]/70 rounded-xl p-2.5 border border-[#e6bfb0]"><span class="font-black text-[#a85535]">⚠️ 備註：</span>${d.notes}</div>
+              <div class="bg-[#e6efe1]/70 rounded-xl p-2.5 border border-[#bcd1b0]"><span class="font-black text-[#3f5e33]">🎁 必玩＆必買：</span>${d.highlight}</div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderShopping() {
+        const c = document.getElementById('shoppingListContainer'); let done = 0;
+        c.innerHTML = SHOPPING_ITEMS.map(item => {
+          const chk = !!state.checked[item.id]; if (chk) done++;
+          return `<label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#fffdf9] border border-[#e0d3bd] cursor-pointer"><input type="checkbox" class="ehon-check mt-0.5" data-check="${item.id}" ${chk ? 'checked' : ''} /><div class="text-xs leading-snug ${chk ? 'line-through opacity-55' : ''}"><span class="tag-pill bg-[#f0e8d8] text-[#3c342b] mr-1">${item.day}</span><span class="font-bold text-[#3c342b]">${item.text}</span></div></label>`;
+        }).join('');
+        document.getElementById('shopProgress').textContent = `${done} / ${SHOPPING_ITEMS.length}`;
+        document.getElementById('shopProgressBar').style.width = `${Math.round((done / SHOPPING_ITEMS.length) * 100)}%`;
+        bindCheckboxes(c, renderShopping);
+      }
+
+      function renderBooking() {
+        const c = document.getElementById('bookingListContainer'); let done = 0;
+        c.innerHTML = BOOKING_ITEMS.map(item => {
+          const chk = !!state.checked[item.id]; if (chk) done++;
+          return `<label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#fffdf9] border border-[#e0d3bd] cursor-pointer"><input type="checkbox" class="ehon-check mt-0.5" data-check="${item.id}" ${chk ? 'checked' : ''} /><div class="text-xs space-y-0.5 ${chk ? 'line-through opacity-55' : ''}"><span class="tag-pill bg-[#f9e8df] text-[#b55f3e]">${item.time}</span><div class="font-black text-[#3c342b] text-[13px] pt-0.5">${item.title}</div><div class="font-medium text-[#6e6255]">${item.note}</div></div></label>`;
+        }).join('');
+        document.getElementById('bookingProgress').textContent = `${done} / ${BOOKING_ITEMS.length}`;
+        bindCheckboxes(c, renderBooking);
+      }
+
+      document.getElementById('addPackingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('customPackInput'); const text = input.value.trim(); if (!text) return;
+        state.customPack.push({ id: 'cp_' + Date.now(), text }); input.value = ''; saveState(); renderPacking();
+      });
+
+      function renderPacking() {
+        const c = document.getElementById('packingListContainer');
+        const allGroups = [...PACKING_GROUPS];
+        if (state.customPack.length) allGroups.push({ group: '自訂項目', items: state.customPack.map(x => ({ ...x, tag: '自訂', custom: true })) });
+        let total = 0, done = 0;
+        c.innerHTML = allGroups.map(g => {
+          const html = g.items.map(item => {
+            total++; const chk = !!state.checked[item.id]; if (chk) done++;
+            const tagCls = item.tag === '托運' ? 'bg-[#e4eff5] text-[#457087]' : (item.tag.includes('手提') || item.tag.includes('100ml')) ? 'bg-[#f9e8df] text-[#b55f3e]' : 'bg-[#f0e8d8] text-[#6e6255]';
+            return `<label class="flex items-center gap-2.5 p-2 rounded-xl bg-[#fffdf9] border border-[#e6dccb] cursor-pointer"><input type="checkbox" class="ehon-check" data-check="${item.id}" ${chk ? 'checked' : ''} /><span class="text-xs font-bold flex-1 ${chk ? 'line-through opacity-55' : 'text-[#3c342b]'}">${item.text}</span>${item.tag ? `<span class="tag-pill ${tagCls}">${item.tag}</span>` : ''}${item.custom ? `<button type="button" class="text-[11px] font-bold text-[#b55f3e] px-1" data-del-pack="${item.id}">✕</button>` : ''}</label>`;
+          }).join('');
+          return `<div><h3 class="text-xs font-black text-[#6e6255] mb-1.5">${g.group}</h3><div class="space-y-1.5">${html}</div></div>`;
+        }).join('');
+        document.getElementById('packingProgress').textContent = `${done} / ${total}`;
+        bindCheckboxes(c, renderPacking);
+        c.querySelectorAll('[data-del-pack]').forEach(btn => btn.addEventListener('click', (e) => {
+          e.preventDefault(); const id = btn.dataset.delPack;
+          state.customPack = state.customPack.filter(x => x.id !== id); delete state.checked[id]; saveState(); renderPacking();
+        }));
+      }
+
+      function bindCheckboxes(container, rerender) {
+        container.querySelectorAll('[data-check]').forEach(cb => cb.addEventListener('change', () => { state.checked[cb.dataset.check] = cb.checked; saveState(); rerender(); }));
+      }
+
+      const rateInput = document.getElementById('rateInput'); rateInput.value = state.rate;
+      rateInput.addEventListener('input', () => { const v = parseFloat(rateInput.value); if (v > 0) { state.rate = v; saveState(); renderExpenses(); } });
+
+      document.getElementById('expenseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('expName').value.trim(); const amount = parseFloat(document.getElementById('expAmount').value);
+        const curr = document.getElementById('expCurr').value; const day = document.getElementById('expDay').value; const cat = document.getElementById('expCat').value;
+        if (!name || isNaN(amount) || amount < 0) return;
+        state.expenses.unshift({ id: 'ex_' + Date.now(), day, cat, name, amount, curr });
+        document.getElementById('expName').value = ''; document.getElementById('expAmount').value = ''; saveState(); renderExpenses();
+      });
+
+      document.getElementById('clearExpBtn').addEventListener('click', () => { if (!state.expenses.length) return; state.expenses = []; saveState(); renderExpenses(); });
+
+      function renderExpenses() {
+        const rate = state.rate || 0.215; let totalJpy = 0; const catMap = {};
+        state.expenses.forEach(ex => { const jpy = ex.curr === 'JPY' ? ex.amount : ex.amount / rate; totalJpy += jpy; catMap[ex.cat] = (catMap[ex.cat] || 0) + jpy; });
+        document.getElementById('totalJpy').textContent = `¥${Math.round(totalJpy).toLocaleString()}`;
+        document.getElementById('totalTwd').textContent = `$${Math.round(totalJpy * rate).toLocaleString()}`;
+        document.getElementById('categoryStats').innerHTML = Object.entries(catMap).map(([cat, jpy]) => `<span class="tag-pill bg-[#fffdf9] border border-[#e0d3bd] text-[#3c342b]">${cat}：¥${Math.round(jpy).toLocaleString()}</span>`).join('');
+        const list = document.getElementById('expenseList');
+        if (!state.expenses.length) { list.innerHTML = `<div class="text-xs font-bold text-[#6e6255] text-center py-4">目前還沒有記帳紀錄 ✨</div>`; return; }
+        list.innerHTML = state.expenses.map(ex => {
+          const sym = ex.curr === 'JPY' ? '¥' : '$'; const twd = ex.curr === 'JPY' ? Math.round(ex.amount * rate) : Math.round(ex.amount);
+          return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#fffdf9] border border-[#e6dccb] text-xs"><div class="min-w-0"><div class="flex items-center gap-1.5 mb-0.5"><span class="tag-pill bg-[#f0e8d8] text-[#3c342b]">${ex.day}</span><span class="tag-pill bg-[#e6efe1] text-[#4d6d40]">${ex.cat}</span></div><div class="font-bold text-[#3c342b] truncate">${ex.name}</div></div><div class="flex items-center gap-2 flex-shrink-0"><div class="text-right"><div class="font-black text-[#3c342b]">${sym}${Number(ex.amount).toLocaleString()}</div><div class="text-[10px] font-bold text-[#6e6255]">≈ $${twd.toLocaleString()} TWD</div></div><button type="button" class="text-[11px] font-bold text-[#b55f3e] px-1" data-del-exp="${ex.id}">✕</button></div></div>`;
+        }).join('');
+        list.querySelectorAll('[data-del-exp]').forEach(btn => btn.addEventListener('click', () => { state.expenses = state.expenses.filter(x => x.id !== btn.dataset.delExp); saveState(); renderExpenses(); }));
+      }
+
+      function renderIgTags() {
+        const c = document.getElementById('igContainer'); if (!c) return;
+        c.innerHTML = IG_HASHTAGS.map(g => `<div class="ehon-card p-3.5 bg-[#fffdf9]"><div class="flex items-center justify-between gap-2 mb-2"><div class="min-w-0"><span class="tag-pill bg-[#f0e8d8] text-[#3c342b] mr-1">${g.day} ${g.date}</span><span class="text-xs font-black text-[#3c342b]">${g.title}</span></div></div><div class="flex flex-wrap gap-1.5">${g.tags.map(t => { const clean = t.replace(/^#/, ''); return `<a href="https://www.instagram.com/explore/tags/${encodeURIComponent(clean)}/" target="_blank" rel="noopener noreferrer" class="tag-pill bg-[#f9e8df] text-[#a85535] border border-[#e6bfb0] no-underline hover:bg-[#f2d5c6] transition">📸 ${clean}</a>`; }).join('')}</div></div>`).join('');
+      }
+
+      function buildFullMetroSvg() {
+        const layer = document.getElementById('fullMetroSvgLayer'); if (!layer) return;
+        const LINES = [
+          { id: 'M', color: '#E5171F', width: 5.5, stations: [['M11','江坂',430,105],['M12','東三國',430,130],['M13','新大阪',430,155],['M14','西中島南方',430,180],['M15','中津',430,205],['M16','梅田',430,235],['M17','淀屋橋',430,275],['M18','本町',430,315],['M19','心齋橋',430,360],['M20','難波',430,415],['M21','大國町',430,460],['M22','動物園前',430,505],['M23','天王寺',430,550],['M24','昭和町',430,582],['M25','西田邊',430,608],['M26','長居',430,634],['M27','我孫子',430,660],['M28','北花田',430,684],['M29','新金岡',430,708],['M30','中百舌鳥',430,732]] },
+          { id: 'Y', color: '#0078C8', width: 4.5, stations: [['Y11','西梅田',370,235],['Y12','肥後橋',370,275],['Y13','本町',370,315],['Y14','四橋',370,360],['Y15','難波',370,415],['Y16','大國町',370,460],['Y17','花園町',370,505],['Y18','岸里',370,545],['Y19','玉出',370,585],['Y20','北加賀屋',370,625],['Y21','住之江公園',370,670]] },
+          { id: 'K', color: '#814721', width: 4.5, stations: [['K11','天神橋筋六丁目',535,205],['K12','扇町',535,235],['K13','南森町',535,265],['K14','北濱',535,290],['K15','堺筋本町',535,315],['K16','長堀橋',535,360],['K17','日本橋',535,415],['K18','惠美須町',535,465],['K19','動物園前',535,505],['K20','天下茶屋',535,565]] },
+          { id: 'T', color: '#AB177A', width: 4.5, stations: [['T11','大日',840,115],['T12','守口',840,145],['T13','太子橋今市',840,175],['T14','千林大宮',780,175],['T15','關目高殿',720,175],['T16','野江內代',665,175],['T17','都島',615,175],['T18','天神橋筋六丁目',535,205],['T19','中崎町',480,220],['T20','東梅田',480,245],['T21','南森町',535,265],['T22','天滿橋',615,280],['T23','谷町四丁目',615,315],['T24','谷町六丁目',615,360],['T25','谷町九丁目',615,415],['T26','四天王寺前夕陽丘',615,465],['T27','天王寺',615,515],['T28','阿倍野',615,555],['T29','文之里',655,585],['T30','田邊',695,608],['T31','駒川中野',735,632],['T32','平野',780,656],['T33','喜連瓜破',830,680],['T34','出戶',880,680],['T35','長原',930,680],['T36','八尾南',980,680]] },
+          { id: 'C', color: '#019A66', width: 4.8, stations: [['C10','宇宙廣場',105,400],['C11','大阪港',145,355],['C12','朝潮橋',195,315],['C13','弁天町',250,315],['C14','九條',295,315],['C15','阿波座',335,315],['C16','本町',430,315],['C17','堺筋本町',535,315],['C18','谷町四丁目',615,315],['C19','森之宮',700,315],['C20','綠橋',770,315],['C21','深江橋',835,315],['C22','高井田',900,315],['C23','長田',965,315]] },
+          { id: 'S', color: '#E44D93', width: 4.5, stations: [['S11','野田阪神',210,245],['S12','玉川',245,270],['S13','阿波座',335,315],['S14','西長堀',335,360],['S15','櫻川',335,415],['S16','難波',430,415],['S17','日本橋',535,415],['S18','谷町九丁目',615,415],['S19','鶴橋',700,415],['S20','今里',770,415],['S21','新深江',835,415],['S22','小路',890,440],['S23','北巽',930,470],['S24','南巽',975,500]] },
+          { id: 'N', color: '#99CC00', width: 4.5, stations: [['N11','大正',250,435],['N12','巨蛋前千代崎',285,395],['N13','西長堀',335,360],['N14','西大橋',355,360],['N15','心齋橋',430,360],['N16','長堀橋',535,360],['N17','松屋町',575,360],['N18','谷町六丁目',615,360],['N19','玉造',670,360],['N20','森之宮',700,315],['N21','大阪商務園區',725,270],['N22','京橋',760,235],['N23','蒲生四丁目',815,235],['N24','今福鶴見',875,235],['N25','橫堤',935,235],['N26','鶴見綠地',990,235],['N27','門真南',1045,235]] },
+          { id: 'I', color: '#EE7B1A', width: 4, stations: [['I11','井高野',890,105],['I12','瑞光四丁目',890,130],['I13','大道豐里',890,152],['I14','太子橋今市',840,175],['I15','清水',840,200],['I16','新森古市',815,216],['I17','關目成育',790,226],['I18','蒲生四丁目',815,235],['I19','鴫野',790,275],['I20','綠橋',770,315],['I21','今里',770,415]] },
+          { id: 'P', color: '#00A7E1', width: 4, stations: [['P09','宇宙廣場',105,400],['P10','貿易中心前',105,440],['P11','中埠頭',105,480],['P12','港城西',105,520],['P13','港城東',105,560],['P14','渡輪碼頭',145,605],['P15','南港東',195,635],['P16','南港口',250,655],['P17','平林',305,665],['P18','住之江公園',370,670]] }
+        ];
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const makeEl = (tag, attrs) => { const el = document.createElementNS(svgNS, tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); return el; };
+        LINES.forEach(line => {
+          const d = line.stations.map((s, i) => `${i === 0 ? 'M' : 'L'} ${s[2]} ${s[3]}`).join(' ');
+          layer.appendChild(makeEl('path', { d, fill: 'none', stroke: line.color, 'stroke-width': line.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '0.92' }));
+        });
+        const seenLabel = new Set();
+        LINES.forEach(line => {
+          line.stations.forEach(([code, name, x, y]) => {
+            const isNamba = name === '難波' && code === 'M20';
+            layer.appendChild(makeEl('circle', { cx: x, cy: y, r: isNamba ? 7 : 4.2, fill: isNamba ? '#d47a57' : '#fffdf9', stroke: isNamba ? '#3c342b' : line.color, 'stroke-width': isNamba ? 2.5 : 2 }));
+            const key = `${x}_${y}`; if (seenLabel.has(key)) return; seenLabel.add(key);
+            let tx = x + 7, ty = y + 3, anchor = 'start';
+            if (['西梅田','肥後橋','四橋','花園町','岸里','玉出','北加賀屋','住之江公園','西長堀','櫻川','野田阪神','玉川','大阪港','中埠頭','貿易中心前','宇宙廣場','港城西','港城東'].includes(name)) { tx = x - 7; anchor = 'end'; }
+            if (['本町','堺筋本町','谷町四丁目','森之宮','綠橋','深江橋','高井田','長田','鶴橋','今里','新深江','松屋町','西大橋','蒲生四丁目','今福鶴見','橫堤','鶴見綠地','門真南','千林大宮','關目高殿','野江內代','都島'].includes(name)) { tx = x; ty = y - 8; anchor = 'middle'; }
+            if (name === '難波') { tx = x + 10; ty = y - 8; anchor = 'start'; }
+            const t = makeEl('text', { x: tx, y: ty, 'text-anchor': anchor, 'font-family': "'Zen Maru Gothic','Noto Sans TC',sans-serif", 'font-size': isNamba ? '11.5' : '8.8', 'font-weight': isNamba ? '900' : '700', fill: isNamba ? '#a85535' : '#3c342b' });
+            t.textContent = isNamba ? `★ ${name} (${code})` : `${name}`;
+            layer.appendChild(t);
+          });
+        });
+        [
+          { x: 24, y: 120, w: 125, text: '← 往神戶三宮 (JR)', bg: '#e4eff5', border: '#5e8fa8', fg: '#3a6378' },
+          { x: 965, y: 120, w: 125, text: '往京都站 (JR) →', bg: '#e6efe1', border: '#7a9a6c', fg: '#4d6d40' },
+          { x: 24, y: 270, w: 125, text: '← 往 USJ (西九條)', bg: '#e4eff5', border: '#5e8fa8', fg: '#3a6378' },
+          { x: 965, y: 398, w: 125, text: '往奈良 (近鐵) →', bg: '#e6efe1', border: '#7a9a6c', fg: '#4d6d40' },
+          { x: 485, y: 695, w: 175, text: '✈️ 南海 Rapi:t 往關西機場', bg: '#f9e8df', border: '#d47a57', fg: '#a85535' }
+        ].forEach(b => {
+          layer.appendChild(makeEl('rect', { x: b.x, y: b.y, width: b.w, height: 24, rx: 10, fill: b.bg, stroke: b.border, 'stroke-width': 1.5 }));
+          const bt = makeEl('text', { x: b.x + b.w / 2, y: b.y + 15.5, 'text-anchor': 'middle', 'font-family': "'Zen Maru Gothic','Noto Sans TC',sans-serif", 'font-size': '10', 'font-weight': '900', fill: b.fg });
+          bt.textContent = b.text; layer.appendChild(bt);
+        });
+      }
+
+      const hashMatch = (location.hash || '').match(/^#(?:day|d)(\d+)$/i);
+      if (hashMatch) { const num = Number(hashMatch[1]); if (num >= 1 && num <= 10) { state.activeDay = num; state.tab = 'tab-itinerary'; } }
+      buildFullMetroSvg(); updateControlBtns(); updateCountdown(); setInterval(updateCountdown, 60000);
+      renderJumpStrip(); renderDays(); renderShopping(); renderBooking(); renderPacking(); renderExpenses(); renderIgTags(); switchTab(state.tab);
+
+      const mapModal = document.getElementById('mapModal'); const mapModalContent = document.getElementById('mapModalContent');
+      const openMapModalBtn = document.getElementById('openMapModalBtn'); const closeMapModalBtn = document.getElementById('closeMapModalBtn');
+      const inlineMetroMap = document.getElementById('inlineMetroMap');
+      if (openMapModalBtn && closeMapModalBtn && mapModal && inlineMetroMap && mapModalContent) {
+        openMapModalBtn.addEventListener('click', () => { mapModalContent.innerHTML = inlineMetroMap.outerHTML; mapModal.classList.remove('hidden'); });
+        closeMapModalBtn.addEventListener('click', () => mapModal.classList.add('hidden'));
+        mapModal.addEventListener('click', (e) => { if (e.target === mapModal) mapModal.classList.add('hidden'); });
+      }
+    })();
+  </script>
+</body>
+</html>
