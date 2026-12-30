@@ -6,10 +6,10 @@
   <title>帶著婉僑飛京阪神2027！</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Zen Maru Gothic & Noto Sans TC -->
+  <!-- Google Fonts: Zen Maru Gothic, Noto Sans TC & Yusei Magic (可愛標題字體) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -229,6 +229,14 @@
       font-weight: 700;
       white-space: nowrap;
     }
+
+    /* 主標題專屬乾淨圓體（無陰影） */
+    .cute-title {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      letter-spacing: 0.03em;
+      color: #3c342b;
+      text-shadow: none;
+    }
   </style>
 </head>
 <body class="pb-16">
@@ -241,7 +249,7 @@
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-xl" aria-hidden="true">🌸</span>
           <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-black leading-tight truncate text-[#3c342b]">
+            <h1 class="cute-title text-lg sm:text-xl font-black leading-tight truncate">
               帶著婉僑飛京阪神2027 ✿
             </h1>
             <p class="text-[11px] font-bold text-[#a85535] truncate">
@@ -549,24 +557,25 @@
         </div>
 
         <button id="openMapModalBtn" type="button" class="block w-full rounded-2xl overflow-hidden border-2 border-[#c5ad8f] bg-[#faf6ee] active:scale-[0.99] transition p-2">
-          <svg id="inlineMetroMap" viewBox="0 0 1120 760" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Osaka Metro 全線完整版路線圖">
-            <rect width="1120" height="760" rx="18" fill="#faf6ee" />
-            <rect x="10" y="10" width="1100" height="740" rx="14" fill="#fffdf9" stroke="#e0d3bd" stroke-width="2" stroke-dasharray="6 4" />
-            <text x="32" y="44" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="22" font-weight="900" fill="#3c342b">🏮 Osaka Metro 全線完整路線圖</text>
-            <text x="32" y="64" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="11.5" font-weight="700" fill="#6e6255">完整收錄 M・T・Y・C・S・K・N・I・P 九大路線與每一站站名代號</text>
+          <svg id="inlineMetroMap" viewBox="0 0 1280 880" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Osaka Metro 全線完整版路線圖">
+            <rect width="1280" height="880" rx="18" fill="#faf6ee" />
+            <rect x="10" y="10" width="1260" height="860" rx="14" fill="#fffdf9" stroke="#e0d3bd" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="32" y="44" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="22" font-weight="900" fill="#3c342b">🏮 Osaka Metro 全線完整路線圖（含站號＆延伸線）</text>
+            <text x="32" y="64" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="11.5" font-weight="700" fill="#6e6255">完整保留 M・T・Y・C・S・K・N・I・P 站號膠囊、北大阪急行、近鐵京阪奈線與 JR／私鐵轉乘</text>
 
-            <g transform="translate(460, 20)" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="10.5" font-weight="700" fill="#3c342b">
-              <rect x="0" y="0" width="632" height="52" rx="12" fill="#faf6ee" stroke="#c5ad8f" stroke-width="1.5"/>
+            <g transform="translate(560, 18)" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif" font-size="10.5" font-weight="700" fill="#3c342b">
+              <rect x="0" y="0" width="690" height="54" rx="12" fill="#faf6ee" stroke="#c5ad8f" stroke-width="1.5"/>
               <line x1="14" y1="17" x2="34" y2="17" stroke="#E5171F" stroke-width="5" stroke-linecap="round"/><text x="40" y="21">M 御堂筋線</text>
-              <line x1="130" y1="17" x2="150" y2="17" stroke="#AB177A" stroke-width="5" stroke-linecap="round"/><text x="156" y="21">T 谷町線</text>
-              <line x1="238" y1="17" x2="258" y2="17" stroke="#0078C8" stroke-width="5" stroke-linecap="round"/><text x="264" y="21">Y 四橋線</text>
-              <line x1="346" y1="17" x2="366" y2="17" stroke="#019A66" stroke-width="5" stroke-linecap="round"/><text x="372" y="21">C 中央線</text>
-              <line x1="454" y1="17" x2="474" y2="17" stroke="#E44D93" stroke-width="5" stroke-linecap="round"/><text x="480" y="21">S 千日前線</text>
-              <line x1="14" y1="36" x2="34" y2="36" stroke="#814721" stroke-width="5" stroke-linecap="round"/><text x="40" y="40">K 堺筋線</text>
-              <line x1="130" y1="36" x2="150" y2="36" stroke="#99CC00" stroke-width="5" stroke-linecap="round"/><text x="156" y="40">N 長堀鶴見綠地線</text>
-              <line x1="286" y1="36" x2="306" y2="36" stroke="#EE7B1A" stroke-width="5" stroke-linecap="round"/><text x="312" y="40">I 今里筋線</text>
-              <line x1="410" y1="36" x2="430" y2="36" stroke="#00A7E1" stroke-width="5" stroke-linecap="round"/><text x="436" y="40">P 南港港城線</text>
-              <text x="546" y="40" fill="#a85535">★ 難波住宿</text>
+              <line x1="126" y1="17" x2="146" y2="17" stroke="#AB177A" stroke-width="5" stroke-linecap="round"/><text x="152" y="21">T 谷町線</text>
+              <line x1="226" y1="17" x2="246" y2="17" stroke="#0078C8" stroke-width="5" stroke-linecap="round"/><text x="252" y="21">Y 四橋線</text>
+              <line x1="326" y1="17" x2="346" y2="17" stroke="#019A66" stroke-width="5" stroke-linecap="round"/><text x="352" y="21">C 中央線</text>
+              <line x1="426" y1="17" x2="446" y2="17" stroke="#E44D93" stroke-width="5" stroke-linecap="round"/><text x="452" y="21">S 千日前線</text>
+              <line x1="538" y1="17" x2="558" y2="17" stroke="#999999" stroke-width="2.5" stroke-dasharray="4 3"/><text x="564" y="21">JR／私鐵他社線</text>
+              <line x1="14" y1="37" x2="34" y2="37" stroke="#814721" stroke-width="5" stroke-linecap="round"/><text x="40" y="41">K 堺筋線</text>
+              <line x1="126" y1="37" x2="146" y2="37" stroke="#99CC00" stroke-width="5" stroke-linecap="round"/><text x="152" y="41">N 長堀鶴見綠地線</text>
+              <line x1="286" y1="37" x2="306" y2="37" stroke="#EE7B1A" stroke-width="5" stroke-linecap="round"/><text x="312" y="41">I 今里筋線</text>
+              <line x1="406" y1="37" x2="426" y2="37" stroke="#00A7E1" stroke-width="5" stroke-linecap="round"/><text x="432" y="41">P 南港港城線</text>
+              <text x="540" y="41" fill="#a85535" font-weight="900">★ 難波住宿 (M20)</text>
             </g>
 
             <g id="fullMetroSvgLayer"></g>
@@ -1014,48 +1023,118 @@
 
       function buildFullMetroSvg() {
         const layer = document.getElementById('fullMetroSvgLayer'); if (!layer) return;
-        const LINES = [
-          { id: 'M', color: '#E5171F', width: 5.5, stations: [['M11','江坂',430,105],['M12','東三國',430,130],['M13','新大阪',430,155],['M14','西中島南方',430,180],['M15','中津',430,205],['M16','梅田',430,235],['M17','淀屋橋',430,275],['M18','本町',430,315],['M19','心齋橋',430,360],['M20','難波',430,415],['M21','大國町',430,460],['M22','動物園前',430,505],['M23','天王寺',430,550],['M24','昭和町',430,582],['M25','西田邊',430,608],['M26','長居',430,634],['M27','我孫子',430,660],['M28','北花田',430,684],['M29','新金岡',430,708],['M30','中百舌鳥',430,732]] },
-          { id: 'Y', color: '#0078C8', width: 4.5, stations: [['Y11','西梅田',370,235],['Y12','肥後橋',370,275],['Y13','本町',370,315],['Y14','四橋',370,360],['Y15','難波',370,415],['Y16','大國町',370,460],['Y17','花園町',370,505],['Y18','岸里',370,545],['Y19','玉出',370,585],['Y20','北加賀屋',370,625],['Y21','住之江公園',370,670]] },
-          { id: 'K', color: '#814721', width: 4.5, stations: [['K11','天神橋筋六丁目',535,205],['K12','扇町',535,235],['K13','南森町',535,265],['K14','北濱',535,290],['K15','堺筋本町',535,315],['K16','長堀橋',535,360],['K17','日本橋',535,415],['K18','惠美須町',535,465],['K19','動物園前',535,505],['K20','天下茶屋',535,565]] },
-          { id: 'T', color: '#AB177A', width: 4.5, stations: [['T11','大日',840,115],['T12','守口',840,145],['T13','太子橋今市',840,175],['T14','千林大宮',780,175],['T15','關目高殿',720,175],['T16','野江內代',665,175],['T17','都島',615,175],['T18','天神橋筋六丁目',535,205],['T19','中崎町',480,220],['T20','東梅田',480,245],['T21','南森町',535,265],['T22','天滿橋',615,280],['T23','谷町四丁目',615,315],['T24','谷町六丁目',615,360],['T25','谷町九丁目',615,415],['T26','四天王寺前夕陽丘',615,465],['T27','天王寺',615,515],['T28','阿倍野',615,555],['T29','文之里',655,585],['T30','田邊',695,608],['T31','駒川中野',735,632],['T32','平野',780,656],['T33','喜連瓜破',830,680],['T34','出戶',880,680],['T35','長原',930,680],['T36','八尾南',980,680]] },
-          { id: 'C', color: '#019A66', width: 4.8, stations: [['C10','宇宙廣場',105,400],['C11','大阪港',145,355],['C12','朝潮橋',195,315],['C13','弁天町',250,315],['C14','九條',295,315],['C15','阿波座',335,315],['C16','本町',430,315],['C17','堺筋本町',535,315],['C18','谷町四丁目',615,315],['C19','森之宮',700,315],['C20','綠橋',770,315],['C21','深江橋',835,315],['C22','高井田',900,315],['C23','長田',965,315]] },
-          { id: 'S', color: '#E44D93', width: 4.5, stations: [['S11','野田阪神',210,245],['S12','玉川',245,270],['S13','阿波座',335,315],['S14','西長堀',335,360],['S15','櫻川',335,415],['S16','難波',430,415],['S17','日本橋',535,415],['S18','谷町九丁目',615,415],['S19','鶴橋',700,415],['S20','今里',770,415],['S21','新深江',835,415],['S22','小路',890,440],['S23','北巽',930,470],['S24','南巽',975,500]] },
-          { id: 'N', color: '#99CC00', width: 4.5, stations: [['N11','大正',250,435],['N12','巨蛋前千代崎',285,395],['N13','西長堀',335,360],['N14','西大橋',355,360],['N15','心齋橋',430,360],['N16','長堀橋',535,360],['N17','松屋町',575,360],['N18','谷町六丁目',615,360],['N19','玉造',670,360],['N20','森之宮',700,315],['N21','大阪商務園區',725,270],['N22','京橋',760,235],['N23','蒲生四丁目',815,235],['N24','今福鶴見',875,235],['N25','橫堤',935,235],['N26','鶴見綠地',990,235],['N27','門真南',1045,235]] },
-          { id: 'I', color: '#EE7B1A', width: 4, stations: [['I11','井高野',890,105],['I12','瑞光四丁目',890,130],['I13','大道豐里',890,152],['I14','太子橋今市',840,175],['I15','清水',840,200],['I16','新森古市',815,216],['I17','關目成育',790,226],['I18','蒲生四丁目',815,235],['I19','鴫野',790,275],['I20','綠橋',770,315],['I21','今里',770,415]] },
-          { id: 'P', color: '#00A7E1', width: 4, stations: [['P09','宇宙廣場',105,400],['P10','貿易中心前',105,440],['P11','中埠頭',105,480],['P12','港城西',105,520],['P13','港城東',105,560],['P14','渡輪碼頭',145,605],['P15','南港東',195,635],['P16','南港口',250,655],['P17','平林',305,665],['P18','住之江公園',370,670]] }
-        ];
+        layer.innerHTML = '';
         const svgNS = 'http://www.w3.org/2000/svg';
-        const makeEl = (tag, attrs) => { const el = document.createElementNS(svgNS, tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); return el; };
+        const makeEl = (tag, attrs) => {
+          const el = document.createElementNS(svgNS, tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+          return el;
+        };
+
+        /* 外圍 JR / 私鐵轉乘輔助虛線（簡化對照原圖方位） */
+        const OTHER_LINES = [
+          { d: 'M 225 250 L 340 245 L 430 245 L 545 245 L 690 250 L 760 280 L 760 440 L 665 560 L 430 560 L 225 460 L 225 250', label: 'JR 大阪環狀線' },
+          { d: 'M 225 325 L 155 325 L 85 325', label: 'JR 夢咲線' },
+          { d: 'M 700 455 L 920 455 L 1120 455', label: '近鐵奈良線' },
+          { d: 'M 430 455 L 430 605 L 395 835', label: '南海本線' },
+          { d: 'M 430 245 L 250 180 L 75 180', label: 'JR／阪急往神戶' },
+          { d: 'M 545 205 L 545 110 L 610 110', label: '阪急千里線' }
+        ];
+        OTHER_LINES.forEach(ol => {
+          layer.appendChild(makeEl('path', {
+            d: ol.d, fill: 'none', stroke: '#b8b0a4', 'stroke-width': 2.2,
+            'stroke-dasharray': '5 4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+          }));
+        });
+
+        /* Osaka Metro 全 9 線 + 北大阪急行 (M08-M10) + 近鐵京阪奈線 (C24-C30) */
+        const LINES = [
+          { id: 'M_ext', color: '#E5171F', width: 4, dashed: true, stations: [['M08','千里中央',440,96],['M09','桃山台',440,126],['M10','綠地公園',440,156],['M11','江坂',440,186]] },
+          { id: 'M', color: '#E5171F', width: 5.5, stations: [['M11','江坂',440,186],['M12','東三國',440,214],['M13','新大阪',440,242],['M14','西中島南方',440,270],['M15','中津',440,298],['M16','梅田',440,330],['M17','淀屋橋',440,368],['M18','本町',440,406],['M19','心齋橋',440,450],['M20','難波',440,502],['M21','大國町',440,548],['M22','動物園前',440,592],['M23','天王寺',440,636],['M24','昭和町',440,670],['M25','西田邊',440,698],['M26','長居',440,726],['M27','我孫子',440,754],['M28','北花田',440,782],['M29','新金岡',440,810],['M30','中百舌鳥',440,838]] },
+          { id: 'Y', color: '#0078C8', width: 4.5, stations: [['Y11','西梅田',372,330],['Y12','肥後橋',372,368],['Y13','本町',372,406],['Y14','四橋',372,450],['Y15','難波',372,502],['Y16','大國町',372,548],['Y17','花園町',372,592],['Y18','岸里',372,632],['Y19','玉出',372,672],['Y20','北加賀屋',372,712],['Y21','住之江公園',372,756]] },
+          { id: 'K', color: '#814721', width: 4.5, stations: [['K11','天神橋筋六丁目',555,298],['K12','扇町',555,330],['K13','南森町',555,360],['K14','北濱',555,384],['K15','堺筋本町',555,406],['K16','長堀橋',555,450],['K17','日本橋',555,502],['K18','惠美須町',555,552],['K19','動物園前',555,592],['K20','天下茶屋',555,652]] },
+          { id: 'T', color: '#AB177A', width: 4.5, stations: [['T11','大日',920,165],['T12','守口',920,196],['T13','太子橋今市',920,226],['T14','千林大宮',840,226],['T15','關目高殿',770,226],['T16','野江內代',705,226],['T17','都島',645,226],['T18','天神橋筋六丁目',555,298],['T19','中崎町',498,314],['T20','東梅田',498,342],['T21','南森町',555,360],['T22','天滿橋',645,374],['T23','谷町四丁目',645,406],['T24','谷町六丁目',645,450],['T25','谷町九丁目',645,502],['T26','四天王寺前夕陽丘',645,552],['T27','天王寺',645,606],['T28','阿倍野',645,648],['T29','文之里',688,680],['T30','田邊',732,706],['T31','駒川中野',778,732],['T32','平野',830,758],['T33','喜連瓜破',888,786],['T34','出戶',950,786],['T35','長原',1012,786],['T36','八尾南',1074,786]] },
+          { id: 'C', color: '#019A66', width: 4.8, stations: [['C10','宇宙廣場',96,496],['C11','大阪港',136,448],['C12','朝潮橋',186,406],['C13','弁天町',244,406],['C14','九條',294,406],['C15','阿波座',334,406],['C16','本町',440,406],['C17','堺筋本町',555,406],['C18','谷町四丁目',645,406],['C19','森之宮',735,406],['C20','綠橋',810,406],['C21','深江橋',878,406],['C22','高井田',944,406],['C23','長田',1008,406]] },
+          { id: 'C_ext', color: '#019A66', width: 3.5, dashed: true, stations: [['C23','長田',1008,406],['C24','荒本',1064,406],['C25','吉田',1116,406],['C26','新石切',1168,406],['C27','生駒',1218,406],['C28','白庭台',1218,368],['C29','學研北生駒',1218,332],['C30','學研奈良登美丘',1218,296]] },
+          { id: 'S', color: '#E44D93', width: 4.5, stations: [['S11','野田阪神',204,334],['S12','玉川',240,360],['S13','阿波座',334,406],['S14','西長堀',334,450],['S15','櫻川',334,502],['S16','難波',440,502],['S17','日本橋',555,502],['S18','谷町九丁目',645,502],['S19','鶴橋',735,502],['S20','今里',810,502],['S21','新深江',878,502],['S22','小路',940,530],['S23','北巽',992,562],['S24','南巽',1044,594]] },
+          { id: 'N', color: '#99CC00', width: 4.5, stations: [['N11','大正',244,524],['N12','巨蛋前千代崎',282,484],['N13','西長堀',334,450],['N14','西大橋',354,450],['N15','心齋橋',440,450],['N16','長堀橋',555,450],['N17','松屋町',600,450],['N18','谷町六丁目',645,450],['N19','玉造',704,450],['N20','森之宮',735,406],['N21','大阪商務園區',762,362],['N22','京橋',800,326],['N23','蒲生四丁目',860,326],['N24','今福鶴見',928,326],['N25','橫堤',996,326],['N26','鶴見綠地',1064,326],['N27','門真南',1132,326]] },
+          { id: 'I', color: '#EE7B1A', width: 4, stations: [['I11','井高野',985,152],['I12','瑞光四丁目',985,182],['I13','大道豐里',985,208],['I14','太子橋今市',920,226],['I15','清水',920,256],['I16','新森古市',885,278],['I17','關目成育',860,300],['I18','蒲生四丁目',860,326],['I19','鴫野',835,368],['I20','綠橋',810,406],['I21','今里',810,502]] },
+          { id: 'P', color: '#00A7E1', width: 4, stations: [['P09','宇宙廣場',96,496],['P10','貿易中心前',96,536],['P11','中埠頭',96,576],['P12','港城西',96,616],['P13','港城東',96,656],['P14','渡輪碼頭',138,700],['P15','南港東',188,730],['P16','南港口',244,746],['P17','平林',304,754],['P18','住之江公園',372,756]] }
+        ];
+
         LINES.forEach(line => {
           const d = line.stations.map((s, i) => `${i === 0 ? 'M' : 'L'} ${s[2]} ${s[3]}`).join(' ');
-          layer.appendChild(makeEl('path', { d, fill: 'none', stroke: line.color, 'stroke-width': line.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '0.92' }));
+          const attrs = { d, fill: 'none', stroke: line.color, 'stroke-width': line.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '0.92' };
+          if (line.dashed) attrs['stroke-dasharray'] = '6 4';
+          layer.appendChild(makeEl('path', attrs));
         });
+
+        /* 畫站號膠囊與中文站名 */
+        const seenBadge = new Set();
         const seenLabel = new Set();
         LINES.forEach(line => {
           line.stations.forEach(([code, name, x, y]) => {
             const isNamba = name === '難波' && code === 'M20';
-            layer.appendChild(makeEl('circle', { cx: x, cy: y, r: isNamba ? 7 : 4.2, fill: isNamba ? '#d47a57' : '#fffdf9', stroke: isNamba ? '#3c342b' : line.color, 'stroke-width': isNamba ? 2.5 : 2 }));
-            const key = `${x}_${y}`; if (seenLabel.has(key)) return; seenLabel.add(key);
-            let tx = x + 7, ty = y + 3, anchor = 'start';
-            if (['西梅田','肥後橋','四橋','花園町','岸里','玉出','北加賀屋','住之江公園','西長堀','櫻川','野田阪神','玉川','大阪港','中埠頭','貿易中心前','宇宙廣場','港城西','港城東'].includes(name)) { tx = x - 7; anchor = 'end'; }
-            if (['本町','堺筋本町','谷町四丁目','森之宮','綠橋','深江橋','高井田','長田','鶴橋','今里','新深江','松屋町','西大橋','蒲生四丁目','今福鶴見','橫堤','鶴見綠地','門真南','千林大宮','關目高殿','野江內代','都島'].includes(name)) { tx = x; ty = y - 8; anchor = 'middle'; }
-            if (name === '難波') { tx = x + 10; ty = y - 8; anchor = 'start'; }
-            const t = makeEl('text', { x: tx, y: ty, 'text-anchor': anchor, 'font-family': "'Zen Maru Gothic','Noto Sans TC',sans-serif", 'font-size': isNamba ? '11.5' : '8.8', 'font-weight': isNamba ? '900' : '700', fill: isNamba ? '#a85535' : '#3c342b' });
-            t.textContent = isNamba ? `★ ${name} (${code})` : `${name}`;
+            const badgeKey = `${code}_${x}_${y}`;
+            if (!seenBadge.has(badgeKey)) {
+              seenBadge.add(badgeKey);
+              const bw = code.length >= 3 ? 25 : 22;
+              const bh = 13;
+              layer.appendChild(makeEl('rect', {
+                x: x - bw / 2, y: y - bh / 2, width: bw, height: bh, rx: isNamba ? 4 : 3,
+                fill: isNamba ? '#d47a57' : line.color,
+                stroke: isNamba ? '#3c342b' : '#fffdf9',
+                'stroke-width': isNamba ? 1.8 : 1.2
+              }));
+              const ct = makeEl('text', {
+                x, y: y + 3.2, 'text-anchor': 'middle',
+                'font-family': "'Zen Maru Gothic','Noto Sans TC',sans-serif",
+                'font-size': '7.6', 'font-weight': '900', fill: '#fff'
+              });
+              ct.textContent = code;
+              layer.appendChild(ct);
+            }
+
+            const labelKey = `${x}_${y}`;
+            if (seenLabel.has(labelKey)) return;
+            seenLabel.add(labelKey);
+
+            let tx = x + 15, ty = y + 3, anchor = 'start';
+            if (['西梅田','肥後橋','四橋','花園町','岸里','玉出','北加賀屋','住之江公園','西長堀','櫻川','野田阪神','玉川','大阪港','中埠頭','貿易中心前','宇宙廣場','港城西','港城東','學研奈良登美丘','學研北生駒','白庭台','生駒'].includes(name)) {
+              tx = x - 15; anchor = 'end';
+            }
+            if (['本町','堺筋本町','谷町四丁目','森之宮','綠橋','深江橋','高井田','長田','荒本','吉田','新石切','鶴橋','今里','新深江','松屋町','西大橋','蒲生四丁目','今福鶴見','橫堤','鶴見綠地','門真南','千林大宮','關目高殿','野江內代','都島'].includes(name)) {
+              tx = x; ty = y - 10; anchor = 'middle';
+            }
+            if (name === '難波') { tx = x + 16; ty = y - 9; anchor = 'start'; }
+            const t = makeEl('text', {
+              x: tx, y: ty, 'text-anchor': anchor,
+              'font-family': "'Zen Maru Gothic','Noto Sans TC',sans-serif",
+              'font-size': isNamba ? '11.5' : '8.5',
+              'font-weight': isNamba ? '900' : '700',
+              fill: isNamba ? '#a85535' : '#3c342b'
+            });
+            t.textContent = isNamba ? `★ ${name}` : name;
             layer.appendChild(t);
           });
         });
+
+        /* 外部方向與機場標籤 */
         [
-          { x: 24, y: 120, w: 125, text: '← 往神戶三宮 (JR)', bg: '#e4eff5', border: '#5e8fa8', fg: '#3a6378' },
-          { x: 965, y: 120, w: 125, text: '往京都站 (JR) →', bg: '#e6efe1', border: '#7a9a6c', fg: '#4d6d40' },
-          { x: 24, y: 270, w: 125, text: '← 往 USJ (西九條)', bg: '#e4eff5', border: '#5e8fa8', fg: '#3a6378' },
-          { x: 965, y: 398, w: 125, text: '往奈良 (近鐵) →', bg: '#e6efe1', border: '#7a9a6c', fg: '#4d6d40' },
-          { x: 485, y: 695, w: 175, text: '✈️ 南海 Rapi:t 往關西機場', bg: '#f9e8df', border: '#d47a57', fg: '#a85535' }
+          { x: 24, y: 152, w: 140, text: '← 往神戶三宮 (JR/阪急)', bg: '#e4eff5', border: '#5e8fa8', fg: '#3a6378' },
+          { x: 1090, y: 120, w: 150, text: '往京都站 (JR/京阪) →', bg: '#e6efe1', border: '#7a9a6c', fg: '#4d6d40' },
+          { x: 24, y: 296, w: 132, text: '← 往 USJ (JR 夢咲線)', bg: '#e4eff5', border: '#5e8fa8', fg: '#3a6378' },
+          { x: 1095, y: 444, w: 145, text: '往奈良 (近鐵奈良線) →', bg: '#e6efe1', border: '#7a9a6c', fg: '#4d6d40' },
+          { x: 525, y: 816, w: 186, text: '✈️ 南海 Rapi:t 往關西機場', bg: '#f9e8df', border: '#d47a57', fg: '#a85535' }
         ].forEach(b => {
           layer.appendChild(makeEl('rect', { x: b.x, y: b.y, width: b.w, height: 24, rx: 10, fill: b.bg, stroke: b.border, 'stroke-width': 1.5 }));
-          const bt = makeEl('text', { x: b.x + b.w / 2, y: b.y + 15.5, 'text-anchor': 'middle', 'font-family': "'Zen Maru Gothic','Noto Sans TC',sans-serif", 'font-size': '10', 'font-weight': '900', fill: b.fg });
-          bt.textContent = b.text; layer.appendChild(bt);
+          const bt = makeEl('text', {
+            x: b.x + b.w / 2, y: b.y + 15.5, 'text-anchor': 'middle',
+            'font-family': "'Zen Maru Gothic','Noto Sans TC',sans-serif",
+            'font-size': '10', 'font-weight': '900', fill: b.fg
+          });
+          bt.textContent = b.text;
+          layer.appendChild(bt);
         });
       }
 
