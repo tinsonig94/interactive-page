@@ -1,1 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>2027 峇里島五天四夜旅遊手冊</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#F1E9DC',
+            gold: '#D4A359',
+            goldLight: '#FBF3E4',
+            ocean: '#0E7C7B',
+            oceanDark: '#0A5E5D',
+            oceanLight: '#E3F3F2',
+            palm: '#3F6F4E',
+            palmLight: '#E9F2EB',
+            ink: '#243030',
+            muted: '#5D6E6E',
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 24px -6px rgba(14, 124, 123, 0.12)',
+            nav: '0 -4px 20px rgba(36, 48, 48, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 基礎與 iOS Safari 滾動與安全區域優化 */
+    html, body {
+      background-color: #FAF7F2;
+      color: #243030;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .safe-bottom {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+    }
+    .safe-top {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+    }
+    /* 分頁切換動畫 */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* 自訂勾選框樣式 */
+    .custom-check:checked + div {
+      background-color: #0E7C7B;
+      border-color: #0E7C7B;
+    }
+    .custom-check:checked + div svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .custom-check:checked ~ span.item-text {
+      color: #8E9E9E;
+      text-decoration: line-through;
+    }
+    .custom-check:checked ~ div .item-title {
+      color: #8E9E9E;
+      text-decoration: line-through;
+    }
+    /* 隱藏橫向捲軸但保留捲動能力 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 頂部度假風標題區 -->
+  <header class="bg-gradient-to-br from-ocean to-palm text-white rounded-b-3xl shadow-soft safe-top pb-5 px-4 sm:px-6 sticky top-0 z-30">
+    <div class="max-w-lg mx-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-wide bg-white/20 backdrop-blur-sm px-2.5 py-0.5 rounded-full mb-1.5">
+            <span>🌴</span> 雄獅旅遊 27SI129JX33-T
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
+            2027 峇里島五天四夜
+          </h1>
+          <p class="text-xs sm:text-sm text-white/90 mt-0.5">
+            2027/01/29 (五) – 02/02 (二) ｜ 濱海泳池 Villa
+          </p>
+        </div>
+        <!-- 出發倒數徽章 -->
+        <div id="countdown-badge" class="shrink-0 bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl px-3 py-1.5 text-center">
+          <div class="text-[10px] text-white/80 leading-none">距離出發</div>
+          <div id="countdown-days" class="text-lg font-bold leading-tight mt-0.5">--</div>
+          <div class="text-[10px] text-white/80 leading-none">天</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區（預留底部導覽列高度） -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4 pb-28">
+
+    <!-- ==================== 分頁 1：每日行程 ==================== -->
+    <section id="tab-itinerary" class="tab-panel active space-y-4">
+      <!-- 住宿總覽快卡 -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-sand">
+        <div class="flex items-center gap-2 text-sm font-bold text-ocean mb-2.5">
+          <span>🏨</span> 住宿總覽（點擊開啟地圖 / IG）
+        </div>
+        <div class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-cream rounded-xl p-3 border border-sand/70 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-semibold text-ink">Nirwana Beach &amp; Resort Candidasa</div>
+                <div class="text-muted text-xs mt-0.5">2 人一棟・獨棟泳池 Villa</div>
+              </div>
+              <span class="shrink-0 bg-oceanLight text-ocean font-semibold px-2.5 py-1 rounded-lg text-xs">1/29–1/31 (2晚)</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              <a href="https://www.instagram.com/explore/tags/nirwanabeachresortcandidasa/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-medium bg-gradient-to-r from-pink-50 to-orange-50 text-pink-700 border border-pink-200 px-2.5 py-1 rounded-lg active:scale-95 transition">
+                <span>📸</span> IG 地標：Nirwana Beach &amp; Resort
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Nirwana+Beach+%26+Resort+Candidasa+Bali" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-medium bg-white text-ocean border border-ocean/30 px-2.5 py-1 rounded-lg active:scale-95 transition">
+                <span>📍</span> Google 地圖
+              </a>
+            </div>
+          </div>
+          <div class="bg-cream rounded-xl p-3 border border-sand/70 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-semibold text-ink">Fairfield by Marriott Bali Kuta Sunset Road</div>
+                <div class="text-muted text-xs mt-0.5">Deluxe City view・2 人一間</div>
+              </div>
+              <span class="shrink-0 bg-palmLight text-palm font-semibold px-2.5 py-1 rounded-lg text-xs">1/31–2/02 (2晚)</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              <a href="https://www.instagram.com/explore/tags/fairfieldbymarriottbalikutasunsetroad/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-medium bg-gradient-to-r from-pink-50 to-orange-50 text-pink-700 border border-pink-200 px-2.5 py-1 rounded-lg active:scale-95 transition">
+                <span>📸</span> IG 地標：Fairfield Sunset Road
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Fairfield+by+Marriott+Bali+Kuta+Sunset+Road" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-medium bg-white text-ocean border border-ocean/30 px-2.5 py-1 rounded-lg active:scale-95 transition">
+                <span>📍</span> Google 地圖
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 每日行程卡片容器（由 JS 動態渲染） -->
+      <div id="itinerary-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== 分頁 2：行前準備 ==================== -->
+    <section id="tab-prep" class="tab-panel space-y-4">
+      <!-- 進度條卡片 -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-sand">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-base font-bold text-ink">行前準備進度</h2>
+            <p class="text-xs text-muted mt-0.5">勾選狀態會自動儲存在你的手機中</p>
+          </div>
+          <span id="prep-percent" class="text-lg font-bold text-ocean">0%</span>
+        </div>
+        <div class="w-full h-3 bg-sand rounded-full overflow-hidden">
+          <div id="prep-bar" class="h-full bg-gradient-to-r from-ocean to-palm rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between mt-2.5 text-xs">
+          <span id="prep-count" class="text-muted">已完成 0 / 0 項</span>
+          <button type="button" onclick="openResetModal('prep')" class="text-amber-700 font-medium hover:underline px-2 py-1 -mr-2 rounded-lg active:bg-amber-50">
+            重設勾選
+          </button>
+        </div>
+      </div>
+
+      <!-- 準備清單（由 JS 渲染） -->
+      <div id="prep-list" class="bg-white rounded-2xl shadow-sm border border-sand divide-y divide-sand overflow-hidden"></div>
+    </section>
+
+    <!-- ==================== 分頁 3：必帶行李 ==================== -->
+    <section id="tab-packing" class="tab-panel space-y-4">
+      <!-- 進度條卡片 -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-sand">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-base font-bold text-ink">必帶行李清單</h2>
+            <p class="text-xs text-muted mt-0.5">依照類別整理，出發前逐一確認</p>
+          </div>
+          <span id="packing-percent" class="text-lg font-bold text-ocean">0%</span>
+        </div>
+        <div class="w-full h-3 bg-sand rounded-full overflow-hidden">
+          <div id="packing-bar" class="h-full bg-gradient-to-r from-gold to-ocean rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between mt-2.5 text-xs">
+          <span id="packing-count" class="text-muted">已完成 0 / 0 項</span>
+          <button type="button" onclick="openResetModal('packing')" class="bg-sand/80 hover:bg-sand text-ink font-semibold px-3 py-1.5 rounded-xl transition active:scale-95">
+            全部重設
+          </button>
+        </div>
+      </div>
+
+      <!-- 行李分類容器（由 JS 渲染） -->
+      <div id="packing-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== 分頁 4：必買伴手禮 & 提醒 ==================== -->
+    <section id="tab-shopping" class="tab-panel space-y-4">
+      <!-- 當地重要提醒卡 -->
+      <div class="bg-goldLight rounded-2xl p-4 border border-gold/40 shadow-sm">
+        <h2 class="text-sm font-bold text-amber-900 flex items-center gap-1.5 mb-2.5">
+          <span>⚠️</span> 當地重要提醒
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-amber-950">
+          <div class="bg-white/80 rounded-xl p-2.5 border border-gold/25">
+            <div class="font-bold mb-0.5">💧 水不可生飲</div>
+            <p class="text-amber-900/90 leading-relaxed">刷牙、漱口也建議使用瓶裝水，減少腸胃不適風險。</p>
+          </div>
+          <div class="bg-white/80 rounded-xl p-2.5 border border-gold/25">
+            <div class="font-bold mb-0.5">💵 小費禮儀</div>
+            <p class="text-amber-900/90 leading-relaxed">床頭、行李與 SPA 小費請給 <b>IDR 10,000–20,000 紙鈔</b>，切勿給硬幣。</p>
+          </div>
+          <div class="bg-white/80 rounded-xl p-2.5 border border-gold/25">
+            <div class="font-bold mb-0.5">🏦 正規換匯所</div>
+            <p class="text-amber-900/90 leading-relaxed">請找有政府授權標誌（Authorized Money Changer）的店家換錢。</p>
+          </div>
+          <div class="bg-white/80 rounded-xl p-2.5 border border-gold/25">
+            <div class="font-bold mb-0.5">👜 防飛車搶劫</div>
+            <p class="text-amber-900/90 leading-relaxed">走在路邊時背包請背在靠內側，手機避免長時間拿在馬路邊滑。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 採購進度 -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-sand">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-base font-bold text-ink">必買伴手禮清單</h2>
+            <p class="text-xs text-muted mt-0.5">建議集中於 Day 3 Icon Bali 超市或機場採購</p>
+          </div>
+          <span id="shopping-percent" class="text-lg font-bold text-ocean">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-sand rounded-full overflow-hidden">
+          <div id="shopping-bar" class="h-full bg-gradient-to-r from-palm to-gold rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between mt-2 text-xs">
+          <span id="shopping-count" class="text-muted">已買 0 / 0 項</span>
+          <button type="button" onclick="openResetModal('shopping')" class="text-amber-700 font-medium hover:underline px-2 py-1 -mr-2 rounded-lg active:bg-amber-50">
+            重設清單
+          </button>
+        </div>
+      </div>
+
+      <!-- 伴手禮分類清單（由 JS 渲染） -->
+      <div id="shopping-list" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- 底部固定導覽列（方便手機單手操作） -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-sand shadow-nav z-40 safe-bottom">
+    <div class="max-w-lg mx-auto grid grid-cols-4 px-2 pt-2">
+      <button type="button" data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-ocean font-semibold transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🗓️</span>
+        <span class="text-[11px]">每日行程</span>
+      </button>
+      <button type="button" data-tab="prep" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-muted font-medium transition active:scale-95">
+        <span class="text-xl leading-none mb-1">📋</span>
+        <span class="text-[11px]">行前準備</span>
+      </button>
+      <button type="button" data-tab="packing" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-muted font-medium transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🧳</span>
+        <span class="text-[11px]">必帶行李</span>
+      </button>
+      <button type="button" data-tab="shopping" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-muted font-medium transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🛍️</span>
+        <span class="text-[11px]">必買提醒</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 自訂重設確認 Modal（取代 confirm） -->
+  <div id="reset-modal" class="fixed inset-0 bg-black/40 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-5 w-full max-w-xs shadow-xl text-center">
+      <div class="w-12 h-12 rounded-full bg-goldLight text-gold flex items-center justify-center text-2xl mx-auto mb-3">
+        🔄
+      </div>
+      <h3 id="modal-title" class="text-base font-bold text-ink">確認重設勾選？</h3>
+      <p id="modal-desc" class="text-xs text-muted mt-1.5 leading-relaxed">
+        這將會清除此分頁所有已勾選的紀錄，確定要重設嗎？
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 mt-5">
+        <button type="button" onclick="closeResetModal()" class="py-2.5 rounded-xl bg-sand/70 text-ink text-sm font-semibold active:scale-95 transition">
+          取消
+        </button>
+        <button type="button" id="modal-confirm-btn" class="py-2.5 rounded-xl bg-ocean text-white text-sm font-semibold active:scale-95 transition">
+          確定重設
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 bg-ink/90 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg pointer-events-none opacity-0 transition-opacity duration-300 z-50">
+    已重設
+  </div>
+
+  <script>
+    /* =====================================================================
+     * 1. 資料定義：行程、行前準備、必帶行李、必買伴手禮
+     * ===================================================================== */
+    const ITINERARY_DATA = [
+      {
+        day: 'DAY 1',
+        date: '1/29 (五)',
+        title: '台北 ✈ 峇里島機場 🚌 東岸 Villa Check-in',
+        spots: [
+          {
+            name: 'Nirwana Beach & Resort Candidasa（2人一棟獨棟泳池 Villa）',
+            igLinks: [
+              { label: 'IG 地標：Nirwana Candidasa', url: 'https://www.instagram.com/explore/tags/nirwanabeachresortcandidasa/' },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nirwana+Beach+%26+Resort+Candidasa+Bali',
+          },
+        ],
+        meals: {
+          breakfast: '敬請自理',
+          lunch: '機上享用',
+          dinner: '峇里島風味綜合飯+湯+水果+冰茶 (USD12)',
+        },
+        hotel: 'Nirwana Resort Candidasa（2人一棟獨棟泳池 Villa）',
+        alert: null,
+        tips: '抵達前 3 天內填妥免費 All Indonesia 電子入境卡並存 QR Code；Villa 蚊蟲多備防蚊液；確認是否提供一次性牙刷牙膏。',
+      },
+      {
+        day: 'DAY 2',
+        date: '1/30 (六)',
+        title: '天空之門 → 皇家戲水池 → 飯店下午茶',
+        spots: [
+          {
+            name: '天空之門（遠眺阿貢火山）',
+            igLinks: [
+              { label: 'IG 地標：Pura Lempuyang', url: 'https://www.instagram.com/explore/tags/puralempuyang/' },
+              { label: 'Gate of Heaven Bali', url: 'https://www.instagram.com/explore/tags/gateofheavenbali/' },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Penataran+Agung+Lempuyang+Temple+Bali',
+          },
+          {
+            name: '皇家戲水池',
+            igLinks: [
+              { label: 'IG 地標：Tirta Gangga Water Palace', url: 'https://www.instagram.com/explore/tags/tirtaganggawaterpalace/' },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tirta+Gangga+Water+Palace+Bali',
+          },
+          {
+            name: '住宿飯店下午茶 (Nirwana Resort)',
+            igLinks: [],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nirwana+Beach+%26+Resort+Candidasa+Bali',
+          },
+        ],
+        meals: {
+          breakfast: '飯店內早餐',
+          lunch: '印式風味餐髒鴨餐 (USD12)',
+          dinner: '飯店西式套餐 (PKG)',
+        },
+        hotel: 'Nirwana Resort Candidasa（2人一棟獨棟泳池 Villa）',
+        alert: '⚠️ 天空之門建議早上 7 點出門，拍照需排隊，前一晚記得早點休息！',
+        tips: '可帶輕便防曬與瓶裝水，穿著好走的鞋子。',
+      },
+      {
+        day: 'DAY 3',
+        date: '1/31 (日)',
+        title: '洞穴瀑布 → 烏布 → 梯田俱樂部 → SPA → Icon Bali',
+        spots: [
+          {
+            name: '洞穴瀑布',
+            igLinks: [
+              { label: 'IG 地標：Goa Raja Waterfall', url: 'https://www.instagram.com/explore/tags/goarajawaterfall/' },
+              { label: 'Tukad Cepung Waterfall', url: 'https://www.instagram.com/explore/tags/tukadcepungwaterfall/' },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Goa+Raja+Waterfall+Bali',
+          },
+          {
+            name: '烏布皇宮',
+            igLinks: [
+              { label: 'IG 地標：Ubud Palace', url: 'https://www.instagram.com/explore/tags/ubudpalace/' },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ubud+Palace+Bali',
+          },
+          {
+            name: '猴林路',
+            igLinks: [
+              { label: 'IG 地標：Monkey Forest Road Ubud', url: 'https://www.instagram.com/explore/tags/monkeyforestroadubud/' },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Monkey+Forest+Road+Ubud+Bali',
+          },
+          {
+            name: '網紅梯田俱樂部（Alas Harum / Cretya Ubud）',
+            igLinks: [
+              { label: '官方 IG @alasharum', url: 'https://www.instagram.com/alasharum/', official: true },
+              { label: '官方 IG @cretyaubud', url: 'https://www.instagram.com/cretyaubud/', official: true },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Alas+Harum+Bali+Ubud',
+          },
+          {
+            name: '芳香精油 SPA（約 120 分鐘）',
+            note: '團費已含，不參加不退費；小費 IDR 10,000–20,000 紙鈔',
+            igLinks: [],
+            mapUrl: null,
+          },
+          {
+            name: 'Icon Bali 購物中心',
+            igLinks: [
+              { label: '官方 IG @iconbalimall', url: 'https://www.instagram.com/iconbalimall/', official: true },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=ICON+BALI+Mall+Sanur',
+          },
+        ],
+        meals: {
+          breakfast: '飯店內早餐',
+          lunch: '古法烤乳豬飯 (USD10)',
+          dinner: '方便遊玩～敬請自理',
+        },
+        hotel: 'Fairfield by Marriott Bali Kuta Sunset Road（Deluxe City view / 2人一間）',
+        alert: null,
+        tips: '今日需換飯店；晚上 Icon Bali 可順便解決晚餐與逛超市買伴手禮。',
+      },
+      {
+        day: 'DAY 4',
+        date: '2/01 (一)',
+        title: '海神廟 → 長谷海灘 → Potato Head 沙灘俱樂部',
+        spots: [
+          {
+            name: '海神廟',
+            igLinks: [
+              { label: 'IG 地標：Tanah Lot Temple', url: 'https://www.instagram.com/explore/tags/tanahlottemple/' },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tanah+Lot+Temple+Bali',
+          },
+          {
+            name: '長谷海灘 (Canggu Beach)',
+            igLinks: [
+              { label: 'IG 地標：Canggu Beach Bali', url: 'https://www.instagram.com/explore/tags/canggubeachbali/' },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Canggu+Beach+Bali',
+          },
+          {
+            name: 'Potato Head Beach Club（含入園門票+軟飲一杯）',
+            igLinks: [
+              { label: '官方 IG @potatoheadbali', url: 'https://www.instagram.com/potatoheadbali/', official: true },
+            ],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Potato+Head+Beach+Club+Bali',
+          },
+        ],
+        meals: {
+          breakfast: '飯店內早餐',
+          lunch: '方便遊玩～敬請自理',
+          dinner: '方便遊玩～敬請自理',
+        },
+        hotel: 'Fairfield by Marriott Bali Kuta Sunset Road（Deluxe City view / 2人一間）',
+        alert: '💡 提醒：全日兩餐自理，備妥印尼盾或海外刷卡信用卡；帶泳衣與海灘穿搭。',
+        tips: 'Potato Head 非常適合看日落拍照放空，記得帶墨鏡與防曬。',
+      },
+      {
+        day: 'DAY 5',
+        date: '2/02 (二)',
+        title: '晨光散步 → 咖啡夢工廠 → 峇里島機場 ✈ 台北',
+        spots: [
+          {
+            name: '咖啡夢工廠（停留約 60–90 分鐘）',
+            igLinks: [],
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Bali+Coffee+Factory',
+          },
+        ],
+        meals: {
+          breakfast: '飯店內早餐',
+          lunch: '酥骨雞風味餐 (USD7)',
+          dinner: '機上享用',
+        },
+        hotel: '溫暖的家',
+        alert: null,
+        tips: '咖啡夢工廠依個人需求選購即可；機場免稅店為最後補貨機會。',
+      },
+    ];
+
+    const PREP_DATA = [
+      { id: 'prep_passport', title: '護照效期確認', desc: '需超過 2027/07/29（滿 6 個月以上）' },
+      { id: 'prep_evoa', title: '電子落地簽 e-VOA 申請', desc: 'IDR 500,000，認明 .go.id 官網，或確認團費是否含代辦' },
+      { id: 'prep_tax', title: '峇里島觀光稅 Love Bali 繳納', desc: 'IDR 150,000，出發前預繳並截圖 QR Code' },
+      { id: 'prep_aiac', title: 'All Indonesia 電子入境卡填寫', desc: '免費，出發前 72 小時（3 天內）開放填寫' },
+      { id: 'prep_money', title: '換匯印尼盾 / 確認海外刷卡回饋信用卡', desc: '備妥小面額印尼盾方便給小費' },
+      { id: 'prep_sim', title: '購買印尼上網卡 / 開通 eSIM 或漫遊', desc: '確認手機是否支援 eSIM' },
+      { id: 'prep_apps', title: '下載 Grab / Gojek App 並綁定信用卡', desc: '自由活動時叫車與叫外送最方便' },
+      { id: 'prep_ins', title: '確認旅遊平安險與不便險', desc: '出發前完成投保並儲存保單編號' },
+      { id: 'prep_room', title: '確認 Nirwana Resort 與 Fairfield 房型、床型需求', desc: '一大床或兩小床提前向旅行社確認' },
+    ];
+
+    const PACKING_DATA = [
+      {
+        category: '🪪 證件與財物',
+        items: [
+          { id: 'pk_1', text: '護照正本' },
+          { id: 'pk_2', text: 'e-VOA / 觀光稅 / 入境卡 QR Code 截圖' },
+          { id: 'pk_3', text: '印尼盾現金與小鈔（IDR 10k/20k）' },
+          { id: 'pk_4', text: '海外回饋信用卡' },
+        ],
+      },
+      {
+        category: '🔌 3C 與充電',
+        items: [
+          { id: 'pk_5', text: '萬國轉接頭（峇里島 220V 歐規雙圓孔 Type C/F）' },
+          { id: 'pk_6', text: '手機與充電線' },
+          { id: 'pk_7', text: '行動電源（務必隨身帶上機，不可託運）' },
+          { id: 'pk_8', text: 'SIM 卡退卡針' },
+        ],
+      },
+      {
+        category: '👗 衣物與海灘裝備',
+        items: [
+          { id: 'pk_9', text: '透氣夏裝 5 套' },
+          { id: 'pk_10', text: '泳衣／泳褲（Villa 泳池與 Potato Head）' },
+          { id: 'pk_11', text: '墨鏡' },
+          { id: 'pk_12', text: '遮陽帽' },
+          { id: 'pk_13', text: '好走的涼鞋／夾腳拖' },
+          { id: 'pk_14', text: '薄外套（飛機與冷氣房用）' },
+        ],
+      },
+      {
+        category: '🧴 防護與常備藥',
+        items: [
+          { id: 'pk_15', text: '防蚊液（Villa 區必備）' },
+          { id: 'pk_16', text: '防曬乳' },
+          { id: 'pk_17', text: '折疊傘／輕便雨衣（1 月底雨季尾聲）' },
+          { id: 'pk_18', text: '腸胃藥（防 Bali Belly）' },
+          { id: 'pk_19', text: '暈車藥' },
+          { id: 'pk_20', text: 'OK 繃與個人處方藥' },
+        ],
+      },
+      {
+        category: '🪥 盥洗與保養',
+        items: [
+          { id: 'pk_21', text: '牙刷牙膏（環保政策部分飯店不提供）' },
+          { id: 'pk_22', text: '洗面乳與卸妝用品' },
+          { id: 'pk_23', text: '護髮品' },
+          { id: 'pk_24', text: '隨身衛生紙／濕紙巾' },
+        ],
+      },
+    ];
+
+    const SHOPPING_DATA = [
+      {
+        category: '🍪 零食飲品',
+        items: [
+          { id: 'sh_1', text: '蒜香花生 (TARI BALI / KACANG MENARI)' },
+          { id: 'sh_2', text: 'MAX TEA 印尼拉茶' },
+          { id: 'sh_3', text: 'Indomie 營多炒麵' },
+          { id: 'sh_4', text: 'Enaak 小雞麵' },
+          { id: 'sh_5', text: 'KUSUKA 樹薯脆片' },
+          { id: 'sh_6', text: 'ABC 辣椒醬' },
+        ],
+      },
+      {
+        category: '☕ 咖啡可可',
+        items: [
+          { id: 'sh_7', text: 'Kintamani 金塔馬尼咖啡 / EXCELSO' },
+          { id: 'sh_8', text: 'Junglegold Bali / Silver Queen 巧克力' },
+        ],
+      },
+      {
+        category: '🌸 香氛小物',
+        items: [
+          { id: 'sh_9', text: 'ellips 順髮膠囊（粉／黃）' },
+          { id: 'sh_10', text: 'Sensatia / Utama Spice 精油與防蚊噴霧' },
+          { id: 'sh_11', text: '烏布手工藤編包（記得適度議價）' },
+          { id: 'sh_12', text: 'Fipper 夾腳拖' },
+        ],
+      },
+    ];
+
+    /* =====================================================================
+     * 2. LocalStorage 狀態管理
+     * ===================================================================== */
+    const STORAGE_KEYS = {
+      prep: 'bali2027_prep_state',
+      packing: 'bali2027_packing_state',
+      shopping: 'bali2027_shopping_state',
+    };
+
+    function loadState(key) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS[key]);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveState(key, state) {
+      try {
+        localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(state));
+      } catch (e) {
+        // 忽略無痕模式或儲存空間限制錯誤
+      }
+    }
+
+    /* =====================================================================
+     * 3. 畫面渲染函式
+     * ===================================================================== */
+    function renderCountdown() {
+      const target = new Date('2027-01-29T00:00:00+08:00');
+      const now = new Date();
+      const diffMs = target - now;
+      const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      const el = document.getElementById('countdown-days');
+      const badge = document.getElementById('countdown-badge');
+      if (days > 0) {
+        el.textContent = days;
+      } else if (days >= -4) {
+        badge.innerHTML = '<div class="text-xs font-bold py-1">旅途中<br>🌴</div>';
+      } else {
+        badge.innerHTML = '<div class="text-xs font-bold py-1">美好<br>回憶</div>';
+      }
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById('itinerary-list');
+      container.innerHTML = ITINERARY_DATA.map((d) => `
+        <article class="bg-white rounded-2xl shadow-sm border border-sand overflow-hidden">
+          <div class="bg-gradient-to-r from-oceanLight to-cream px-4 py-3 border-b border-sand flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="bg-ocean text-white text-xs font-bold px-2.5 py-1 rounded-lg">${d.day}</span>
+              <span class="text-sm font-bold text-ink">${d.date}</span>
+            </div>
+          </div>
+          <div class="p-4 space-y-3">
+            <h3 class="text-sm sm:text-base font-bold text-ink leading-snug">${d.title}</h3>
+
+            <!-- 景點明細與 IG / 地圖按鈕 -->
+            <div class="space-y-2">
+              ${d.spots.map((spot) => `
+                <div class="bg-cream/60 rounded-xl p-2.5 border border-sand/80">
+                  <div class="text-xs font-bold text-ink">${spot.name}</div>
+                  ${spot.note ? `<div class="text-[11px] text-muted mt-0.5">${spot.note}</div>` : ''}
+                  ${(spot.igLinks && spot.igLinks.length > 0) || spot.mapUrl ? `
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                      ${(spot.igLinks || []).map((ig) => `
+                        <a href="${ig.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-medium ${ig.official ? 'bg-gradient-to-r from-pink-500 to-orange-400 text-white border border-transparent shadow-sm' : 'bg-gradient-to-r from-pink-50 to-orange-50 text-pink-700 border border-pink-200'} px-2.5 py-1 rounded-lg active:scale-95 transition">
+                          <span>${ig.official ? '✨' : '📸'}</span> ${ig.label}
+                        </a>
+                      `).join('')}
+                      ${spot.mapUrl ? `
+                        <a href="${spot.mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-medium bg-white text-ocean border border-ocean/30 px-2.5 py-1 rounded-lg active:scale-95 transition">
+                          <span>📍</span> Google 地圖
+                        </a>
+                      ` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- 特別提醒（若有） -->
+            ${d.alert ? `
+              <div class="bg-goldLight border border-gold/40 text-amber-950 text-xs font-medium rounded-xl px-3 py-2 leading-relaxed">
+                ${d.alert}
+              </div>
+            ` : ''}
+
+            <!-- 餐食資訊 -->
+            <div class="grid grid-cols-1 gap-1.5 bg-cream/80 rounded-xl p-3 border border-sand/60 text-xs">
+              <div class="flex gap-2">
+                <span class="shrink-0 font-bold text-palm w-10">早餐</span>
+                <span class="text-ink">${d.meals.breakfast}</span>
+              </div>
+              <div class="flex gap-2">
+                <span class="shrink-0 font-bold text-palm w-10">午餐</span>
+                <span class="text-ink">${d.meals.lunch}</span>
+              </div>
+              <div class="flex gap-2">
+                <span class="shrink-0 font-bold text-palm w-10">晚餐</span>
+                <span class="text-ink">${d.meals.dinner}</span>
+              </div>
+            </div>
+
+            <!-- 住宿與小提醒 -->
+            <div class="space-y-1.5 pt-1 text-xs">
+              <div class="flex items-start gap-1.5 text-ink">
+                <span class="shrink-0">🏨</span>
+                <span class="font-semibold">${d.hotel}</span>
+              </div>
+              <div class="flex items-start gap-1.5 text-muted leading-relaxed">
+                <span class="shrink-0">📝</span>
+                <span>${d.tips}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function createCheckIcon() {
+      return `<svg class="w-3.5 h-3.5 text-white opacity-0 scale-75 transition-all duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    }
+
+    function renderPrep() {
+      const state = loadState('prep');
+      const container = document.getElementById('prep-list');
+      container.innerHTML = PREP_DATA.map((item) => `
+        <label class="flex items-start gap-3 p-4 cursor-pointer active:bg-cream/60 transition select-none">
+          <input type="checkbox" class="custom-check sr-only" data-group="prep" data-id="${item.id}" ${state[item.id] ? 'checked' : ''} />
+          <div class="mt-0.5 w-5 h-5 shrink-0 rounded-md border-2 border-sand flex items-center justify-center bg-white transition-colors">
+            ${createCheckIcon()}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="item-title text-sm font-semibold text-ink transition-colors">${item.title}</div>
+            <div class="text-xs text-muted mt-0.5 leading-relaxed">${item.desc}</div>
+          </div>
+        </label>
+      `).join('');
+      updateProgress('prep', PREP_DATA.length);
+    }
+
+    function renderGroupedChecklist(groupKey, data, containerId) {
+      const state = loadState(groupKey);
+      const container = document.getElementById(containerId);
+      let total = 0;
+
+      container.innerHTML = data.map((group) => {
+        total += group.items.length;
+        return `
+          <div class="bg-white rounded-2xl shadow-sm border border-sand overflow-hidden">
+            <div class="bg-cream px-4 py-2.5 border-b border-sand font-bold text-sm text-ink">
+              ${group.category}
+            </div>
+            <div class="divide-y divide-sand/70">
+              ${group.items.map((item) => `
+                <label class="flex items-center gap-3 px-4 py-3.5 cursor-pointer active:bg-cream/60 transition select-none">
+                  <input type="checkbox" class="custom-check sr-only" data-group="${groupKey}" data-id="${item.id}" ${state[item.id] ? 'checked' : ''} />
+                  <div class="w-5 h-5 shrink-0 rounded-md border-2 border-sand flex items-center justify-center bg-white transition-colors">
+                    ${createCheckIcon()}
+                  </div>
+                  <span class="item-text text-sm text-ink leading-snug transition-colors">${item.text}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateProgress(groupKey, total);
+    }
+
+    function updateProgress(groupKey, total) {
+      const state = loadState(groupKey);
+      const done = Object.values(state).filter(Boolean).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const bar = document.getElementById(`${groupKey}-bar`);
+      const pctEl = document.getElementById(`${groupKey}-percent`);
+      const countEl = document.getElementById(`${groupKey}-count`);
+
+      if (bar) bar.style.width = `${pct}%`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (countEl) {
+        countEl.textContent = groupKey === 'shopping' ? `已買 ${done} / ${total} 項` : `已完成 ${done} / ${total} 項`;
+      }
+    }
+
+    /* =====================================================================
+     * 4. 互動事件：勾選、分頁切換、重設 Modal
+     * ===================================================================== */
+    document.addEventListener('change', (e) => {
+      const target = e.target;
+      if (target && target.matches('input.custom-check')) {
+        const group = target.dataset.group;
+        const id = target.dataset.id;
+        const state = loadState(group);
+        state[id] = target.checked;
+        saveState(group, state);
+
+        let total = 0;
+        if (group === 'prep') total = PREP_DATA.length;
+        if (group === 'packing') total = PACKING_DATA.reduce((sum, g) => sum + g.items.length, 0);
+        if (group === 'shopping') total = SHOPPING_DATA.reduce((sum, g) => sum + g.items.length, 0);
+        updateProgress(group, total);
+      }
+    });
+
+    // 底部導覽列切換
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.dataset.tab;
+        tabPanels.forEach((p) => p.classList.remove('active'));
+        document.getElementById(`tab-${tabId}`).classList.add('active');
+
+        navButtons.forEach((b) => {
+          b.classList.remove('text-ocean', 'font-semibold');
+          b.classList.add('text-muted', 'font-medium');
+        });
+        btn.classList.remove('text-muted', 'font-medium');
+        btn.classList.add('text-ocean', 'font-semibold');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // 重設 Modal 邏輯
+    let pendingResetGroup = null;
+    const GROUP_LABELS = {
+      prep: '行前準備',
+      packing: '必帶行李',
+      shopping: '必買伴手禮',
+    };
+
+    function openResetModal(groupKey) {
+      pendingResetGroup = groupKey;
+      document.getElementById('modal-title').textContent = `重設「${GROUP_LABELS[groupKey]}」勾選？`;
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      pendingResetGroup = null;
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+      if (!pendingResetGroup) return;
+      saveState(pendingResetGroup, {});
+      if (pendingResetGroup === 'prep') renderPrep();
+      if (pendingResetGroup === 'packing') renderGroupedChecklist('packing', PACKING_DATA, 'packing-list');
+      if (pendingResetGroup === 'shopping') renderGroupedChecklist('shopping', SHOPPING_DATA, 'shopping-list');
+
+      const label = GROUP_LABELS[pendingResetGroup];
+      closeResetModal();
+      showToast(`已重設「${label}」勾選紀錄`);
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    /* =====================================================================
+     * 5. 初始化
+     * ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCountdown();
+      renderItinerary();
+      renderPrep();
+      renderGroupedChecklist('packing', PACKING_DATA, 'packing-list');
+      renderGroupedChecklist('shopping', SHOPPING_DATA, 'shopping-list');
+    });
+  </script>
+</body>
+</html>
